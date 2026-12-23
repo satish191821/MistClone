@@ -24,6 +24,10 @@ Tests must never call real APIs. Use deterministic fixtures or test doubles for 
 
 Use [REQUIREMENTS.md](REQUIREMENTS.md) for product scope and acceptance criteria. Start from the [stage index](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and use the Codex skill linked from the active stage. Update the stage file and the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) as work progresses. Record the task, model and reasoning effort when known, capability used and why, consequential decisions, artifacts, and actual verification results. Keep private information out of material intended for the public repository.
 
+For each task, log the participant's prompt or a sanitized excerpt, the selected model and reasoning effort, work performed, tool installations, and verification in the evidence pack. Update the latest-task summary here to point to that entry. Keep raw traces local.
+
+Latest task: Stage 1 tool setup with `gpt-6.2-sol`, medium effort. See the [prompt, installation record, and checks](CODEX_EVIDENCE_PACK.md#stage-1-tools).
+
 ## Commits and Pull Requests
 
 Start every new commit with `<stage>: <summary>` and end its message with a `Codex: <model> <effort>` line. For example, start with `understand: problem and competitors` and end with `Codex: gpt-6.1-terra medium`. Preserve existing Git history.
