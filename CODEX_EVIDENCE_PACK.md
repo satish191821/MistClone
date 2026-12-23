@@ -67,3 +67,8 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Keep `AGENTS.md` under 80 lines, specify the initial npm commands, add always/ask/never boundaries and the stage PR format, and remove the account-access instruction.
 - **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort to update the guide and verified its scope, line count, links, and whitespace. [Stage notes](docs/stages/02.md#agent-boundaries-and-commands) and [ledger entry](docs/evidence/ledger.md#stage-2-agent-boundaries-and-commands).
+
+### Stage 2 checklist
+
+- **Participant request.** Record the 18 Design tasks as a numbered checklist and check off the three items already done.
+- **Result.** Recorded all 18 items in order and verified that only items 1–3 are checked. Used `gpt-6.2-sol` at medium effort for file editing and followed `mistclone-design` for stage evidence. [Checklist](docs/stages/02.md#checklist) and [ledger entry](docs/evidence/ledger.md#stage-2-checklist).

@@ -67,7 +67,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 - Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
-- Latest task is [Stage 2 agent boundaries and commands](docs/evidence/ledger.md#stage-2-agent-boundaries-and-commands) with `gpt-6.2-sol` at medium effort.
+- Latest task is [Stage 2 checklist](docs/evidence/ledger.md#stage-2-checklist) with `gpt-6.2-sol` at medium effort.
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Close each stage with a PR and `@codex review`. The maintainer handles the merge without squashing and the stage tag.

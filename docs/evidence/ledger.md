@@ -16,6 +16,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-24 | Understand | Rework evidence pack for judges | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-understand`, repository history inspection, workspace editing | Added this ledger and a rule to update it before each commit | Cross-checked dates, commits, model evidence, table rows, and local links | [Locate the local commit](#locate-the-ledger-commit) |
 | 2026-12-24 | Design | Set up the project agent workflow, part 1 | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-design`, official docs, GitHub CLI, Git, Codex app tools, project MCP config | Opened the Stage 1 draft PR and requested review, branched for design, configured Context7, rewrote `AGENTS.md`, and relocated the ledger. No separate tool installations. | Verified the PR and comment on GitHub, parsed the TOML, inspected Context7 with Codex CLI, and checked the line limit, historical rows, Markdown links, and whitespace. Live MCP startup was not exercised. | [Locate the design commit](#stage-2-agent-setup-part-1) |
 | 2026-12-24 | Design | Define agent boundaries, npm commands, and PR format | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-design`, workspace editing, Git CLI | Updated the contributor guide with the Build script names, action boundaries, and PR format. | Checked the diff scope, guide line count, evidence links, and Git whitespace. The npm scripts are specified for the first `package.json`. | [Locate the design commit](#stage-2-agent-boundaries-and-commands) |
+| 2026-12-24 | Design | Add the Stage 2 checklist | `gpt-6.2-sol` | medium | sol medium, file editing, no design needed | Workspace editing, Git CLI, `mistclone-design` evidence guidance | Recorded 18 checklist items and marked items 1–3 done. | Checked numbering, checkbox states, ledger text, evidence links, and Git whitespace. | [Locate the design commit](#stage-2-checklist) |
 
 ## Locate the ledger commit
 
@@ -28,3 +29,7 @@ The Design row records this task. Find its commit locally with `git log -1 --for
 ## Stage 2 agent boundaries and commands
 
 Find this task’s commit locally with `git log -1 --format=%H --grep="^design: agent boundaries and commands$" stage/02-design`.
+
+## Stage 2 checklist
+
+Find this task’s commit locally with `git log -1 --format=%H --grep="^design: stage 2 checklist$" stage/02-design`.
