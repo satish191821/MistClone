@@ -87,3 +87,9 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Add specialist routing, an external-content boundary, and lifecycle skill instructions. Spawn three configured roles, verify them in `/subagents`, and have the scribe write the ledger row.
 - **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort. The interactive picker listed all three requested roles. They answered read-only tasks from worktree excerpts after direct access failed in the nested Windows runtime. [Stage notes](docs/stages/02.md#specialists-and-agent-smoke-test) and [ledger entry](docs/evidence/ledger.md#specialists-and-agent-smoke-test).
+
+### Complete agent setup
+
+- **Participant request.** Install the Addy plugin and limit MistClone to five of its skills, tune and archive personal agents, rewrite the eight lifecycle skills, and add requirements-based checklists.
+- **Model and tools.** Used `gpt-6.2-sol` at medium effort to coordinate the eight recipe edits and verify the local setup. Used `mistclone-design`, the plugin-management skill, the Codex CLI for the marketplace install, and the project scribe for the ledger.
+- **Result.** Verified the five allowed skill manifests and four retained role TOMLs, checked the backup hashes during the move, and reviewed checklist states against the evidence. [Stage notes](docs/stages/02.md#complete-agent-setup) and [ledger entry](docs/evidence/ledger.md#complete-agent-setup).

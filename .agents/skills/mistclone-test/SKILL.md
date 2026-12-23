@@ -5,11 +5,30 @@ description: Validate MistClone’s baseline, failure, and replay behavior with 
 
 # Test MistClone
 
-From the repository root, read `docs/stages/04.md` and `REQUIREMENTS.md`.
+## Read first
 
-Run deterministic fixtures that distinguish failed steps from skipped ones. Check that unsuccessful, interrupted, and unsupported replays never show a verified result.
+Read `AGENTS.md`, `REQUIREMENTS.md`, `docs/design.md`, `docs/stages/04.md`, existing tests, and the repository README when available.
 
-Update the stage file with the work performed, decisions, links, and actual checks. Record the model, effort, and tools used when known.
+## Steps
+
+1. Build a deterministic suite with known-good, known-broken, and unsupported README fixtures and expected reports. Use fakes or fixtures for external services.
+2. Cover first-step and mid-workflow failures, a verified README-only fix, a failed verification, skipped steps, timeouts, and incomplete replay.
+3. Assert the exact diff, pinned revision, runtime profile, ordered steps, and outcomes shown on the shareable report.
+4. Have a human start the isolated E2B run of MistClone’s README by hand after the normal checks. Record the observed result and any failed step, exit code, or sanitized output.
+5. Run the normal checks, record actual commands and results, and link the test artifacts and any remaining gaps.
+
+## Outputs
+
+Fixture and test files, `docs/stages/04.md`, and sanitized manual-run evidence under `docs/evidence/`.
+
+## Done check
+
+Deterministic checks cover passing and failing paths, reports match the recorded runs, and the manually started clean README run has recorded evidence.
+
+## Do not
+
+Call real APIs from automated tests, start the real E2B README run from normal tests or CI, weaken assertions, or omit known verification gaps.
+
 This stage is done only when every box in the checklist in `docs/stages/04.md` is ticked. Tick the boxes in the same commit as the work.
 Agents to spawn: `tester`.
 Specialist: Test Automation Engineer.

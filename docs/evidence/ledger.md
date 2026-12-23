@@ -20,6 +20,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-24 | Design | Add the checklist rule to all lifecycle skills | `gpt-6.2-sol` | medium | sol medium, small edit | `mistclone-design`, workspace editing, Git CLI | Added one completion and same-commit rule to each of the eight skills. | Verified all eight stage references, the single-line additions, ledger and evidence links, and Git whitespace. | [Locate the design commit](#checklist-rule-in-stage-skills) |
 | 2026-12-24 | Design | Add nine project agents | `gpt-6.2-sol` | medium | sol medium, writing files from a given spec | `mistclone-design`, Context7, OpenAI docs, Codex CLI, Git | Merged `origin/main`, added nine role files with a manual E2B rule, and ticked items 4–6. | Verified the merge ancestry, parsed all nine TOMLs, and checked every model and effort against the spec, local catalog, and documented Plus model options. | [Locate the design commit](#nine-project-agents) |
 | 2026-12-24 | Design | Add specialists and smoke-test agents | gpt-6.2-sol | medium | sol medium | mistclone-design, project agents, Codex CLI | Added specialist routing, external-content boundary and eight skill updates. | User-supplied evidence showed all three agent paths in the interactive `/subagents` picker. Direct workspace access in the nested Windows runtime was blocked. Separately, captured read-only responses reported researcher `npm`, scribe `Why this model and effort`, and Codebase Onboarding Engineer `REQUIREMENTS.md`. | [Stage notes](../stages/02.md#specialists-and-agent-smoke-test) |
+| 2026-12-24 | Design | Complete agent setup | gpt-6.2-sol | medium | Medium effort fits coordinated edits across eight stage recipes and evidence files, routine CLI installation, and TOML validation. | mistclone-design, plugin management, Codex CLI, scribe | Addy agent-skills@agent-skills v0.6.21 installed and enabled; five skills allowlisted for MistClone; four personal agents set to Sol medium; eight design files backed up; eight recipes and seven new checklists written; Design item 11 checked. | Checked plugin metadata and five manifests, local TOML and backup, roadmap alignment and checked-box evidence, repo links and whitespace. | [Stage notes](../stages/02.md#complete-agent-setup) |
 
 ## Locate the ledger commit
 
@@ -48,3 +49,7 @@ Find this task’s commit locally with `git log -1 --format=%H --grep="^design: 
 ## Specialists and agent smoke test
 
 Find this task’s commit locally with `git log -1 --format=%H --grep="^design: specialists and agent smoke test$" stage/02-design`.
+
+## Complete agent setup
+
+Find this task's commit locally with `git log -1 --format=%H --grep="^design: complete agent setup$" stage/02-design`.
