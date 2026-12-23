@@ -26,4 +26,6 @@ Use [REQUIREMENTS.md](REQUIREMENTS.md) for product scope and acceptance criteria
 
 ## Commits and Pull Requests
 
-Use a single plain-language commit subject, as in `Start MistClone requirements and Codex evidence`. Add a stage prefix when requested. In each pull request, summarize what changed and why, and link a related issue when one exists. Include screenshots for visible changes when they help reviewers assess the result. Update setup or usage documentation when a change affects how contributors work with the project.
+Start every new commit with `<stage>: <summary>` and end its message with a `Codex: <model> <effort>` line. For example, start with `understand: problem and competitors` and end with `Codex: gpt-6.1-terra medium`. Preserve existing Git history.
+
+In each pull request, summarize what changed and why, and link a related issue when one exists. Include screenshots for visible changes when they help reviewers assess the result. Update setup or usage documentation when a change affects how contributors work with the project.

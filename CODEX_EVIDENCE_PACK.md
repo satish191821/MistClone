@@ -16,7 +16,7 @@ The screenshot confirms Understand and Automate. The six middle rows are working
 
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
-| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | In progress |
+| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Planned |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
@@ -41,13 +41,14 @@ From the workspace, mention the skill name for the current stage, for example `$
 
 - **Participant brief.** Define MistClone around a recurring contributor problem. Check public GitHub README setup on a clean cloud runner, show the first failure live, suggest a documentation change, and verify it in a clean rerun.
 - **Codex task.** Inspect the workspace, read the supplied judging screenshot, turn the brief into acceptance criteria, and establish how future work will be recorded.
-- **Model and effort.** GPT-6 Codex runtime. Exact model-picker label and reasoning effort are unconfirmed. Later entries should record the visible selections and explain why they fit the task.
+- **Model and effort.** The participant confirmed `gpt-6.2-sol` with medium effort for the earlier Stage 1 work and specified `gpt-6.1-terra` with medium effort for the competitor review and closeout.
 - **Capabilities used.** Repository inspection established the local starting point. Screenshot interpretation captured the submission requirements. Workspace editing made the requirements and evidence repeatable across sessions.
-- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) records the verified-fix rule, the report contents, the proposed initial scope, and the participant's stack choices. [AGENTS.md](AGENTS.md) records the contributor and evidence rules.
+- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) records the strict verified-fix rule, the report contents, the Node.js/npm-only scope, and the participant's stack choices. [AGENTS.md](AGENTS.md) records contributor rules and the stage-prefixed commit format with its Codex model and effort line.
 - **Verification.** Documentation review only. Application runs, tests, and deployment evidence are pending implementation.
 - **Stage kickoff.** Used the [Understand skill](.agents/skills/mistclone-understand/SKILL.md) to review the product scope and the Git CLI to record the local baseline. See the [stage evidence](docs/stages/01.md) for the two-run verification rule and open scope decision.
-- **2026-12-23 follow-up.** On `stage/01-understand`, used `mistclone-understand` to record the strict clean rerun, the selected stack and model roles, and the rules for tests, secrets, and commit subjects. Codex runtime was GPT-6. Exact model-picker label and reasoning effort were unconfirmed. Verified the documentation diff, file scope, and `AGENTS.md` line count. [Stage 1 decisions](docs/stages/01.md#2026-12-23--requirements-decisions)
-- **Repository publication.** Codex used the GitHub connector to confirm the account and GitHub CLI and Git to publish both branches. Verified the repository is public, with `main` as the default branch and the requirements commit on `stage/01-understand`. Codex runtime was GPT-6. Exact model-picker label and reasoning effort were unconfirmed. [Baseline commit](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) and [Stage 1 requirements commit](https://github.com/satish191821/MistClone/commit/953238c614852d1faf5fdf4dd8bbd96cf7b89500).
+- **2026-12-23 follow-up.** On `stage/01-understand`, used `mistclone-understand` to record the strict clean rerun, the selected stack and model roles, and the rules for tests, secrets, and commit subjects. Verified the documentation diff, file scope, and `AGENTS.md` line count. [Stage 1 decisions](docs/stages/01.md#2026-12-23--requirements-decisions)
+- **Repository publication.** Codex used the GitHub connector to confirm the account and GitHub CLI and Git to publish both branches. Verified the repository is public, with `main` as the default branch and the requirements commit on `stage/01-understand`. [Baseline commit](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) and [Stage 1 requirements commit](https://github.com/satish191821/MistClone/commit/953238c614852d1faf5fdf4dd8bbd96cf7b89500).
+- **Competitor review and closeout.** Used `mistclone-understand`, web search, and GitHub source reads to check what tools repair and rerun. Recorded direct overlap, distinguished verification of suggested commands from verification of the applied README diff, and finalized the initial Node.js/npm scope. The evidence is source-based. Competitor tools and hosted workflows were not run. [Comparison](docs/problem.md) and [Stage 1 closeout](docs/stages/01.md#competitor-review-and-closeout).
 
 ## Evidence for subsequent stages
 
