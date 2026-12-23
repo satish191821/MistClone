@@ -43,9 +43,10 @@ From the workspace, mention the skill name for the current stage, for example `$
 - **Codex task.** Inspect the workspace, read the supplied judging screenshot, turn the brief into acceptance criteria, and establish how future work will be recorded.
 - **Model and effort.** GPT-6 Codex runtime. Exact model-picker label and reasoning effort are unconfirmed. Later entries should record the visible selections and explain why they fit the task.
 - **Capabilities used.** Repository inspection established the local starting point. Screenshot interpretation captured the submission requirements. Workspace editing made the requirements and evidence repeatable across sessions.
-- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) defines the success condition for a verified fix, the report contents, and a proposed initial scope. [AGENTS.md](AGENTS.md) tells future Codex sessions to update this pack as work progresses. Technology choices remain open for design.
+- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) records the verified-fix rule, the report contents, the proposed initial scope, and the participant's stack choices. [AGENTS.md](AGENTS.md) records the contributor and evidence rules.
 - **Verification.** Documentation review only. Application runs, tests, and deployment evidence are pending implementation.
 - **Stage kickoff.** Used the [Understand skill](.agents/skills/mistclone-understand/SKILL.md) to review the product scope and the Git CLI to record the local baseline. See the [stage evidence](docs/stages/01.md) for the two-run verification rule and open scope decision.
+- **2026-12-23 follow-up.** On `stage/01-understand`, used `mistclone-understand` to record the strict clean rerun, the selected stack and model roles, and the rules for tests, secrets, and commit subjects. Codex runtime was GPT-6. Exact model-picker label and reasoning effort were unconfirmed. Verified the documentation diff, file scope, and `AGENTS.md` line count. [Stage 1 decisions](docs/stages/01.md#2026-12-23--requirements-decisions)
 
 ## Evidence for subsequent stages
 
