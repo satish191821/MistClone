@@ -24,9 +24,9 @@ Tests must never call real APIs. Use deterministic fixtures or test doubles for 
 
 Use [REQUIREMENTS.md](REQUIREMENTS.md) for product scope and acceptance criteria. Start from the [stage index](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and use the Codex skill linked from the active stage. Update the stage file and the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) as work progresses. Record the task, model and reasoning effort when known, capability used and why, consequential decisions, artifacts, and actual verification results. Keep private information out of material intended for the public repository.
 
-For each task, log the participant's prompt or a sanitized excerpt, the selected model and reasoning effort, work performed, tool installations, and verification in the evidence pack. Update the latest-task summary here to point to that entry. Keep raw traces local.
+Before committing each task, append one row to the [task ledger](CODEX_EVIDENCE_PACK.md#task-ledger). Record the participant's prompt or a sanitized excerpt in the evidence pack, along with the selected model and reasoning effort, work performed, tool installations, and verification. Update the latest-task summary here to point to that entry. Keep raw traces local.
 
-New chats should start with [handover.md](handover.md). Latest task: project handover with `gpt-6.2-sol`, medium effort. See the [handover evidence](CODEX_EVIDENCE_PACK.md#project-handover).
+New chats should start with [handover.md](handover.md). Latest task: evidence ledger with `gpt-6.2-sol`, medium effort. See the [ledger update](CODEX_EVIDENCE_PACK.md#evidence-ledger-update).
 
 ## Commits and Pull Requests
 
