@@ -4,7 +4,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 ## Multi-Agent Workflow
 
 - Start new chats with [handover.md](handover.md). Find the active stage in the [evidence pack](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and read its `.agents/skills/mistclone-<stage>/SKILL.md` before starting.
-- Use the stage routing below once the project roles exist. Until then, the parent handles the work, checks the diff, and records the evidence directly.
+- Use the project roles in `.codex/agents/` and follow the stage routing below.
 - For planning and design, run `researcher` and `architect` in parallel and use their findings before writing. For code, assign each independent module to a `builder` who writes its tests.
 - Have the read-only `reviewer` sign off on the diff after findings are fixed. Then have `scribe` append one row to the [task ledger](docs/evidence/ledger.md) before committing.
 
@@ -42,9 +42,9 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 ## Folders
 
-- `.agents/skills/` contains the eight lifecycle skills. `.codex/` contains the project Codex config.
+- `.agents/skills/` contains the eight lifecycle skills. `.codex/` contains the project Codex config and `.codex/agents/` contains the nine project roles.
 - `docs/stages/` holds stage notes, `docs/evidence/` holds the ledger, and [docs/problem.md](docs/problem.md) covers the problem and competitors.
-- Planned folders from the agent spec are `.codex/agents/`, `src/`, and `tests/`. Asset placement is planned and will be documented when assets land.
+- Planned folders from the agent spec are `src/` and `tests/`. Asset placement is planned and will be documented when assets land.
 
 ## Commands
 
@@ -67,7 +67,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 - Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
-- Latest task is [Checklist rule in stage skills](docs/evidence/ledger.md#checklist-rule-in-stage-skills) with `gpt-6.2-sol` at medium effort.
+- Latest task is [Nine project agents](docs/evidence/ledger.md#nine-project-agents) with `gpt-6.2-sol` at medium effort.
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Close each stage with a PR and `@codex review`. The maintainer handles the merge without squashing and the stage tag.
