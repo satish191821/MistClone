@@ -2,21 +2,48 @@
 
 ## Challenge checklist
 
-Source: GeeksforGeeks 1-Month Build Challenge screenshot provided by the participant. The challenge calls for a solo project covering eight lifecycle stages from **Understand** to **Automate**. The screenshot gives the deadline as one month from the workshop date. The participant is planning for **31 December**. The exact submission cutoff and six intermediate stage names still need the workshop materials.
+The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across eight lifecycle stages and a deadline one month after the workshop. The participant is planning for **31 December**.
 
 | Submission item | Status | Evidence |
 | --- | --- | --- |
-| Public GitHub repository with commit history and `AGENTS.md` | Pending publication | The local baseline contains [AGENTS.md](AGENTS.md), the requirements, and the stage files and skills. |
-| Codex Evidence Pack covering stages and models used | In progress | This file starts with Stage 1. |
+| Public GitHub repository with commit history and `AGENTS.md` | Published | [MistClone on GitHub](https://github.com/satish191821/MistClone) is public and includes [AGENTS.md](AGENTS.md). |
+| Codex Evidence Pack covering stages and models used | In progress | [Task ledger](#task-ledger) and [stage evidence](#stage-notes). |
 | Live URL or runnable release | Pending | A live website is the planned target. |
+
+## Judging criteria
+
+| Criterion | Points | Evidence to review |
+| --- | ---: | --- |
+| Lifecycle Coverage and Depth | 30 | [Stage index](#lifecycle-stages) and [task results](#task-ledger). |
+| Codex Capability Use and Fit | 25 | Capabilities used and results in the [task ledger](#task-ledger). |
+| Model and Reasoning-Effort Discipline | 20 | Model, effort, and recorded selection rationale in the [task ledger](#task-ledger). |
+| Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
+| Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
+
+## Task ledger
+
+Dates use the local Git commit date. The first four tasks landed in one baseline commit. Links marked local resolve on GitHub after publication.
+
+| Date | Stage | Task | Model | Effort | Why this model and effort | Codex features used | Result | How it was checked | Commit link |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | Understand | Write contributor guide | unknown | unknown | unknown | Workspace editing | Created `AGENTS.md` | Read the file back from the project folder | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
+| 2026-12-23 | Understand | Gather requirements and start evidence pack | `gpt-6.2-sol` | medium | unknown | Screenshot interpretation, repository inspection, workspace editing | Drafted requirements, acceptance criteria, and judging checklist | Checked the brief and challenge screenshot and verified Markdown links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
+| 2026-12-23 | Understand | Set up stage files and skills | unknown | unknown | unknown | `skill-creator`, documentation lookup, workspace editing | Created eight stage files and eight repository skills | Validated all eight skills and checked local links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
+| 2026-12-23 | Understand | Initialize local Git repository | `gpt-6.2-sol` | medium | unknown | `mistclone-understand`, Git CLI | Added `.gitignore` and committed the baseline on `main` | Checked ignore rules, staged file list, and clean working tree | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
+| 2026-12-23 | Understand | Set verification, stack, and contributor rules | `gpt-6.2-sol` | medium | unknown | `mistclone-understand`, Git CLI | Recorded the clean full rerun rule and stack on `stage/01-understand` | Reviewed the four-file diff and checked the `AGENTS.md` line limit | [953238c](https://github.com/satish191821/MistClone/commit/953238c614852d1faf5fdf4dd8bbd96cf7b89500) |
+| 2026-12-24 | Understand | Publish the repository and branches | unknown | unknown | unknown | GitHub connector, GitHub CLI, Git CLI | Published `main` and `stage/01-understand` with their history | Verified public visibility, default branch, and remote commit IDs | [82445df](https://github.com/satish191821/MistClone/commit/82445dfb8597ced3b3a8c42d0da4579f169ff2c1) |
+| 2026-12-24 | Understand | Research competitors and close Stage 1 | `gpt-6.1-terra` | medium | Participant specified both. Rationale unknown. | `mistclone-understand`, web search, read-only GitHub CLI | Compared seven tools, finalized Node.js/npm scope, and added commit format | Inspected public documentation and source and validated the local docs | [e220bf6 · local](https://github.com/satish191821/MistClone/commit/e220bf63ce104eed7f6e3a63f94e392e13c78de0) |
+| 2026-12-24 | Understand | Install Stage 1 tools | `gpt-6.2-sol` | medium | Participant kept the current selection. Rationale unknown. | Plugin directory search, `skill-installer` guidance, Codex marketplace CLI, upstream installer | Installed AgentTrace and two Agency Agents roles and ignored raw traces | Verified static hooks, CLI version, both TOML files, and Git ignore rules | [b48cd51 · local](https://github.com/satish191821/MistClone/commit/b48cd51b9774f5b45a825aa54e555ec4fcd44635) |
+| 2026-12-24 | Understand | Prepare and commit project handover | `gpt-6.2-sol` | medium | Existing selection recorded. Participant specified both for the commit. Rationale unknown. | Codex project metadata, workspace editing, Git CLI | Added `handover.md` with project context and starter prompt | Checked the local project root, Git remote, branch, Markdown links, and staged files | [8d28298 · local](https://github.com/satish191821/MistClone/commit/8d28298211d9f8e05aaed29eedd9d198ceaa1e07) |
+| 2026-12-24 | Understand | Rework evidence pack for judges | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-understand`, repository history inspection, workspace editing | Added this ledger and a rule to update it before each commit | Cross-checked dates, commits, model evidence, table rows, and local links | [Locate the local commit](#locate-the-ledger-commit) |
 
 ## Lifecycle stages
 
-The screenshot confirms Understand and Automate. The six middle rows are working labels and will be reconciled with the workshop sequence. Each stage has an evidence file and a dedicated repository-local Codex skill. The stage file records actual usage and results as work happens.
+We use these eight stage names and will rename them if the official list differs.
 
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
-| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | In progress |
+| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Planned |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
@@ -25,28 +52,27 @@ The screenshot confirms Understand and Automate. The six middle rows are working
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
 | 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Planned |
 
-From the workspace, mention the skill name for the current stage, for example `$mistclone-understand`. Record any connector, MCP tool, or dedicated review agent in the stage where it actually contributes.
+## Stage notes
 
-## Judging criteria
+### Stage 1 — Understand
 
-| Criterion | Points | Evidence to capture as work progresses |
-| --- | ---: | --- |
-| Lifecycle Coverage and Depth | 30 | Artifacts, decisions, and outcomes for all eight stages. |
-| Codex Capability Use and Fit | 25 | Concrete examples showing what each capability contributed to the task. |
-| Model and Reasoning-Effort Discipline | 20 | Actual model and effort per task where visible, the reason for each selection or change, and the result. |
-| Working Result and Engineering Craft | 15 | Reproducible failure and repair runs, test results, and live URL or runnable release. |
-| Problem Worth Solving and Originality | 10 | User problem, a concrete case of README drift, and a report showing a tested fix. |
+- **Brief.** Check a public GitHub README on a clean machine, show the first failure, and verify the exact documentation diff with a full setup rerun on a second clean machine at the same commit. V1 covers Node.js projects with an npm lockfile. [Requirements](REQUIREMENTS.md) and [Stage 1 decisions](docs/stages/01.md).
+- **Competitor finding.** README Proof and `readme-ci` already repair and rerun README steps. MistClone focuses on a shareable report tying the exact diff, pinned commit, and both runs together. The comparison used documentation and source, and hosted behavior was not tested. [Competitor review](docs/problem.md).
+- **Evidence limit.** Stage 1 verified documentation and tooling. Product runs, tests, and deployment evidence are pending.
 
-## Stage 1 — Understand
+### Stage 1 tools
 
-- **Participant brief.** Define MistClone around a recurring contributor problem. Check public GitHub README setup on a clean cloud runner, show the first failure live, suggest a documentation change, and verify it in a clean rerun.
-- **Codex task.** Inspect the workspace, read the supplied judging screenshot, turn the brief into acceptance criteria, and establish how future work will be recorded.
-- **Model and effort.** GPT-6 Codex runtime. Exact model-picker label and reasoning effort are unconfirmed. Later entries should record the visible selections and explain why they fit the task.
-- **Capabilities used.** Repository inspection established the local starting point. Screenshot interpretation captured the submission requirements. Workspace editing made the requirements and evidence repeatable across sessions.
-- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) defines the success condition for a verified fix, the report contents, and a proposed initial scope. [AGENTS.md](AGENTS.md) tells future Codex sessions to update this pack as work progresses. Technology choices remain open for design.
-- **Verification.** Documentation review only. Application runs, tests, and deployment evidence are pending implementation.
-- **Stage kickoff.** Used the [Understand skill](.agents/skills/mistclone-understand/SKILL.md) to review the product scope and the Git CLI to record the local baseline. See the [stage evidence](docs/stages/01.md) for the two-run verification rule and open scope decision.
+- **Participant request.** Install AgentTrace from its marketplace, keep its logs out of Git, and install the DX Engineer and Codebase Onboarding Engineer roles from Agency Agents. Record the prompt, model, effort, and checks.
+- **Installation evidence.** AgentTrace plugin and CLI v0.146.0 passed static checks for all nine hooks. Hook trust and live capture remain unverified. Both Agency Agents TOML files parsed and matched the upstream converter output. [AgentTrace setup](https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/codex-plugin.md), [Agency Agents source revision](https://github.com/msitarzewski/agency-agents/commit/b279797b8f4427a466657b6e051cc329c1374a5b), and [ignore rules](.gitignore).
 
-## Evidence for subsequent stages
+### Project handover
 
-For each stage, add the official stage name, participant brief, model and reasoning effort, capability used and why, decisions, links to artifacts or commits, and the actual verification outcome. Add a short prompt excerpt or sanitized screenshot when it helps reviewers assess the work. Mark gaps explicitly. A skill is a reusable workflow guide. MCP is a standard that can expose tools or data to Codex. A connector links Codex to an external service such as GitHub. Record these when they contribute to the work. Keep account details, tokens, and private links out of the submission.
+- **Participant request.** Add a project file so a new Codex chat can find the workspace, GitHub repository, and current project context. The [handover](handover.md) includes project state, design questions, and a starter prompt.
+
+### Evidence ledger update
+
+- **Participant request.** Commit the handover, then make the evidence pack easy to score with a per-task ledger, concise stage notes, and a contributor rule to record tasks before committing.
+
+#### Locate the ledger commit
+
+The commit containing this row receives its hash after the file is recorded. Find it locally with `git log -1 --format=%H --grep="^understand: evidence pack ledger$" stage/01-understand`.

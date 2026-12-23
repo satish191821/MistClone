@@ -9,6 +9,9 @@ node_modules/
 coverage/
 *.log
 
+# Local AgentTrace session data
+.agent-traces/
+
 # OS metadata
 .DS_Store
 Thumbs.db
