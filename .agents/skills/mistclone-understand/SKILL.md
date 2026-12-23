@@ -11,3 +11,6 @@ Review `REQUIREMENTS.md` against the participant brief. Identify what the two cl
 
 Update the stage file with the work performed, decisions, links, and actual checks. Record the model, effort, and tools used when known.
 This stage is done only when every box in the checklist in `docs/stages/01.md` is ticked. Tick the boxes in the same commit as the work.
+Agents to spawn: `researcher`, then `architect`.
+Specialist: Codebase Onboarding Engineer + DX Engineer.
+End of task: spawn `scribe` to append the ledger row, then commit.

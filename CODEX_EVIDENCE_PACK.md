@@ -82,3 +82,8 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Merge `origin/main`, create the nine project roles from the spec and stage table, keep the tester’s live E2B run manual, and verify the role files and Plus model availability.
 - **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort, Context7 and OpenAI docs for the role schema, Git for the merge, and the Codex CLI catalog and Plus docs for the model check. All nine files parsed and matched the spec. [Stage notes](docs/stages/02.md#nine-project-agents) and [ledger entry](docs/evidence/ledger.md#nine-project-agents).
+
+### Specialists and agent smoke test
+
+- **Participant request.** Add specialist routing, an external-content boundary, and lifecycle skill instructions. Spawn three configured roles, verify them in `/subagents`, and have the scribe write the ledger row.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort. The interactive picker listed all three requested roles. They answered read-only tasks from worktree excerpts after direct access failed in the nested Windows runtime. [Stage notes](docs/stages/02.md#specialists-and-agent-smoke-test) and [ledger entry](docs/evidence/ledger.md#specialists-and-agent-smoke-test).

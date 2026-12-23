@@ -11,3 +11,6 @@ Use the selected platform’s deployment tools when available. Verify the public
 
 Update the stage file with the work performed, decisions, links, and actual checks. Record the model, effort, and tools used when known.
 This stage is done only when every box in the checklist in `docs/stages/07.md` is ticked. Tick the boxes in the same commit as the work.
+Agents to spawn: `releaser`.
+Specialist: None.
+End of task: spawn `scribe` to append the ledger row, then commit.

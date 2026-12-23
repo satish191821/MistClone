@@ -19,6 +19,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-24 | Design | Add the Stage 2 checklist | `gpt-6.2-sol` | medium | sol medium, file editing, no design needed | Workspace editing, Git CLI, `mistclone-design` evidence guidance | Recorded 18 checklist items and marked items 1–3 done. | Checked numbering, checkbox states, ledger text, evidence links, and Git whitespace. | [Locate the design commit](#stage-2-checklist) |
 | 2026-12-24 | Design | Add the checklist rule to all lifecycle skills | `gpt-6.2-sol` | medium | sol medium, small edit | `mistclone-design`, workspace editing, Git CLI | Added one completion and same-commit rule to each of the eight skills. | Verified all eight stage references, the single-line additions, ledger and evidence links, and Git whitespace. | [Locate the design commit](#checklist-rule-in-stage-skills) |
 | 2026-12-24 | Design | Add nine project agents | `gpt-6.2-sol` | medium | sol medium, writing files from a given spec | `mistclone-design`, Context7, OpenAI docs, Codex CLI, Git | Merged `origin/main`, added nine role files with a manual E2B rule, and ticked items 4–6. | Verified the merge ancestry, parsed all nine TOMLs, and checked every model and effort against the spec, local catalog, and documented Plus model options. | [Locate the design commit](#nine-project-agents) |
+| 2026-12-24 | Design | Add specialists and smoke-test agents | gpt-6.2-sol | medium | sol medium | mistclone-design, project agents, Codex CLI | Added specialist routing, external-content boundary and eight skill updates. | User-supplied evidence showed all three agent paths in the interactive `/subagents` picker. Direct workspace access in the nested Windows runtime was blocked. Separately, captured read-only responses reported researcher `npm`, scribe `Why this model and effort`, and Codebase Onboarding Engineer `REQUIREMENTS.md`. | [Stage notes](../stages/02.md#specialists-and-agent-smoke-test) |
 
 ## Locate the ledger commit
 
@@ -43,3 +44,7 @@ Find this task’s commit locally with `git log -1 --format=%H --grep="^design: 
 ## Nine project agents
 
 Find this task’s commit locally with `git log -1 --format=%H --grep="^design: nine project agents$" stage/02-design`.
+
+## Specialists and agent smoke test
+
+Find this task’s commit locally with `git log -1 --format=%H --grep="^design: specialists and agent smoke test$" stage/02-design`.
