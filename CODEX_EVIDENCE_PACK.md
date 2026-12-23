@@ -1,0 +1,52 @@
+# MistClone Codex Evidence Pack
+
+## Challenge checklist
+
+Source: GeeksforGeeks 1-Month Build Challenge screenshot provided by the participant. The challenge calls for a solo project covering eight lifecycle stages from **Understand** to **Automate**. The screenshot gives the deadline as one month from the workshop date. The participant is planning for **31 December**. The exact submission cutoff and six intermediate stage names still need the workshop materials.
+
+| Submission item | Status | Evidence |
+| --- | --- | --- |
+| Public GitHub repository with commit history and `AGENTS.md` | Pending publication | The local baseline contains [AGENTS.md](AGENTS.md), the requirements, and the stage files and skills. |
+| Codex Evidence Pack covering stages and models used | In progress | This file starts with Stage 1. |
+| Live URL or runnable release | Pending | A live website is the planned target. |
+
+## Lifecycle stages
+
+The screenshot confirms Understand and Automate. The six middle rows are working labels and will be reconciled with the workshop sequence. Each stage has an evidence file and a dedicated repository-local Codex skill. The stage file records actual usage and results as work happens.
+
+| Stage | Evidence file | Codex skill | Status |
+| --- | --- | --- | --- |
+| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | In progress |
+| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Planned |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
+| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
+| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
+| 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
+| 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Planned |
+
+From the workspace, mention the skill name for the current stage, for example `$mistclone-understand`. Record any connector, MCP tool, or dedicated review agent in the stage where it actually contributes.
+
+## Judging criteria
+
+| Criterion | Points | Evidence to capture as work progresses |
+| --- | ---: | --- |
+| Lifecycle Coverage and Depth | 30 | Artifacts, decisions, and outcomes for all eight stages. |
+| Codex Capability Use and Fit | 25 | Concrete examples showing what each capability contributed to the task. |
+| Model and Reasoning-Effort Discipline | 20 | Actual model and effort per task where visible, the reason for each selection or change, and the result. |
+| Working Result and Engineering Craft | 15 | Reproducible failure and repair runs, test results, and live URL or runnable release. |
+| Problem Worth Solving and Originality | 10 | User problem, a concrete case of README drift, and a report showing a tested fix. |
+
+## Stage 1 — Understand
+
+- **Participant brief.** Define MistClone around a recurring contributor problem. Check public GitHub README setup on a clean cloud runner, show the first failure live, suggest a documentation change, and verify it in a clean rerun.
+- **Codex task.** Inspect the workspace, read the supplied judging screenshot, turn the brief into acceptance criteria, and establish how future work will be recorded.
+- **Model and effort.** GPT-6 Codex runtime. Exact model-picker label and reasoning effort are unconfirmed. Later entries should record the visible selections and explain why they fit the task.
+- **Capabilities used.** Repository inspection established the local starting point. Screenshot interpretation captured the submission requirements. Workspace editing made the requirements and evidence repeatable across sessions.
+- **Decisions and artifacts.** [REQUIREMENTS.md](REQUIREMENTS.md) defines the success condition for a verified fix, the report contents, and a proposed initial scope. [AGENTS.md](AGENTS.md) tells future Codex sessions to update this pack as work progresses. Technology choices remain open for design.
+- **Verification.** Documentation review only. Application runs, tests, and deployment evidence are pending implementation.
+- **Stage kickoff.** Used the [Understand skill](.agents/skills/mistclone-understand/SKILL.md) to review the product scope and the Git CLI to record the local baseline. See the [stage evidence](docs/stages/01.md) for the two-run verification rule and open scope decision.
+
+## Evidence for subsequent stages
+
+For each stage, add the official stage name, participant brief, model and reasoning effort, capability used and why, decisions, links to artifacts or commits, and the actual verification outcome. Add a short prompt excerpt or sanitized screenshot when it helps reviewers assess the work. Mark gaps explicitly. A skill is a reusable workflow guide. MCP is a standard that can expose tools or data to Codex. A connector links Codex to an external service such as GitHub. Record these when they contribute to the work. Keep account details, tokens, and private links out of the submission.
