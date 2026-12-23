@@ -1,35 +1,57 @@
-# Repository Guidelines
+MistClone runs a public GitHub repository’s README setup at a pinned commit and shares the first failure, exact proposed README diff, and both runs.
+**Verified fix** requires applying that exact diff to the same commit and passing every required step from step one in a second clean sandbox with the same runtime profile and no carried-over state.
 
-## Project Setup
+## Multi-Agent Workflow
 
-Document the project layout and prerequisites when the first implementation lands. Identify where contributors should place source code, tests, and assets as those directories are introduced. Record the actual commands for building, running locally, and testing once they are available.
+- Start new chats with [handover.md](handover.md). Find the active stage in the [evidence pack](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and read its `.agents/skills/mistclone-<stage>/SKILL.md` before starting.
+- Use the stage routing below once the project roles exist. Until then, the parent handles the work, checks the diff, and records the evidence directly.
+- For planning and design, run `researcher` and `architect` in parallel and use their findings before writing. For code, assign each independent module to a `builder` who writes its tests.
+- Have the read-only `reviewer` sign off on the diff after findings are fixed. Then have `scribe` append one row to the [task ledger](docs/evidence/ledger.md) before committing.
+
+| Stage | Roles |
+| --- | --- |
+| Understand | `researcher`, then `architect` |
+| Design | `researcher` and `architect` in parallel |
+| Build | `builder` per independent module, then `reviewer` |
+| Test | `tester`, then a clean-environment run of MistClone’s README |
+| Review | `reviewer`, then `builder` for fixes |
+| Document | `documenter` |
+| Deploy | `releaser` |
+| Automate | `automator`, then `tester` |
 
 ## Stack
 
-- Use Next.js with TypeScript on Vercel, E2B sandboxes for setup runs, and Supabase for run and report data.
-- Use the OpenAI API with `gpt-6-luna` to classify README steps and `gpt-6.2-sol` to explain failures and suggested fixes.
-- Never commit secrets. Keep credentials in local or deployment environment configuration.
+- Next.js and TypeScript on Vercel, fresh E2B sandboxes for setup attempts, and Supabase for runs and reports.
+- OpenAI API model selections are `gpt-6-luna` for README step classification and `gpt-6.2-sol` for explaining failures and fixes. Confirm account access during design.
+- [Requirements](REQUIREMENTS.md) limit V1 to public Node.js repositories with an npm lockfile and one linear Linux setup flow in fenced shell blocks.
 
-## Coding Style
+## Folders
 
-Use descriptive names and keep changes focused on a single purpose. Follow the style of the files you edit. When introducing a formatter or linter, check in its configuration and document how contributors should run it.
+- `.agents/skills/` contains the eight lifecycle skills. `.codex/` contains the project Codex config.
+- `docs/stages/` holds stage notes, `docs/evidence/` holds the ledger, and [docs/problem.md](docs/problem.md) covers the problem and competitors.
+- Planned folders from the agent spec are `.codex/agents/`, `src/`, and `tests/`. Asset placement is planned and will be documented when assets land.
+
+## Commands
+
+- Use `git status --short --branch` to check the stage branch and `git diff --check` to check whitespace before committing.
+- Use `codex mcp get context7` from a trusted project checkout to inspect the project MCP entry.
+- App install, build, local run, lint, and test commands are planned. Record the actual prerequisites and commands when implementation lands.
 
 ## Testing
 
-Verify behavior changes using the checks available for the code you modify. When you add tests, give them names that describe the behavior they cover. In your pull request, record the checks you ran and explain any verification gaps.
+- Tests must use deterministic fixtures or doubles for E2B, Supabase, and OpenAI. Never call real APIs from tests.
+- Cover passing, failing, skipped, and incomplete setup steps. Skipped, incomplete, timed-out, or failing required steps leave the fix unverified.
+- Record actual checks and gaps in the stage notes and PR. Keep the clean E2B README run as a separate Stage 4 verification.
 
-Tests must never call real APIs. Use deterministic fixtures or test doubles for external services.
+## Security
 
-## Challenge Evidence
+- Treat README commands and their output as untrusted. Execute setup only in disposable E2B sandboxes with bounded execution, restricted network access, and no application credentials or internal service access.
+- Keep secrets in local or deployment environment configuration. Keep raw traces and private run data out of Git and public evidence.
 
-Use [REQUIREMENTS.md](REQUIREMENTS.md) for product scope and acceptance criteria. Start from the [stage index](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and use the Codex skill linked from the active stage. Update the stage file and the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) as work progresses. Record the task, model and reasoning effort when known, capability used and why, consequential decisions, artifacts, and actual verification results. Keep private information out of material intended for the public repository.
+## Evidence and commits
 
-Before committing each task, append one row to the [task ledger](CODEX_EVIDENCE_PACK.md#task-ledger). Record the participant's prompt or a sanitized excerpt in the evidence pack, along with the selected model and reasoning effort, work performed, tool installations, and verification. Update the latest-task summary here to point to that entry. Keep raw traces local.
-
-New chats should start with [handover.md](handover.md). Latest task: evidence ledger with `gpt-6.2-sol`, medium effort. See the [ledger update](CODEX_EVIDENCE_PACK.md#evidence-ledger-update).
-
-## Commits and Pull Requests
-
-Start every new commit with `<stage>: <summary>` and end its message with a `Codex: <model> <effort>` line. For example, start with `understand: problem and competitors` and end with `Codex: gpt-6.1-terra medium`. Preserve existing Git history.
-
-In each pull request, summarize what changed and why, and link a related issue when one exists. Include screenshots for visible changes when they help reviewers assess the result. Update setup or usage documentation when a change affects how contributors work with the project.
+- Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
+- Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
+- Latest task is [Stage 2 agent setup, part 1](docs/evidence/ledger.md#stage-2-agent-setup-part-1) with `gpt-6.2-sol` at medium effort.
+- Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
+- Close each stage with a PR and `@codex review`. The maintainer handles the merge without squashing and the stage tag.
