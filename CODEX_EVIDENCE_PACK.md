@@ -58,6 +58,12 @@ From the workspace, mention the skill name for the current stage, for example `$
 - **Trace verification.** The static verification found the executable and all nine configured hooks. Hook trust and live capture remain unverified. Git ignore checks covered `.agent-traces/` at the repository root and in nested directories. [Ignore rules](.gitignore)
 - **Agency Agents.** Used the upstream Codex converter and installer to install only DX Engineer and Codebase Onboarding Engineer into `~/.codex/agents/`. Verified that both installed TOML files parse and match the generated files. The DX role helps review onboarding friction, and the onboarding role maps project structure and setup using source evidence. [Codex integration guide](https://github.com/msitarzewski/agency-agents/blob/main/integrations/codex/README.md) and [source revision](https://github.com/msitarzewski/agency-agents/commit/b279797b8f4427a466657b6e051cc329c1374a5b).
 
+### Project handover
+
+- **Participant prompt.** Create `handover.md` in the project files so a new Codex chat can find the working folder, GitHub repository, and project context.
+- **Model and effort.** `gpt-6.2-sol`, medium effort, confirmed in Codex thread settings.
+- **Work and checks.** Used Codex project metadata and local Git to confirm the project root, remote, and branch. Created a [root-level handover](handover.md) with the verified-fix rule, scope, stack, stage status, next design decisions, and a starter prompt. Linked it from [AGENTS.md](AGENTS.md).
+
 ## Evidence for subsequent stages
 
 For each stage, add the official stage name, participant brief, model and reasoning effort, capability used and why, decisions, links to artifacts or commits, and the actual verification outcome. Add a short prompt excerpt or sanitized screenshot when it helps reviewers assess the work. Mark gaps explicitly. A skill is a reusable workflow guide. MCP is a standard that can expose tools or data to Codex. A connector links Codex to an external service such as GitHub. Record these when they contribute to the work. Keep account details, tokens, and private links out of the submission.

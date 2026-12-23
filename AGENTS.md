@@ -26,7 +26,7 @@ Use [REQUIREMENTS.md](REQUIREMENTS.md) for product scope and acceptance criteria
 
 For each task, log the participant's prompt or a sanitized excerpt, the selected model and reasoning effort, work performed, tool installations, and verification in the evidence pack. Update the latest-task summary here to point to that entry. Keep raw traces local.
 
-Latest task: Stage 1 tool setup with `gpt-6.2-sol`, medium effort. See the [prompt, installation record, and checks](CODEX_EVIDENCE_PACK.md#stage-1-tools).
+New chats should start with [handover.md](handover.md). Latest task: project handover with `gpt-6.2-sol`, medium effort. See the [handover evidence](CODEX_EVIDENCE_PACK.md#project-handover).
 
 ## Commits and Pull Requests
 
