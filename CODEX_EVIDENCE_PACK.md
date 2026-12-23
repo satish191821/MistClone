@@ -6,7 +6,7 @@ Source: GeeksforGeeks 1-Month Build Challenge screenshot provided by the partici
 
 | Submission item | Status | Evidence |
 | --- | --- | --- |
-| Public GitHub repository with commit history and `AGENTS.md` | Pending publication | The local baseline contains [AGENTS.md](AGENTS.md), the requirements, and the stage files and skills. |
+| Public GitHub repository with commit history and `AGENTS.md` | Published | [MistClone on GitHub](https://github.com/satish191821/MistClone) is public and includes [AGENTS.md](AGENTS.md). |
 | Codex Evidence Pack covering stages and models used | In progress | This file starts with Stage 1. |
 | Live URL or runnable release | Pending | A live website is the planned target. |
 
@@ -47,6 +47,7 @@ From the workspace, mention the skill name for the current stage, for example `$
 - **Verification.** Documentation review only. Application runs, tests, and deployment evidence are pending implementation.
 - **Stage kickoff.** Used the [Understand skill](.agents/skills/mistclone-understand/SKILL.md) to review the product scope and the Git CLI to record the local baseline. See the [stage evidence](docs/stages/01.md) for the two-run verification rule and open scope decision.
 - **2026-12-23 follow-up.** On `stage/01-understand`, used `mistclone-understand` to record the strict clean rerun, the selected stack and model roles, and the rules for tests, secrets, and commit subjects. Codex runtime was GPT-6. Exact model-picker label and reasoning effort were unconfirmed. Verified the documentation diff, file scope, and `AGENTS.md` line count. [Stage 1 decisions](docs/stages/01.md#2026-12-23--requirements-decisions)
+- **Repository publication.** Codex used the GitHub connector to confirm the account and GitHub CLI and Git to publish both branches. Verified the repository is public, with `main` as the default branch and the requirements commit on `stage/01-understand`. Codex runtime was GPT-6. Exact model-picker label and reasoning effort were unconfirmed. [Baseline commit](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) and [Stage 1 requirements commit](https://github.com/satish191821/MistClone/commit/953238c614852d1faf5fdf4dd8bbd96cf7b89500).
 
 ## Evidence for subsequent stages
 
