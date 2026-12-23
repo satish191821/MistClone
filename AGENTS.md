@@ -22,8 +22,23 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 ## Stack
 
 - Next.js and TypeScript on Vercel, fresh E2B sandboxes for setup attempts, and Supabase for runs and reports.
-- OpenAI API model selections are `gpt-6-luna` for README step classification and `gpt-6.2-sol` for explaining failures and fixes. Confirm account access during design.
+- OpenAI API model selections are `gpt-6-luna` for README step classification and `gpt-6.2-sol` for explaining failures and fixes.
 - [Requirements](REQUIREMENTS.md) limit V1 to public Node.js repositories with an npm lockfile and one linear Linux setup flow in fenced shell blocks.
+
+## Boundaries
+
+**Always**
+
+- Write tests with the code. Run `npm test` and `npm run lint` before finishing code changes.
+- Make one commit per task and add its ledger row before committing.
+
+**Ask me first**
+
+- Adding dependencies, changing the Supabase schema or `.codex/config.toml`, deleting files, or doing anything involving environment variables.
+
+**Never**
+
+- Commit secrets or `.env`, call real APIs in tests, run README commands outside the E2B sandbox, or push directly to `main`.
 
 ## Folders
 
@@ -33,9 +48,9 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 ## Commands
 
-- Use `git status --short --branch` to check the stage branch and `git diff --check` to check whitespace before committing.
-- Use `codex mcp get context7` from a trusted project checkout to inspect the project MCP entry.
-- App install, build, local run, lint, and test commands are planned. Record the actual prerequisites and commands when implementation lands.
+- Install from the npm lockfile with `npm ci`.
+- Define `dev`, `test`, `lint`, and `typecheck` in the first `package.json` so contributors can run `npm run dev`, `npm test`, `npm run lint`, and `npm run typecheck`.
+- Run `git diff --check` before committing.
 
 ## Testing
 
@@ -52,6 +67,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 - Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
-- Latest task is [Stage 2 agent setup, part 1](docs/evidence/ledger.md#stage-2-agent-setup-part-1) with `gpt-6.2-sol` at medium effort.
+- Latest task is [Stage 2 agent boundaries and commands](docs/evidence/ledger.md#stage-2-agent-boundaries-and-commands) with `gpt-6.2-sol` at medium effort.
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
+- Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Close each stage with a PR and `@codex review`. The maintainer handles the merge without squashing and the stage tag.

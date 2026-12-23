@@ -62,3 +62,8 @@ We use these eight stage names and will rename them if the official list differs
 - **Selected model and effort.** `gpt-6.2-sol`, medium, as specified by the participant. Used the stage skill to record design evidence, the official docs for config verification, GitHub CLI for the PR and review request, Git for the branch, and the Codex app tools to attach the PR and title the chat.
 - **Tool changes.** Added Context7 to the project config. This task involved no separate tool installations.
 - **Result.** [Stage 1 draft PR](https://github.com/satish191821/MistClone/pull/1), [review request](https://github.com/satish191821/MistClone/pull/1#issuecomment-8006161920), [config decisions and checks](docs/stages/02.md#agent-system-part-1), and [ledger entry](docs/evidence/ledger.md#stage-2-agent-setup-part-1).
+
+### Stage 2 agent boundaries and commands
+
+- **Participant request.** Keep `AGENTS.md` under 80 lines, specify the initial npm commands, add always/ask/never boundaries and the stage PR format, and remove the account-access instruction.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort to update the guide and verified its scope, line count, links, and whitespace. [Stage notes](docs/stages/02.md#agent-boundaries-and-commands) and [ledger entry](docs/evidence/ledger.md#stage-2-agent-boundaries-and-commands).
