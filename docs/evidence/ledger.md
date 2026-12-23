@@ -17,6 +17,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-24 | Design | Set up the project agent workflow, part 1 | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-design`, official docs, GitHub CLI, Git, Codex app tools, project MCP config | Opened the Stage 1 draft PR and requested review, branched for design, configured Context7, rewrote `AGENTS.md`, and relocated the ledger. No separate tool installations. | Verified the PR and comment on GitHub, parsed the TOML, inspected Context7 with Codex CLI, and checked the line limit, historical rows, Markdown links, and whitespace. Live MCP startup was not exercised. | [Locate the design commit](#stage-2-agent-setup-part-1) |
 | 2026-12-24 | Design | Define agent boundaries, npm commands, and PR format | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-design`, workspace editing, Git CLI | Updated the contributor guide with the Build script names, action boundaries, and PR format. | Checked the diff scope, guide line count, evidence links, and Git whitespace. The npm scripts are specified for the first `package.json`. | [Locate the design commit](#stage-2-agent-boundaries-and-commands) |
 | 2026-12-24 | Design | Add the Stage 2 checklist | `gpt-6.2-sol` | medium | sol medium, file editing, no design needed | Workspace editing, Git CLI, `mistclone-design` evidence guidance | Recorded 18 checklist items and marked items 1–3 done. | Checked numbering, checkbox states, ledger text, evidence links, and Git whitespace. | [Locate the design commit](#stage-2-checklist) |
+| 2026-12-24 | Design | Add the checklist rule to all lifecycle skills | `gpt-6.2-sol` | medium | sol medium, small edit | `mistclone-design`, workspace editing, Git CLI | Added one completion and same-commit rule to each of the eight skills. | Verified all eight stage references, the single-line additions, ledger and evidence links, and Git whitespace. | [Locate the design commit](#checklist-rule-in-stage-skills) |
 
 ## Locate the ledger commit
 
@@ -33,3 +34,7 @@ Find this task’s commit locally with `git log -1 --format=%H --grep="^design: 
 ## Stage 2 checklist
 
 Find this task’s commit locally with `git log -1 --format=%H --grep="^design: stage 2 checklist$" stage/02-design`.
+
+## Checklist rule in stage skills
+
+Find this task’s commit locally with `git log -1 --format=%H --grep="^design: checklist rule in skills$" stage/02-design`.

@@ -72,3 +72,8 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Record the 18 Design tasks as a numbered checklist and check off the three items already done.
 - **Result.** Recorded all 18 items in order and verified that only items 1–3 are checked. Used `gpt-6.2-sol` at medium effort for file editing and followed `mistclone-design` for stage evidence. [Checklist](docs/stages/02.md#checklist) and [ledger entry](docs/evidence/ledger.md#stage-2-checklist).
+
+### Checklist rule in stage skills
+
+- **Participant request.** Add one line to every lifecycle skill requiring all boxes in its stage checklist to be ticked and each box to be ticked in the commit that completes its work.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort. Verified the single-line addition and stage path in all eight skills. [Stage notes](docs/stages/02.md#checklist-rule-in-stage-skills) and [ledger entry](docs/evidence/ledger.md#checklist-rule-in-stage-skills).
