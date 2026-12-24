@@ -25,7 +25,9 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 2 **Design** is in progress on `stage/02-design`. Checklist items 1–11, 19, and 20 in [Stage 2 notes](docs/stages/02.md) are complete; items 12–18 remain open. The next task is to connect Codex Code Review to this repository and confirm it works (item 12). The design document `docs/design.md` is planned and does not yet exist. Remaining work also includes the three-line explanation of `AGENTS.md`, skills, and automations; the sandbox ADR; the design questions; and the Stage 2 PR/review/merge/tag.
+Stage 2 **Design** is in progress on `stage/02-design`. Stage 2.5 completed items 14 and 16 in the [checklist](docs/stages/02.md#checklist). [ADR 001](docs/adr/001-sandbox.md) keeps E2B, uses short page-driven Vercel requests with a Supabase lock and saves both IDs for reconnecting. Without an open page, the next step waits. Expired attempts are incomplete. Show the HTTP status and require a response below 500 within 60 seconds. A policy-blocked download is **Not supported here**. Reports expire after 30 days except for five permanent examples. Live isolation and account access remain unconfirmed.
+
+Next open item is 12, connecting and confirming Codex Code Review. Items 13, 15, 17 and 18 also remain open. Carry the ADR into the planned `docs/design.md` and define time budgets and how to protect step results between requests there.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 

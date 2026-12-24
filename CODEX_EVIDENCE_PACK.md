@@ -115,7 +115,28 @@ Totals are summed from available local Codex usage records. These summaries cont
 - **Provenance and model.** Initially drafted in a normal ChatGPT chat by mistake, then checked and finished here in Codex. Current main chat: `gpt-6-luna` medium. The earlier chat's model and effort are unknown.
 - **Tools and result.** Current Codex follow-up used `mistclone-design`, workspace editing and Git checks. Main chat: `gpt-6-luna`, medium. Documenter: `gpt-6-luna`, low; corrected the handover. Scribe: `gpt-6-luna`, low; updated the ledger. Reviewer: `gpt-6.3-astra`, medium; reviewed and reported three issues, all fixed. Each agent started with `fork_turns: "none"`. With participant permission, moved the helper definition into `.codex/agents/helper.toml`. The ten role files are present; live helper discovery and hook capture remain unverified. [Stage notes and checklist](docs/stages/02.md#helper-agent-and-docs-rule), [handover](handover.md), [contributor guide](AGENTS.md), and [ledger](docs/evidence/ledger.md#helper-agent-and-docs-rule).
 
-#### Stage 2 model usage
+### Sandbox decision
+
+- **Stage 2.5 request** — Compare three sandbox providers using official sources, record the participant’s answers and explain runs longer than a Vercel request. Documentation only.
+- **Work** — Main chat `gpt-6.3-astra` medium wrote [ADR 001](docs/adr/001-sandbox.md) with mistclone-design, documentation-and-adrs and api-and-interface-design. Researcher `gpt-6-luna` low checked provider limits and network policies using web docs and Context7. Architect `gpt-6.3-astra` medium assessed isolation and recovery. Both supported E2B with fresh attempts.
+- **Evidence** — [Items 14 and 16](docs/stages/02.md#sandbox-decision) cover ordered setup and sanitized reports retained for 30 days with five permanent examples. At the participant’s request the main chat replaced the worker with locked, page-driven requests after checking [E2B reconnect behavior](https://docs.e2b.dev/commands/background) in Context7. The ADR covers expiry, visible HTTP status below 500 within 60 seconds for success and unsupported downloads blocked by policy. No live sandbox or account checks.
+
+- **Review** — The reviewer ran on `gpt-6.3-astra` medium despite a Luna request. A second read-only review by the documenter ran on `gpt-6-luna` low. Both signed off on the initial draft. The main chat revised and checked it without further delegation. The scribe used `gpt-6-luna` low for the [ledger entry](docs/evidence/ledger.md#sandbox-decision).
+
+#### Stage 2.5 model usage
+
+Local Codex token totals at the initial pre-commit check. The participant’s later revision and commit work are excluded.
+
+| Agent | Model | Effort | Tokens |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.3-astra` | medium | 1,533,547 |
+| researcher | `gpt-6-luna` | low | 494,939 |
+| architect | `gpt-6.3-astra` | medium | 179,000 |
+| reviewer | `gpt-6.3-astra` | medium | 42,946 |
+| documenter | `gpt-6-luna` | low | 66,190 |
+| scribe | `gpt-6-luna` | low | 231,667 |
+
+#### Stage 2 model usage through Stage 2.4
 
 | Agent | Model | Effort | Tokens |
 | --- | --- | --- | ---: |

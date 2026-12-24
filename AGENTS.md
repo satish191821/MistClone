@@ -73,7 +73,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
 - Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex logs for model, effort and token totals only, never prompts; mark missing data unknown.
-- Latest task is [Helper agent and docs rule](docs/evidence/ledger.md#helper-agent-and-docs-rule) with `gpt-6-luna` at medium effort.
+- Latest task is [Sandbox decision](docs/evidence/ledger.md#sandbox-decision) with `gpt-6.3-astra` at medium effort.
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.
