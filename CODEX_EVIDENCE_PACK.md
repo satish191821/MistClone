@@ -56,6 +56,15 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Commit the handover, then make the evidence pack easy to score with a per-task ledger, concise stage notes, and a contributor rule to record tasks before committing.
 
+### Stage 1 model usage
+
+| Agent | Model | Effort | Tokens |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | medium | 44,925,387 |
+| guardian_review | `codex-auto-review` | low | 5,736,236 |
+
+Totals are summed from available local Codex usage records. These summaries contain no prompt text.
+
 ### Stage 2 agent setup, part 1
 
 - **Participant request.** “Use the mistclone-design skill. We are setting up our own agent team for this project, this is part 1.” Open the Stage 1 PR and request Codex review, branch from Stage 1, verify the project config against official docs, configure Context7, rewrite the contributor guide, and move the ledger. Defer custom agent files and app code.
@@ -97,5 +106,24 @@ We use these eight stage names and will rename them if the official list differs
 ### Model and agent rules
 
 - **Participant request.** Stage 2.2: use one task per thread, select the cheapest suitable model, start subagents without inherited context and specify files to read, avoid unnecessary delegation, and distinguish main-chat from independently selected agent models in the ledger. Test three role/model pairs with no edits.
-- **Model and tools.** Used `gpt-6.2-sol` at medium effort, `mistclone-design`, the collaboration model catalog and spawning tools, and workspace editing. The three read-only agents used their configured models: researcher Luna low, architect Astra medium, and builder Sol medium; all confirmed directly opening `REQUIREMENTS.md`. Astra tested the existing configuration as an explicit smoke-test exception to the cost rule.
-- **Result.** Updated the contributor guide and recorded the standalone agent results and test limits. [Stage notes](docs/stages/02.md#model-and-agent-rules) and [ledger entry](docs/evidence/ledger.md#model-and-agent-rules).
+- **Provenance.** This task was drafted in a normal ChatGPT chat by mistake, not in Codex. Its original model and effort are unknown. The stage notes preserve what the historical draft reports; this Codex follow-up did not repeat those agent runs.
+- **Result.** The historical draft reports updates to the contributor guide and standalone agent results. Those remain historical claims with their recorded limits. [Stage notes](docs/stages/02.md#model-and-agent-rules) and [ledger entry](docs/evidence/ledger.md#model-and-agent-rules).
+
+### Helper agent and docs rule
+
+- **Participant request.** Stage 2.3: refresh handover, prepare a Luna-low helper for small scoped edits, document the Sol main-chat manager workflow and per-agent model/effort logging, require same-commit documentation updates and a Markdown/link-status table at stage close. No application code.
+- **Provenance and model.** Initially drafted in a normal ChatGPT chat by mistake, then checked and finished here in Codex. Current main chat: `gpt-6-luna` medium. The earlier chat's model and effort are unknown.
+- **Tools and result.** Current Codex follow-up used `mistclone-design`, workspace editing and Git checks. Main chat: `gpt-6-luna`, medium. Documenter: `gpt-6-luna`, low; corrected the handover. Scribe: `gpt-6-luna`, low; updated the ledger. Reviewer: `gpt-6.3-astra`, medium; reviewed and reported three issues, all fixed. Each agent started with `fork_turns: "none"`. With participant permission, moved the helper definition into `.codex/agents/helper.toml`. The ten role files are present; live helper discovery and hook capture remain unverified. [Stage notes and checklist](docs/stages/02.md#helper-agent-and-docs-rule), [handover](handover.md), [contributor guide](AGENTS.md), and [ledger](docs/evidence/ledger.md#helper-agent-and-docs-rule).
+
+#### Stage 2 model usage
+
+| Agent | Model | Effort | Tokens |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | medium | 799,597 |
+| researcher | `gpt-6-luna` | low | 92,971 |
+| scribe | `gpt-6-luna` | low | 1,666,869 |
+| Codebase Onboarding Engineer | `gpt-6.2-sol` | medium | 122,032 |
+| reviewer | `gpt-6.3-astra` | medium | 727,827 |
+| Main chat | `gpt-6-luna` | medium | 10,585,767 |
+| documenter | `gpt-6-luna` | low | 206,302 |
+| guardian_review | `codex-auto-review` | low | 58,062 |
