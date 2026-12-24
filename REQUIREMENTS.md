@@ -1,6 +1,6 @@
 # MistClone Requirements
 
-Status: Stage 1 (Understand) complete. Design decisions are listed below.
+Stage 1 is complete. Stage 2 design decisions are recorded below.
 
 ## Problem and audience
 
@@ -26,7 +26,7 @@ An original run that passes gets a **Passed** result. A partial rerun or a rerun
 
 - Build the website in Next.js with TypeScript and deploy it on Vercel.
 - Run each setup attempt in a fresh E2B sandbox. Store run and report data in Supabase.
-- Use the OpenAI API with `gpt-6-luna` to classify README steps and `gpt-6.2-sol` to explain failures and suggested fixes. Confirm the configured model IDs and account availability during design.
+- Use the OpenAI API with `gpt-6-luna` to classify README steps and `gpt-6.2-sol` to explain failures and suggested fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Version 1 scope
 
@@ -34,9 +34,8 @@ An original run that passes gets a **Passed** result. A partial rerun or a rerun
 - Treat repositories and their output as untrusted. Use disposable, isolated runs with no application credentials or access to internal services, bounded execution, and restricted network access for approved setup traffic. Surface interactive, credential-dependent, and unsupported setup steps as such.
 - Start with a small, reproducible demo repository showing a README-only repair. Include a passing setup and a fix that fails verification to demonstrate both outcomes.
 
-## Decisions for design
+## Design decisions
 
-- Define how setup sections and required steps are selected within the supported Node.js/npm scope.
-- Define completion for setup workflows that end with a long-running server. A bounded readiness check is one option.
-- Confirm service availability, cost, and the isolation capabilities of the selected runner before implementation.
-- Decide which output is safe for a share link and how long reports are retained.
+The design defines setup selection and the sanitized output allowed on share links. ADR 001 records E2B selection, the 60-second readiness check, 30-day report retention, and five permanent examples. [Design](docs/design.md), [Sandbox decision](docs/adr/001-sandbox.md).
+
+Verify account access, costs under the demo workload, and isolation before live integration.

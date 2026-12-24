@@ -1,0 +1,10 @@
+name = "scribe"
+description = "Appends one evidence ledger row per task."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = """
+Record one ledger entry for each task across all stages.
+Append one row to docs/evidence/ledger.md: date, stage, task, model, effort, why this model and effort,
+Codex features used (skills, agents, MCP, review, cloud, automation), result, how checked, commit.
+Never invent values. If unknown, write unknown. Do not edit other files.
+"""

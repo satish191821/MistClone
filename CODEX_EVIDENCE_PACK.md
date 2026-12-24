@@ -7,35 +7,18 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Submission item | Status | Evidence |
 | --- | --- | --- |
 | Public GitHub repository with commit history and `AGENTS.md` | Published | [MistClone on GitHub](https://github.com/satish191821/MistClone) is public and includes [AGENTS.md](AGENTS.md). |
-| Codex Evidence Pack covering stages and models used | In progress | [Task ledger](#task-ledger) and [stage evidence](#stage-notes). |
+| Codex Evidence Pack covering stages and models used | In progress | [Task ledger](docs/evidence/ledger.md) and [stage evidence](#stage-notes). |
 | Live URL or runnable release | Pending | A live website is the planned target. |
 
 ## Judging criteria
 
 | Criterion | Points | Evidence to review |
 | --- | ---: | --- |
-| Lifecycle Coverage and Depth | 30 | [Stage index](#lifecycle-stages) and [task results](#task-ledger). |
-| Codex Capability Use and Fit | 25 | Capabilities used and results in the [task ledger](#task-ledger). |
-| Model and Reasoning-Effort Discipline | 20 | Model, effort, and recorded selection rationale in the [task ledger](#task-ledger). |
+| Lifecycle Coverage and Depth | 30 | [Stage index](#lifecycle-stages) and [task results](docs/evidence/ledger.md). |
+| Codex Capability Use and Fit | 25 | Capabilities used and results in the [task ledger](docs/evidence/ledger.md). |
+| Model and Reasoning-Effort Discipline | 20 | Model, effort, and recorded selection rationale in the [task ledger](docs/evidence/ledger.md). |
 | Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
 | Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
-
-## Task ledger
-
-Dates use the local Git commit date. The first four tasks landed in one baseline commit. Links marked local resolve on GitHub after publication.
-
-| Date | Stage | Task | Model | Effort | Why this model and effort | Codex features used | Result | How it was checked | Commit link |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-23 | Understand | Write contributor guide | unknown | unknown | unknown | Workspace editing | Created `AGENTS.md` | Read the file back from the project folder | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
-| 2026-12-23 | Understand | Gather requirements and start evidence pack | `gpt-6.2-sol` | medium | unknown | Screenshot interpretation, repository inspection, workspace editing | Drafted requirements, acceptance criteria, and judging checklist | Checked the brief and challenge screenshot and verified Markdown links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
-| 2026-12-23 | Understand | Set up stage files and skills | unknown | unknown | unknown | `skill-creator`, documentation lookup, workspace editing | Created eight stage files and eight repository skills | Validated all eight skills and checked local links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
-| 2026-12-23 | Understand | Initialize local Git repository | `gpt-6.2-sol` | medium | unknown | `mistclone-understand`, Git CLI | Added `.gitignore` and committed the baseline on `main` | Checked ignore rules, staged file list, and clean working tree | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
-| 2026-12-23 | Understand | Set verification, stack, and contributor rules | `gpt-6.2-sol` | medium | unknown | `mistclone-understand`, Git CLI | Recorded the clean full rerun rule and stack on `stage/01-understand` | Reviewed the four-file diff and checked the `AGENTS.md` line limit | [953238c](https://github.com/satish191821/MistClone/commit/953238c614852d1faf5fdf4dd8bbd96cf7b89500) |
-| 2026-12-24 | Understand | Publish the repository and branches | unknown | unknown | unknown | GitHub connector, GitHub CLI, Git CLI | Published `main` and `stage/01-understand` with their history | Verified public visibility, default branch, and remote commit IDs | [82445df](https://github.com/satish191821/MistClone/commit/82445dfb8597ced3b3a8c42d0da4579f169ff2c1) |
-| 2026-12-24 | Understand | Research competitors and close Stage 1 | `gpt-6.1-terra` | medium | Participant specified both. Rationale unknown. | `mistclone-understand`, web search, read-only GitHub CLI | Compared seven tools, finalized Node.js/npm scope, and added commit format | Inspected public documentation and source and validated the local docs | [e220bf6 · local](https://github.com/satish191821/MistClone/commit/e220bf63ce104eed7f6e3a63f94e392e13c78de0) |
-| 2026-12-24 | Understand | Install Stage 1 tools | `gpt-6.2-sol` | medium | Participant kept the current selection. Rationale unknown. | Plugin directory search, `skill-installer` guidance, Codex marketplace CLI, upstream installer | Installed AgentTrace and two Agency Agents roles and ignored raw traces | Verified static hooks, CLI version, both TOML files, and Git ignore rules | [b48cd51 · local](https://github.com/satish191821/MistClone/commit/b48cd51b9774f5b45a825aa54e555ec4fcd44635) |
-| 2026-12-24 | Understand | Prepare and commit project handover | `gpt-6.2-sol` | medium | Existing selection recorded. Participant specified both for the commit. Rationale unknown. | Codex project metadata, workspace editing, Git CLI | Added `handover.md` with project context and starter prompt | Checked the local project root, Git remote, branch, Markdown links, and staged files | [8d28298 · local](https://github.com/satish191821/MistClone/commit/8d28298211d9f8e05aaed29eedd9d198ceaa1e07) |
-| 2026-12-24 | Understand | Rework evidence pack for judges | `gpt-6.2-sol` | medium | Participant specified both. Rationale unknown. | `mistclone-understand`, repository history inspection, workspace editing | Added this ledger and a rule to update it before each commit | Cross-checked dates, commits, model evidence, table rows, and local links | [Locate the local commit](#locate-the-ledger-commit) |
 
 ## Lifecycle stages
 
@@ -44,7 +27,7 @@ We use these eight stage names and will rename them if the official list differs
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
-| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Planned |
+| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Closeout in progress |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
@@ -73,6 +56,108 @@ We use these eight stage names and will rename them if the official list differs
 
 - **Participant request.** Commit the handover, then make the evidence pack easy to score with a per-task ledger, concise stage notes, and a contributor rule to record tasks before committing.
 
-#### Locate the ledger commit
+### Stage 1 model usage
 
-The commit containing this row receives its hash after the file is recorded. Find it locally with `git log -1 --format=%H --grep="^understand: evidence pack ledger$" stage/01-understand`.
+| Agent | Model | Effort | Tokens |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | medium | 44,925,387 |
+| guardian_review | `codex-auto-review` | low | 5,736,236 |
+
+Totals are summed from available local Codex usage records. These summaries contain no prompt text.
+
+### Stage 2 agent setup, part 1
+
+- **Participant request.** “Use the mistclone-design skill. We are setting up our own agent team for this project, this is part 1.” Open the Stage 1 PR and request Codex review, branch from Stage 1, verify the project config against official docs, configure Context7, rewrite the contributor guide, and move the ledger. Defer custom agent files and app code.
+- **Selected model and effort.** `gpt-6.2-sol`, medium, as specified by the participant. Used the stage skill to record design evidence, the official docs for config verification, GitHub CLI for the PR and review request, Git for the branch, and the Codex app tools to attach the PR and title the chat.
+- **Tool changes.** Added Context7 to the project config. This task involved no separate tool installations.
+- **Result.** [Stage 1 draft PR](https://github.com/satish191821/MistClone/pull/1), [review request](https://github.com/satish191821/MistClone/pull/1#issuecomment-8006161920), [config decisions and checks](docs/stages/02.md#agent-system-part-1), and [ledger entry](docs/evidence/ledger.md#stage-2-agent-setup-part-1).
+
+### Stage 2 agent boundaries and commands
+
+- **Participant request.** Keep `AGENTS.md` under 80 lines, specify the initial npm commands, add always/ask/never boundaries and the stage PR format, and remove the account-access instruction.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort to update the guide and verified its scope, line count, links, and whitespace. [Stage notes](docs/stages/02.md#agent-boundaries-and-commands) and [ledger entry](docs/evidence/ledger.md#stage-2-agent-boundaries-and-commands).
+
+### Stage 2 checklist
+
+- **Participant request.** Record the 18 Design tasks as a numbered checklist and check off the three items already done.
+- **Result.** Recorded all 18 items in order and verified that only items 1–3 are checked. Used `gpt-6.2-sol` at medium effort for file editing and followed `mistclone-design` for stage evidence. [Checklist](docs/stages/02.md#checklist) and [ledger entry](docs/evidence/ledger.md#stage-2-checklist).
+
+### Checklist rule in stage skills
+
+- **Participant request.** Add one line to every lifecycle skill requiring all boxes in its stage checklist to be ticked and each box to be ticked in the commit that completes its work.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort. Verified the single-line addition and stage path in all eight skills. [Stage notes](docs/stages/02.md#checklist-rule-in-stage-skills) and [ledger entry](docs/evidence/ledger.md#checklist-rule-in-stage-skills).
+
+### Nine project agents
+
+- **Participant request.** Merge `origin/main`, create the nine project roles from the spec and stage table, keep the tester’s live E2B run manual, and verify the role files and Plus model availability.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort, Context7 and OpenAI docs for the role schema, Git for the merge, and the Codex CLI catalog and Plus docs for the model check. All nine files parsed and matched the spec. [Stage notes](docs/stages/02.md#nine-project-agents) and [ledger entry](docs/evidence/ledger.md#nine-project-agents).
+
+### Specialists and agent smoke test
+
+- **Participant request.** Add specialist routing, an external-content boundary, and lifecycle skill instructions. Spawn three configured roles, verify them in `/subagents`, and have the scribe write the ledger row.
+- **Result.** Used `mistclone-design` with `gpt-6.2-sol` at medium effort. The interactive picker listed all three requested roles. They answered read-only tasks from worktree excerpts after direct access failed in the nested Windows runtime. [Stage notes](docs/stages/02.md#specialists-and-agent-smoke-test) and [ledger entry](docs/evidence/ledger.md#specialists-and-agent-smoke-test).
+
+### Complete agent setup
+
+- **Participant request.** Install the Addy plugin and limit MistClone to five of its skills, tune and archive personal agents, rewrite the eight lifecycle skills, and add requirements-based checklists.
+- **Model and tools.** Used `gpt-6.2-sol` at medium effort to coordinate the eight recipe edits and verify the local setup. Used `mistclone-design`, the plugin-management skill, the Codex CLI for the marketplace install, and the project scribe for the ledger.
+- **Result.** Verified the five allowed skill manifests and four retained role TOMLs, checked the backup hashes during the move, and reviewed checklist states against the evidence. [Stage notes](docs/stages/02.md#complete-agent-setup) and [ledger entry](docs/evidence/ledger.md#complete-agent-setup).
+
+### Model and agent rules
+
+- **Participant request.** Stage 2.2: use one task per thread, select the cheapest suitable model, start subagents without inherited context and specify files to read, avoid unnecessary delegation, and distinguish main-chat from independently selected agent models in the ledger. Test three role/model pairs with no edits.
+- **Provenance.** This task was drafted in a normal ChatGPT chat by mistake, not in Codex. Its original model and effort are unknown. The stage notes preserve what the historical draft reports; this Codex follow-up did not repeat those agent runs.
+- **Result.** The historical draft reports updates to the contributor guide and standalone agent results. Those remain historical claims with their recorded limits. [Stage notes](docs/stages/02.md#model-and-agent-rules) and [ledger entry](docs/evidence/ledger.md#model-and-agent-rules).
+
+### Helper agent and docs rule
+
+- **Participant request.** Stage 2.3: refresh handover, prepare a Luna-low helper for small scoped edits, document the Sol main-chat manager workflow and per-agent model/effort logging, require same-commit documentation updates and a Markdown/link-status table at stage close. No application code.
+- **Provenance and model.** Initially drafted in a normal ChatGPT chat by mistake, then checked and finished here in Codex. Current main chat: `gpt-6-luna` medium. The earlier chat's model and effort are unknown.
+- **Tools and result.** Current Codex follow-up used `mistclone-design`, workspace editing and Git checks. Main chat: `gpt-6-luna`, medium. Documenter: `gpt-6-luna`, low; corrected the handover. Scribe: `gpt-6-luna`, low; updated the ledger. Reviewer: `gpt-6.3-astra`, medium; reviewed and reported three issues, all fixed. Each agent started with `fork_turns: "none"`. With participant permission, moved the helper definition into `.codex/agents/helper.toml`. The ten role files are present; live helper discovery and hook capture remain unverified. [Stage notes and checklist](docs/stages/02.md#helper-agent-and-docs-rule), [handover](handover.md), [contributor guide](AGENTS.md), and [ledger](docs/evidence/ledger.md#helper-agent-and-docs-rule).
+
+### Sandbox decision
+
+- **Stage 2.5 request** — Compare three sandbox providers using official sources, record the participant’s answers and explain runs longer than a Vercel request. Documentation only.
+- **Work** — Main chat `gpt-6.3-astra` medium wrote [ADR 001](docs/adr/001-sandbox.md) with mistclone-design, documentation-and-adrs and api-and-interface-design. Researcher `gpt-6-luna` low checked provider limits and network policies using web docs and Context7. Architect `gpt-6.3-astra` medium assessed isolation and recovery. Both supported E2B with fresh attempts.
+- **Evidence** — [Items 14 and 16](docs/stages/02.md#sandbox-decision) cover ordered setup and sanitized reports retained for 30 days with five permanent examples. At the participant’s request the main chat replaced the worker with locked, page-driven requests after checking [E2B reconnect behavior](https://docs.e2b.dev/commands/background) in Context7. The ADR covers expiry, visible HTTP status below 500 within 60 seconds for success and unsupported downloads blocked by policy. No live sandbox or account checks.
+
+- **Review** — The reviewer ran on `gpt-6.3-astra` medium despite a Luna request. A second read-only review by the documenter ran on `gpt-6-luna` low. Both signed off on the initial draft. The main chat revised and checked it without further delegation. The scribe used `gpt-6-luna` low for the [ledger entry](docs/evidence/ledger.md#sandbox-decision).
+
+### Architecture and data flow
+
+- **Stage 2.6 request.** Write the architecture under 200 lines, including workflow, pages, types, routes, tables, deadlines, safe progress and build order. Complete items 13, 15 and 17 on `stage/02-design` and ask before committing.
+- **Work.** Specified a 30-second request, a 40-second writer lease, a 10-minute attempt and a 5-minute ordinary command. The participant set limits of 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. When a limit is reached, the page explains the wait and links to five saved examples. Admission records use a short-lived visitor key and contain no raw IP addresses. Used `mistclone-design` and `api-and-interface-design` to turn the ADR into a build plan. Checked database access, function duration and the trusted request headers using Context7 and official docs. [Design](docs/design.md), [Supabase API security](https://supabase.com/docs/guides/api/securing-your-api), [Vercel function duration](https://vercel.com/docs/functions/configuring-functions/duration), [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
+- **Evidence.** A Luna documenter reviewed the draft against the requirements and ADR. The main chat clarified readiness, outcome mapping and retries, and checked the line count, local links, checklist changes and whitespace. Live checks belong to later stages. [Stage notes](docs/stages/02.md#architecture-and-data-flow), [task ledger](docs/evidence/ledger.md#architecture-and-data-flow).
+
+#### Contributor guide, skill and automation
+
+- `AGENTS.md` gives Codex the standing rules for work in this repository.
+- A skill gives Codex a reusable procedure for a particular task, such as `mistclone-design` for Design.
+- An automation starts a predefined task on a schedule or event, such as a scheduled README recheck.
+
+### Close Stage 2
+
+- Updated the eight lifecycle skills to list agent options and start only the agents each task needs. Updated the contributor guide to allow Astra for major design work and route documentation reviews to the Luna documenter.
+- The participant switched the main chat to `gpt-6-luna` medium for speed during the documentation review. `gpt-6.2-sol` medium finished the repository audit and log reconciliation. The scribe (`gpt-6-luna` low) checked usage metadata. The reviewer (`gpt-6.3-astra` medium) identified three stale documentation claims, which were corrected.
+- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Codex completed item 12 with a review of `62ce2f0` and reported no findings. Item 18 remains open until the maintainer merges and tags. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
+
+### Stage 2 model usage
+
+This closeout snapshot includes MistClone chats started after 01:00 IST on 24 December 2026, including active and archived Codex sessions. Each thread ID contributes its last recorded cumulative token total once. A chat that switched models contributes its total under the model and effort of its last usage record, so the rows measure chat totals rather than tokens billed to each model. Sessions missing usage records are marked unknown. Only log metadata was used.
+
+| Agent | Model | Effort | Chats | Tokens |
+| --- | --- | --- | ---: | ---: |
+| Codebase Onboarding Engineer | `gpt-6.2-sol` | medium | 1 | 122,032 |
+| Main chat | `gpt-6-luna` | medium | 1 | 11,770,239 |
+| Main chat | `gpt-6.2-sol` | high | 1 | 2,196,052 |
+| Main chat | `gpt-6.2-sol` | medium | 3 | 23,823,422 |
+| Main chat | `gpt-6.3-astra` | medium | 1 | 2,974,579 |
+| Main chat | unknown | unknown | 4 | unknown |
+| architect | `gpt-6.3-astra` | medium | 1 | 179,000 |
+| documenter | `gpt-6-luna` | low | 3 | 405,836 |
+| guardian_review | `codex-auto-review` | low | 6 | 3,572,211 |
+| researcher | `gpt-6-luna` | low | 2 | 587,910 |
+| reviewer | `gpt-6.3-astra` | medium | 5 | 804,661 |
+| scribe | `gpt-6-luna` | low | 5 | 2,174,483 |
+
+**Scribe before and after.** With copied parent chat history, the stage checklist closeout scribe used **1,016,339 tokens**. With no inherited chat history, the Stage 2 helper and docs scribe used **237,096 tokens**. Both used `gpt-6-luna` at low effort. The two ledger tasks were similar and differed in scope.
