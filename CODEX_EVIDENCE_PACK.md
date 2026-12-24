@@ -136,6 +136,27 @@ Local Codex token totals at the initial pre-commit check. The participant’s la
 | documenter | `gpt-6-luna` | low | 66,190 |
 | scribe | `gpt-6-luna` | low | 231,667 |
 
+### Architecture and data flow
+
+- **Stage 2.6 request.** Write the architecture under 200 lines, including workflow, pages, types, routes, tables, deadlines, safe progress and build order. Complete items 13, 15 and 17 on `stage/02-design` and ask before committing.
+- **Work.** Specified a 30-second request, a 40-second writer lease, a 10-minute attempt and a 5-minute ordinary command. The participant set limits of 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. When a limit is reached, the page explains the wait and links to five saved examples. Admission records use a short-lived visitor key and contain no raw IP addresses. Used `mistclone-design` and `api-and-interface-design` to turn the ADR into a build plan. Checked database access, function duration and the trusted request headers using Context7 and official docs. [Design](docs/design.md), [Supabase API security](https://supabase.com/docs/guides/api/securing-your-api), [Vercel function duration](https://vercel.com/docs/functions/configuring-functions/duration), [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
+- **Evidence.** A Luna documenter reviewed the draft against the requirements and ADR. The main chat clarified readiness, outcome mapping and retries, and checked the line count, local links, checklist changes and whitespace. Live checks belong to later stages. [Stage notes](docs/stages/02.md#architecture-and-data-flow), [task ledger](docs/evidence/ledger.md#architecture-and-data-flow).
+
+#### Contributor guide, skill and automation
+
+- `AGENTS.md` gives Codex the standing rules for work in this repository.
+- A skill gives Codex a reusable procedure for a particular task, such as `mistclone-design` for Design.
+- An automation starts a predefined task on a schedule or event, such as a scheduled README recheck.
+
+#### Stage 2.6 model usage
+
+Token counts are snapshots from local Codex logs during documentation review.
+
+| Agent | Model | Effort | Tokens |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | high | 517,955 |
+| documenter | `gpt-6-luna` | low | 133,344 |
+
 #### Stage 2 model usage through Stage 2.4
 
 | Agent | Model | Effort | Tokens |

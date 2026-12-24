@@ -25,9 +25,9 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 2 **Design** is in progress on `stage/02-design`. Stage 2.5 completed items 14 and 16 in the [checklist](docs/stages/02.md#checklist). [ADR 001](docs/adr/001-sandbox.md) keeps E2B, uses short page-driven Vercel requests with a Supabase lock and saves both IDs for reconnecting. Without an open page, the next step waits. Expired attempts are incomplete. Show the HTTP status and require a response below 500 within 60 seconds. A policy-blocked download is **Not supported here**. Reports expire after 30 days except for five permanent examples. Live isolation and account access remain unconfirmed.
+Stage 2 **Design** is in progress on `stage/02-design`. Stage 2.6 completed items 13, 15 and 17 in the [checklist](docs/stages/02.md#checklist). The [design](docs/design.md) defines the pages, API, data and build order. It sets 30-second requests, 40-second writer leases, 10-minute attempts and 5-minute ordinary commands. Anonymous limits are 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. V1 stores no raw IP addresses. [ADR 001](docs/adr/001-sandbox.md) records the 60-second readiness check, 30-day report retention and five permanent examples.
 
-Next open item is 12, connecting and confirming Codex Code Review. Items 13, 15, 17 and 18 also remain open. Carry the ADR into the planned `docs/design.md` and define time budgets and how to protect step results between requests there.
+The next open item is 12, connecting and confirming Codex Code Review. Item 18 covers the Design PR, review, merge and tag. Account access, live isolation, reconnect and retention behavior still need verification. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 
