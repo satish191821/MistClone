@@ -30,6 +30,6 @@ A reproducible supported fixture reaches a shareable report, the exact diff can 
 Run README commands outside E2B, expose service credentials to the runner, add dependencies or change the Supabase schema without approval, or mark partial replay as verified.
 
 This stage is done only when every box in the checklist in `docs/stages/03.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `builder` per independent module, then `reviewer`.
+Start only the agents this task needs. Options: `builder`, `reviewer`, `helper`, `scribe`.
 Specialist: Developer Tooling Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

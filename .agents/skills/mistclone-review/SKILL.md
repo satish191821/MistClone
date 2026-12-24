@@ -29,6 +29,6 @@ The diff and both-run evidence agree, consequential security and correctness fin
 Run exploit reproductions, expose sensitive run data, edit files as the reviewer, or approve a verified state that lacks full clean replay evidence.
 
 This stage is done only when every box in the checklist in `docs/stages/05.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `reviewer`, then `builder` for fixes.
+Start only the agents this task needs. Options: `reviewer`, `builder`, `scribe`.
 Specialist: AI-Generated Code Security Auditor.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

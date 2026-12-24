@@ -29,6 +29,6 @@ A reviewer can follow the documented setup or open a working demo and correctly 
 Invent commands or service availability, include secrets or private report data, or change application source while documenting.
 
 This stage is done only when every box in the checklist in `docs/stages/06.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `documenter`.
+Start only the agents this task needs. Options: `documenter`, `scribe`.
 Specialist: Technical Writer + DX Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

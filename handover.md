@@ -21,20 +21,22 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 **Verification rule:** Apply the exact README diff to a temporary copy of the same pinned commit. Start a second clean sandbox with the same runtime profile and no state carried over. Show **Verified fix** only when the full amended setup passes from step one. Required steps that fail, are skipped, or do not complete leave the fix unverified.
 
-**Selected stack:** Next.js and TypeScript on Vercel, E2B for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Check their API IDs and account availability during Design.
+**Selected stack:** Next.js and TypeScript on Vercel, E2B for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
 
-Stage 2 **Design** is in progress on `stage/02-design`. Stage 2.6 completed items 13, 15 and 17 in the [checklist](docs/stages/02.md#checklist). The [design](docs/design.md) defines the pages, API, data and build order. It sets 30-second requests, 40-second writer leases, 10-minute attempts and 5-minute ordinary commands. Anonymous limits are 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. V1 stores no raw IP addresses. [ADR 001](docs/adr/001-sandbox.md) records the 60-second readiness check, 30-day report retention and five permanent examples.
+Stage 2 **Design** closeout is on `stage/02-design`. Stage 2.7 made lifecycle agent lists optional, audited Markdown, and consolidated the model usage evidence. [Checklist](docs/stages/02.md#checklist), [usage summary](CODEX_EVIDENCE_PACK.md#stage-2-model-usage). The [design](docs/design.md) defines the pages, API, data and build order. It sets 30-second requests, 40-second writer leases, 10-minute attempts and 5-minute ordinary commands. Anonymous limits are 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. V1 stores no raw IP addresses. [ADR 001](docs/adr/001-sandbox.md) records the 60-second readiness check, 30-day report retention and five permanent examples.
 
-The next open item is 12, connecting and confirming Codex Code Review. Item 18 covers the Design PR, review, merge and tag. Account access, live isolation, reconnect and retention behavior still need verification. The clean run of MistClone's own README belongs to Stage 4.
+Item 12 requires an actual Codex review on the Stage 2 PR. Item 18 remains open until the maintainer merges and tags `v0.2-design`. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
+
+The closeout chat used `gpt-6-luna` medium for the initial documentation pass at the participant’s request for speed, then `gpt-6.2-sol` medium for the repository audit and log reconciliation. The scribe used `gpt-6-luna` low and the reviewer used `gpt-6.3-astra` medium. [Task ledger](docs/evidence/ledger.md#close-stage-2).
 
 ## Read these first
 
 1. [AGENTS.md](AGENTS.md) for contributor rules, commit format, and evidence updates.
-2. [REQUIREMENTS.md](REQUIREMENTS.md) for project scope, acceptance criteria, and open design decisions.
+2. [REQUIREMENTS.md](REQUIREMENTS.md) for project scope, acceptance criteria, and links to the design decisions.
 3. [Problem and competitors](docs/problem.md) for positioning. The repair loop already exists in other tools. MistClone's focus is a shareable record of the exact diff and both runs at one pinned commit.
 4. [Stage 1 notes](docs/stages/01.md), [Stage 2 brief](docs/stages/02.md), and the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) for decisions, stage skills, and proof of work.
 
@@ -44,4 +46,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, and `CODEX_EVIDENCE_PACK.md` first. Stage 2 Design is in progress on `stage/02-design`; consult the Stage 2 checklist for the next open item. Use `$mistclone-design` and update stage evidence and the evidence pack with the prompt, main model and effort, agent models and efforts, tools, work, and actual checks. Do not claim live hook capture has been verified. Use the helper for grouped small edits in Build.
+> Continue MistClone in `D:\MistClone`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, and `CODEX_EVIDENCE_PACK.md` first. For Stage 2 closeout on `stage/02-design`, check the live PR and the remaining checklist items before moving to Build. Use `$mistclone-design` and update stage evidence and the evidence pack with the prompt, main model and effort, agent models and efforts, tools, work, and actual checks. Do not claim live hook capture has been verified. Use the helper for grouped small edits in Build.

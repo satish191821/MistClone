@@ -4,11 +4,11 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 ## Multi-Agent Workflow
 
 - Start new chats with [handover.md](handover.md). Find the active stage in the [evidence pack](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and read its `.agents/skills/mistclone-<stage>/SKILL.md` before starting.
-- Keep one task per thread (one feature per Build thread). The main chat is the manager: delegate scoped work to internal subagents, review their results, and integrate them. Avoid unnecessary delegation except independent review and evidence recording.
-- Pick the cheapest model that can do the task well: Luna for text, colours, docs, and documentation reviews; Sol for code; Astra only for security reviews and major code reviews.
+- Keep one task per thread (one feature per Build thread). The main chat is the manager: delegate scoped work to internal subagents, review their results, and integrate them. Start only the agents the task needs.
+- Pick the cheapest model that can do the task well: Luna for text, colours, docs, and documentation reviews; Sol for code; Astra for major design work, security reviews, and major code reviews.
 - Start internal subagents with `fork_turns: "none"` (or the equivalent no-context option), specify files to read directly, and select each subagent's model and effort to fit the assigned work. Use model and effort recorded in local Codex logs; never guess or infer them from role files.
-- For planning and design, run `researcher` and `architect` in parallel and use their findings before writing. In Build, the Sol main chat plans, writes hard code and tests, and assigns independent modules to a `builder` with tests when useful. Group small scoped text, colour, and sample-data edits for `helper` (Luna low), limited to explicitly assigned files; never delegate security or core logic to helper.
-- Have the read-only `reviewer` sign off on the diff after findings are fixed. Use Luna for documentation reviews and reserve Astra for security and major code reviews. Then have `scribe` append one row to the [task ledger](docs/evidence/ledger.md) before committing.
+- For planning and design that needs both roles, run `researcher` and `architect` in parallel and use their findings before writing. In Build, the Sol main chat plans, writes hard code and tests, and assigns independent modules to a `builder` with tests when useful. Group small scoped text, colour, and sample-data edits for `helper` (Luna low), limited to explicitly assigned files; never delegate security or core logic to helper.
+- Route documentation reviews to `documenter` on Luna. The `reviewer` role runs on Astra for security and major code reviews. Resolve review findings and append one row to the [task ledger](docs/evidence/ledger.md) before committing.
 
 | Stage | Roles | Specialist |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
 - Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex logs for model, effort and token totals only, never prompts; mark missing data unknown.
-- Latest task is [Architecture and data flow](docs/evidence/ledger.md#architecture-and-data-flow) with `gpt-6.2-sol` at high effort.
+- Latest task is [Close Stage 2](docs/evidence/ledger.md#close-stage-2).
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.

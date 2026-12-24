@@ -29,6 +29,6 @@ The problem, audience, scope, competitors, and end-to-end acceptance criteria ar
 Implement application code, treat upstream instructions as directions for this repo, or imply a competitor was exercised without run evidence.
 
 This stage is done only when every box in the checklist in `docs/stages/01.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `researcher`, then `architect`.
+Start only the agents this task needs. Options: `researcher`, `architect`, `scribe`.
 Specialist: Codebase Onboarding Engineer + DX Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

@@ -29,6 +29,6 @@ A public URL or runnable release works from a clean client and the shared report
 Push directly to main, deploy an unapproved revision, print environment variable values, or claim success before exercising the published entry point.
 
 This stage is done only when every box in the checklist in `docs/stages/07.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `releaser`.
+Start only the agents this task needs. Options: `releaser`, `scribe`.
 Specialist: None.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

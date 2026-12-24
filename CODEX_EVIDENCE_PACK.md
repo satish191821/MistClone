@@ -27,7 +27,7 @@ We use these eight stage names and will rename them if the official list differs
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
-| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | In progress |
+| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Closeout in progress |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
@@ -123,19 +123,6 @@ Totals are summed from available local Codex usage records. These summaries cont
 
 - **Review** — The reviewer ran on `gpt-6.3-astra` medium despite a Luna request. A second read-only review by the documenter ran on `gpt-6-luna` low. Both signed off on the initial draft. The main chat revised and checked it without further delegation. The scribe used `gpt-6-luna` low for the [ledger entry](docs/evidence/ledger.md#sandbox-decision).
 
-#### Stage 2.5 model usage
-
-Local Codex token totals at the initial pre-commit check. The participant’s later revision and commit work are excluded.
-
-| Agent | Model | Effort | Tokens |
-| --- | --- | --- | ---: |
-| Main chat | `gpt-6.3-astra` | medium | 1,533,547 |
-| researcher | `gpt-6-luna` | low | 494,939 |
-| architect | `gpt-6.3-astra` | medium | 179,000 |
-| reviewer | `gpt-6.3-astra` | medium | 42,946 |
-| documenter | `gpt-6-luna` | low | 66,190 |
-| scribe | `gpt-6-luna` | low | 231,667 |
-
 ### Architecture and data flow
 
 - **Stage 2.6 request.** Write the architecture under 200 lines, including workflow, pages, types, routes, tables, deadlines, safe progress and build order. Complete items 13, 15 and 17 on `stage/02-design` and ask before committing.
@@ -148,24 +135,29 @@ Local Codex token totals at the initial pre-commit check. The participant’s la
 - A skill gives Codex a reusable procedure for a particular task, such as `mistclone-design` for Design.
 - An automation starts a predefined task on a schedule or event, such as a scheduled README recheck.
 
-#### Stage 2.6 model usage
+### Close Stage 2
 
-Token counts are snapshots from local Codex logs during documentation review.
+- Updated the eight lifecycle skills to list agent options and start only the agents each task needs. Updated the contributor guide to allow Astra for major design work and route documentation reviews to the Luna documenter.
+- The participant switched the main chat to `gpt-6-luna` medium for speed during the documentation review. `gpt-6.2-sol` medium finished the repository audit and log reconciliation. The scribe (`gpt-6-luna` low) checked usage metadata. The reviewer (`gpt-6.3-astra` medium) identified three stale documentation claims, which were corrected.
+- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Item 12 requires a real Codex review on the PR. Item 18 remains open until the maintainer merges and tags. [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
 
-| Agent | Model | Effort | Tokens |
-| --- | --- | --- | ---: |
-| Main chat | `gpt-6.2-sol` | high | 517,955 |
-| documenter | `gpt-6-luna` | low | 133,344 |
+### Stage 2 model usage
 
-#### Stage 2 model usage through Stage 2.4
+This closeout snapshot includes MistClone chats started after 01:00 IST on 24 December 2026, including active and archived Codex sessions. Each thread ID contributes its last recorded cumulative token total once. A chat that switched models contributes its total under the model and effort of its last usage record, so the rows measure chat totals rather than tokens billed to each model. Sessions missing usage records are marked unknown. Only log metadata was used.
 
-| Agent | Model | Effort | Tokens |
-| --- | --- | --- | ---: |
-| Main chat | `gpt-6.2-sol` | medium | 799,597 |
-| researcher | `gpt-6-luna` | low | 92,971 |
-| scribe | `gpt-6-luna` | low | 1,666,869 |
-| Codebase Onboarding Engineer | `gpt-6.2-sol` | medium | 122,032 |
-| reviewer | `gpt-6.3-astra` | medium | 727,827 |
-| Main chat | `gpt-6-luna` | medium | 10,585,767 |
-| documenter | `gpt-6-luna` | low | 206,302 |
-| guardian_review | `codex-auto-review` | low | 58,062 |
+| Agent | Model | Effort | Chats | Tokens |
+| --- | --- | --- | ---: | ---: |
+| Codebase Onboarding Engineer | `gpt-6.2-sol` | medium | 1 | 122,032 |
+| Main chat | `gpt-6-luna` | medium | 1 | 11,770,239 |
+| Main chat | `gpt-6.2-sol` | high | 1 | 2,196,052 |
+| Main chat | `gpt-6.2-sol` | medium | 3 | 23,823,422 |
+| Main chat | `gpt-6.3-astra` | medium | 1 | 2,974,579 |
+| Main chat | unknown | unknown | 4 | unknown |
+| architect | `gpt-6.3-astra` | medium | 1 | 179,000 |
+| documenter | `gpt-6-luna` | low | 3 | 405,836 |
+| guardian_review | `codex-auto-review` | low | 6 | 3,572,211 |
+| researcher | `gpt-6-luna` | low | 2 | 587,910 |
+| reviewer | `gpt-6.3-astra` | medium | 5 | 804,661 |
+| scribe | `gpt-6-luna` | low | 5 | 2,174,483 |
+
+**Scribe before and after.** With copied parent chat history, the stage checklist closeout scribe used **1,016,339 tokens**. With no inherited chat history, the Stage 2 helper and docs scribe used **237,096 tokens**. Both used `gpt-6-luna` at low effort. The two ledger tasks were similar and differed in scope.

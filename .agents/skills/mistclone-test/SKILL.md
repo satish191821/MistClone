@@ -30,6 +30,6 @@ Deterministic checks cover passing and failing paths, reports match the recorded
 Call real APIs from automated tests, start the real E2B README run from normal tests or CI, weaken assertions, or omit known verification gaps.
 
 This stage is done only when every box in the checklist in `docs/stages/04.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `tester`.
+Start only the agents this task needs. Options: `tester`, `scribe`.
 Specialist: Test Automation Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

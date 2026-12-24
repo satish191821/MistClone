@@ -29,6 +29,6 @@ CI completes an observed run, the regression guards fail on false verification, 
 Put credentials in workflows, run a real E2B test in normal CI, or report scheduled or integration success without an observed result.
 
 This stage is done only when every box in the checklist in `docs/stages/08.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `automator`, then `tester`.
+Start only the agents this task needs. Options: `automator`, `tester`, `scribe`.
 Specialist: Developer Tooling Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.

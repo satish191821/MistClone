@@ -30,6 +30,6 @@ The design covers the full flow, runner boundary, Verified fix rule, report poli
 Write application code during setup work, assume account access from a model name alone, or use real service calls as automated tests.
 
 This stage is done only when every box in the checklist in `docs/stages/02.md` is ticked. Tick the boxes in the same commit as the work.
-Agents to spawn: `researcher` and `architect` in parallel.
+Start only the agents this task needs. Options: `researcher`, `architect`, `scribe`.
 Specialist: Codebase Onboarding Engineer + DX Engineer.
-End of task: spawn `scribe` to append the ledger row, then commit.
+End of task: append the ledger row, then commit.
