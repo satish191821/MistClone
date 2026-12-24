@@ -93,3 +93,9 @@ We use these eight stage names and will rename them if the official list differs
 - **Participant request.** Install the Addy plugin and limit MistClone to five of its skills, tune and archive personal agents, rewrite the eight lifecycle skills, and add requirements-based checklists.
 - **Model and tools.** Used `gpt-6.2-sol` at medium effort to coordinate the eight recipe edits and verify the local setup. Used `mistclone-design`, the plugin-management skill, the Codex CLI for the marketplace install, and the project scribe for the ledger.
 - **Result.** Verified the five allowed skill manifests and four retained role TOMLs, checked the backup hashes during the move, and reviewed checklist states against the evidence. [Stage notes](docs/stages/02.md#complete-agent-setup) and [ledger entry](docs/evidence/ledger.md#complete-agent-setup).
+
+### Model and agent rules
+
+- **Participant request.** Stage 2.2: use one task per thread, select the cheapest suitable model, start subagents without inherited context and specify files to read, avoid unnecessary delegation, and distinguish main-chat from independently selected agent models in the ledger. Test three role/model pairs with no edits.
+- **Model and tools.** Used `gpt-6.2-sol` at medium effort, `mistclone-design`, the collaboration model catalog and spawning tools, and workspace editing. The three read-only agents used their configured models: researcher Luna low, architect Astra medium, and builder Sol medium; all confirmed directly opening `REQUIREMENTS.md`. Astra tested the existing configuration as an explicit smoke-test exception to the cost rule.
+- **Result.** Updated the contributor guide and recorded the standalone agent results and test limits. [Stage notes](docs/stages/02.md#model-and-agent-rules) and [ledger entry](docs/evidence/ledger.md#model-and-agent-rules).

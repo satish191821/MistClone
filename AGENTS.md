@@ -4,7 +4,9 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 ## Multi-Agent Workflow
 
 - Start new chats with [handover.md](handover.md). Find the active stage in the [evidence pack](CODEX_EVIDENCE_PACK.md#lifecycle-stages) and read its `.agents/skills/mistclone-<stage>/SKILL.md` before starting.
-- Use the project roles in `.codex/agents/` and follow the stage routing below.
+- Keep one task per thread. Use the project roles in `.codex/agents/` and follow the stage routing below; do not spawn a role the main chat can handle itself, except for required independent review and evidence recording.
+- Pick the cheapest model that can do the task well: Luna for text, colours, and docs; Sol for code; Astra only for major design and security work.
+- Start subagents with `fork_turns: "none"` and tell each which project files to read directly.
 - For planning and design, run `researcher` and `architect` in parallel and use their findings before writing. For code, assign each independent module to a `builder` who writes its tests.
 - Have the read-only `reviewer` sign off on the diff after findings are fixed. Then have `scribe` append one row to the [task ledger](docs/evidence/ledger.md) before committing.
 
@@ -70,7 +72,8 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
-- Latest task is [Complete agent setup](docs/evidence/ledger.md#complete-agent-setup) with `gpt-6.2-sol` at medium effort.
+- Record the main chat model in the ledger's Model column and each subagent's independently selected model in the Codex features used column.
+- Latest task is [Model and agent rules](docs/evidence/ledger.md#model-and-agent-rules) with `gpt-6.2-sol` at medium effort.
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Close each stage with a PR and `@codex review`. The maintainer handles the merge without squashing and the stage tag.
