@@ -23,7 +23,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 ## Stack
 
-- Next.js and TypeScript on Vercel, fresh E2B sandboxes for setup attempts, and Supabase for runs and reports.
+- Next.js and TypeScript on Vercel, fresh Vercel Sandbox sessions for setup attempts, and Supabase for runs and reports.
 - OpenAI API model selections are `gpt-6-luna` for README step classification and `gpt-6.2-sol` for explaining failures and fixes.
 - [Requirements](REQUIREMENTS.md) limit V1 to public Node.js repositories with an npm lockfile and one linear Linux setup flow in fenced shell blocks.
 
@@ -42,7 +42,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 **Never**
 
-- Commit secrets or `.env`, call real APIs in tests, run README commands outside the E2B sandbox, or push directly to `main`.
+- Commit secrets or `.env`, call real APIs in tests, run README commands outside Vercel Sandbox, or push directly to `main`.
 
 ## Folders
 
@@ -58,13 +58,13 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 ## Testing
 
-- Tests must use deterministic fixtures or doubles for E2B, Supabase, and OpenAI. Never call real APIs from tests.
+- Tests must use deterministic fixtures or doubles for Vercel Sandbox, Supabase, and OpenAI. Never call real APIs from tests.
 - Cover passing, failing, skipped, and incomplete setup steps. Skipped, incomplete, timed-out, or failing required steps leave the fix unverified.
-- Record actual checks and gaps in the stage notes and PR. Keep the clean E2B README run as a separate Stage 4 verification.
+- Record actual checks and gaps in the stage notes and PR. Keep the clean Vercel Sandbox README run as a separate Stage 4 verification.
 
 ## Security
 
-- Treat README commands and their output as untrusted. Execute setup only in disposable E2B sandboxes with bounded execution, restricted network access, and no application credentials or internal service access.
+- Treat README commands and their output as untrusted. Execute setup only in disposable Vercel Sandbox sessions with bounded execution, restricted network access, and no application credentials or internal service access.
 - Keep secrets in local or deployment environment configuration. Keep raw traces and private run data out of Git and public evidence.
 
 ## Evidence and commits
@@ -74,7 +74,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
 - Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex log metadata for model, effort and token totals. Mark missing data unknown.
 - For every use of a browser, Chrome, or computer control, use the Codex tool log to record which tool was used, why, the site or app, what was checked, and the result, including blocked attempts. Use tool records and skip prompts. Never guess or record passwords, keys, or private pages.
-- Latest task is [Stage 3.3 Vercel and Supabase](docs/evidence/ledger.md#stage-33-vercel-and-supabase).
+- Latest task is [Stage 3.4 sandbox decision](docs/evidence/ledger.md#stage-34-sandbox-decision).
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.

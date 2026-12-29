@@ -21,7 +21,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 **Verification rule:** Apply the exact README diff to a temporary copy of the same pinned commit. Start a second clean sandbox with the same runtime profile and no state carried over. Show **Verified fix** only when the full amended setup passes from step one. Required steps that fail, are skipped, or do not complete leave the fix unverified.
 
-**Selected stack:** Next.js and TypeScript on Vercel, E2B for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
+**Selected stack:** Next.js and TypeScript on Vercel, Vercel Sandbox for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
 
@@ -29,7 +29,7 @@ Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 added sample s
 
 Stage 3.3 linked the `mistclone` Vercel Hobby project, created the `mistclone` Supabase Free project in Mumbai, and published the sample site. `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are in the ignored local environment file and in Vercel production as sensitive server variables. The public sample site uses fixtures. [Public sample site](https://mistclone.vercel.app), [Stage 3.3 notes](docs/stages/03.md#stage-33-vercel-and-supabase).
 
-The next Build slice is real Run 1. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
+Stage 3.4 selects Vercel Sandbox and lowers the site-wide limit to 15 checks per rolling day. The next step is a live runner proof before implementing real Run 1. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 

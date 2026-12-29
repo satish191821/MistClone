@@ -32,6 +32,8 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-29 | Build | Stage 3.2 website design | `gpt-6.2-sol` | medium | Sol medium fit responsive implementation, evidence rendering, and cross-viewport checks. The specialist provided an independent UI review against the participant's brief. | `mistclone-build`, Context7, built-in browser, Computer Use with the participant's Google Chrome, Codex log metadata, npm, and Vitest. UI Finish-Gate Reviewer (`gpt-6.2-sol` medium, `fork_turns: "none"`) attempted isolated headless Chrome with a temporary profile and flagged three issues in source. | Built and refined the marked README hero, responsive report comparison, and three informational pages. The main chat resolved the findings. | 31 tests, lint, typecheck, and build passed. The built-in browser verified local MistClone layouts and interactions on port 3012 after a timeout on port 3000. Computer Use in the participant's Chrome confirmed desktop and 390 px layouts on port 3012. The reviewer's local connection and DevTools endpoint were unavailable, so its headless attempt produced no visual check. [Full browser checks](../stages/03.md#stage-32-website-design). | [Locate the build commit](#stage-32-website-design) |
 | 2026-12-29 | Build | Stage 3.3 Vercel and Supabase | `gpt-6.2-sol` | medium | Sol medium fit checking two provider CLIs, free plan limits, private credential transfer, and deployment verification. | `mistclone-build`, official docs, Context7, PowerShell, `npx`, Git, and local Codex log metadata. The participant handled browser authorization. | Linked the Hobby Vercel project, created the Free Supabase project in Mumbai, configured two sensitive production variables, and deployed the [sample site](https://mistclone.vercel.app). | Anonymous home and sample report requests and a read-only authenticated Supabase request returned HTTP 200. Verified the ignore rules and sensitive variables. All 31 tests, lint, typecheck, and build passed. | [Locate the build commit](#stage-33-vercel-and-supabase) |
 
+| 2026-12-29 | Design | Stage 3.4 sandbox decision | `gpt-6.2-sol` | medium | Sol medium fit reconciling the provider change with the runtime and safety design. | `mistclone-build`, Context7, official provider documentation, PowerShell, Git and local Codex log metadata. | Selected Vercel Sandbox, preserved the original E2B ADR, lowered the site limit to 15 checks per rolling day and added a roadmap. | Checked the documentation diff and local links. Live qualification is pending. | [Locate the design commit](#stage-34-sandbox-decision) |
+
 ## Locate the ledger commit
 
 The initial evidence ledger was added in [41a5bd4](https://github.com/satish191821/MistClone/commit/41a5bd47ecf37033b31ca44debd17ad2edc4c096).
@@ -98,3 +100,7 @@ The participant approved the local preview before commit. Find the commit with `
 ## Stage 3.3 Vercel and Supabase
 
 The participant approved the commit and push to `stage/03-build`. Find the commit with `git log -1 --format=%H --grep="^build: connect vercel and supabase$" stage/03-build`. [Stage notes](../stages/03.md#stage-33-vercel-and-supabase).
+
+## Stage 3.4 sandbox decision
+
+Find the commit with "git log --grep='^design: switch to vercel sandbox$'".

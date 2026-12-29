@@ -1,12 +1,12 @@
 # MistClone V1 design
 
-Next.js on Vercel serves the UI and API, Supabase stores progress, and E2B runs setup. The [requirements](../REQUIREMENTS.md) define success. [ADR 001](adr/001-sandbox.md) defines isolation, readiness and sharing.
+Next.js on Vercel serves the UI and API, Supabase stores progress, and Vercel Sandbox runs setup. The [requirements](../REQUIREMENTS.md) define success. [ADR 001](adr/001-sandbox.md) defines isolation, readiness and sharing.
 
 ## From link to report
 
 1. Accept a public `https://github.com/owner/repo` URL. Validate the host and path, resolve the default branch to a full commit SHA and read the README and npm lockfile metadata at that SHA. Use only that revision for both attempts.
 2. Take the required commands in README order from fenced shell blocks in one linear Linux setup path. Keep each command’s README line span. `gpt-6-luna` classifies the blocks. Validate its selections against the pinned text and block ambiguous, interactive or credential-dependent flows. An empty plan or an unsupported required step ends the check as **Not supported here**.
-3. Fetch the pinned snapshot through the server and stage it in a fresh E2B sandbox for Run 1. Confine extraction to the checkout. The live page polls for progress and appends sanitized output. Run one step at a time in the shared workspace, preserving compound commands and documented working-directory changes. Mark a flow unsupported if its required shell state cannot be preserved. Stop at the first failure and mark later steps unrun. Exit zero passes an ordinary command. A passing baseline gets **Passed**.
+3. Fetch the pinned snapshot through the server and stage it in a fresh Vercel Sandbox session for Run 1. Confine extraction to the checkout. The live page polls for progress and appends sanitized output. Run one step at a time in the shared workspace, preserving compound commands and documented working-directory changes. Mark a flow unsupported if its required shell state cannot be preserved. Stop at the first failure and mark later steps unrun. Exit zero passes an ordinary command. A passing baseline gets **Passed**.
 4. For a README failure, send `gpt-6.2-sol` the sanitized README and first failure evidence. Show the likely cause and uncertainty. When supported, validate and freeze one exact README-only diff. Require it to apply cleanly to the pinned README and preserve the required setup goals. Withhold the diff if it cannot be shared exactly or the required setup cannot be accounted for. A blocked network download is **Not supported here**. An uncertain cause stays uncertain.
 5. For Run 2, stage the same pinned commit in a second fresh sandbox with the identical runtime profile and apply the frozen diff. Extract the amended plan and replay from step one. Carry over zero files, caches or processes from Run 1. Publish **Verified fix** only when every required step in the full amended plan passes. Skipped, blocked, timed-out, incomplete or failed required steps leave the fix **Unverified**.
 6. Publish a read-only report with the pinned commit, runtime profile, both attempts in order, the first failure and error, the exact diff and the verdict. Show unavailable evidence and attempts explicitly. The report and its stored run output expire 30 days from creation. Five curated reports are permanent.
@@ -97,6 +97,8 @@ type RunProgress = {
 }
 ```
 
+Stage 3.4 ends after the baseline. It persists and displays Run 1 evidence with diagnosis, diff and verification unavailable.
+
 The report verdict summarizes the check. A baseline scope or network-policy block is `NOT_SUPPORTED`. An unevaluated or unsuccessful fix is `UNVERIFIED`. Keep specific timeout, cancellation, incomplete and blocked outcomes in the relevant `Run.status`, with the reason in the step or report message. If preparation ends before a run exists, the report message carries the reason.
 
 ## API routes
@@ -113,7 +115,7 @@ Return errors as `{ error: { code, message } }`. Use `400` for malformed input, 
 
 ## Anonymous run limits
 
-Admit up to **3 new runs per visitor per rolling hour** and **30 new runs site-wide per rolling 24 hours**. One accepted submission counts once toward both limits and includes its automatic verification attempt. Idempotent retries, progress polling and viewing reports do not consume quota.
+Admit up to **3 new runs per visitor per rolling hour** and **15 new runs site-wide per rolling 24 hours**. One accepted submission counts once toward both limits and includes its automatic verification attempt. Idempotent retries, progress polling and viewing reports do not consume quota.
 
 Derive the visitor key in memory with a server-keyed HMAC of the canonical client IP from Vercel's trusted request metadata. Visitors on the same public IP share the hourly limit. If trusted metadata is missing, decline the submission and keep the examples available. Never write raw IP addresses or client IP headers to storage, logs or telemetry. Keep the visitor key for the one-hour window and keep admission timestamps for the 24-hour site-wide window. [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
 
@@ -140,19 +142,19 @@ At the 30-day deadline, refuse reads and advances even before cleanup runs. A sc
 | Live page | One progress call followed by a read, about every 2 seconds while open, with no overlapping calls from the same page. |
 | Web request | 30-second application budget with a 40-second writer lease. Set the deployed Vercel function maximum above 40 seconds. Bound every outbound operation by the request time remaining. Use a generation number to reject stale writes. [Vercel function duration](https://vercel.com/docs/functions/configuring-functions/duration). |
 | Preparation and diagnosis | 60 seconds wall time per phase, including retries. Preparation timeout ends incomplete. Diagnosis timeout leaves the fix unverified and the diff unavailable. |
-| Sandbox attempt | 10 minutes wall time from creation, including staging and idle time. Enforce the fixed expiry in E2B. |
+| Sandbox attempt | 10 minutes wall time from creation, including staging and idle time. Enforce the fixed expiry in Vercel Sandbox. |
 | Ordinary setup command | 5 minutes, capped by remaining attempt time. Stop the process at its deadline and record the timeout. |
-| Final server | Probe the documented loopback HTTP endpoint inside E2B for up to 60 seconds from launch, capped by attempt expiry. A final response below 500 passes, including 404. A response of 500 or above fails immediately. Show the actual status, never follow redirects, and stop the server after the check. Early exit or a probe timeout fails with “No HTTP response”. A missing endpoint leaves the step incomplete. |
+| Final server | Probe the documented loopback HTTP endpoint inside Vercel Sandbox for up to 60 seconds from launch, capped by attempt expiry. A final response below 500 passes, including 404. A response of 500 or above fails immediately. Show the actual status, never follow redirects, and stop the server after the check. Early exit fails with “No HTTP response”. An elapsed probe deadline yields “Timed out waiting for HTTP response”. A missing endpoint leaves the step incomplete. |
 
-1. Claim the report lease atomically in Supabase. Before acting on E2B, persist the action intent, step state `STARTING`, stable launch ID and deadline. Concurrent requests can read. Every later write checks the lease generation and expected state. Use the same intent pattern for provisioning and verification startup.
-2. Store the sandbox ID and process ID for reconnecting. A trusted supervisor outside the repository process’s permissions records the start and final exit code or probe result under the launch ID. Keep those records outside the checkout in storage writable only by the supervisor. Accept completion only from the expected sandbox and launch. A missing process or an unresolved launch leaves the attempt incomplete. Never relaunch an ambiguous step in that attempt.
+1. Claim the report lease atomically in Supabase. Before acting on Vercel Sandbox, persist the action intent, step state `STARTING`, stable launch ID and deadline. Concurrent requests can read. Every later write checks the lease generation and expected state. Use the same intent pattern for provisioning and verification startup.
+2. Store the original sandbox session ID and provider command ID for reconnecting. Never resume a replacement session. A trusted supervisor outside the repository process’s permissions records the start and final exit code or probe result under the launch ID. Keep those records outside the checkout in storage writable only by the supervisor. Accept completion only from the expected sandbox and launch. A missing process or an unresolved launch leaves the attempt incomplete. Never relaunch an ambiguous step in that attempt.
 3. Capture up to 64 KiB of combined output per step and 256 KiB per attempt in bounded sandbox files. Flag truncation separately. Reread the bounded prefix when reconnecting and withhold any trailing bytes needed to redact across chunk boundaries. Commit new sanitized chunks, the processed source offset and any step outcome in one transaction. Withhold unsafe text before it reaches the UI, database or model. Render repository material as plain text.
-4. Advance to the next command only after a committed pass. A persisted cancellation request prevents new launches. Closing the page leaves the current command running up to its deadline and pauses further progress. On return, an expired attempt is incomplete. Release or let leases expire after lost requests. Destroy the sandbox on completion or cancellation, with E2B expiry as the cleanup fallback.
+4. Advance to the next command only after a committed pass. A persisted cancellation request prevents new launches. Closing the page leaves the current command running up to its deadline and pauses further progress. On return, an expired attempt is incomplete. Release or let leases expire after lost requests. Destroy the sandbox on completion or cancellation, with Vercel Sandbox expiry as the cleanup fallback.
 5. Before running setup, enforce the ADR’s ingress, egress, resolver and internal-service restrictions. Run repository code without application credentials or permission to modify supervisor records. Block execution if these boundaries cannot be established.
 
 ## Build order
 
 1. Build the first screen with the paste box and five sample report links. Use sample data to exercise the live and report pages, including a pass, a verified repair and a repair that fails verification.
-2. Wire up real Run 1. Pin the commit, select steps and show persisted output and the first failure from E2B.
-3. Add README diagnosis and the exact diff, then Run 2 and report publication. Use deterministic tests for retries, admission limits under concurrent submissions, and skipped, incomplete and timed-out steps. Keep the clean E2B run of MistClone’s own README in Stage 4.
-4. Deploy after checking service and model access, E2B isolation and reconnect behavior, expiry and report cleanup in the target environment.
+2. Wire up real Run 1. Pin the commit, select steps and show persisted output and the first failure from Vercel Sandbox.
+3. Add README diagnosis and the exact diff, then Run 2 and report publication. Use deterministic tests for retries, admission limits under concurrent submissions, and skipped, incomplete and timed-out steps. Keep the clean Vercel Sandbox run of MistClone’s own README in Stage 4.
+4. Deploy after checking service and model access, sandbox isolation and reconnect behavior, expiry and report cleanup in the target environment.
