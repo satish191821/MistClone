@@ -33,6 +33,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 | 2026-12-29 | Build | Stage 3.3 Vercel and Supabase | `gpt-6.2-sol` | medium | Sol medium fit checking two provider CLIs, free plan limits, private credential transfer, and deployment verification. | `mistclone-build`, official docs, Context7, PowerShell, `npx`, Git, and local Codex log metadata. The participant handled browser authorization. | Linked the Hobby Vercel project, created the Free Supabase project in Mumbai, configured two sensitive production variables, and deployed the [sample site](https://mistclone.vercel.app). | Anonymous home and sample report requests and a read-only authenticated Supabase request returned HTTP 200. Verified the ignore rules and sensitive variables. All 31 tests, lint, typecheck, and build passed. | [Locate the build commit](#stage-33-vercel-and-supabase) |
 
 | 2026-12-29 | Design | Stage 3.4 sandbox decision | `gpt-6.2-sol` | medium | Sol medium fit reconciling the provider change with the runtime and safety design. | `mistclone-build`, Context7, official provider documentation, PowerShell, Git and local Codex log metadata. | Selected Vercel Sandbox, preserved the original E2B ADR, lowered the site limit to 15 checks per rolling day and added a roadmap. | Checked the documentation diff and local links. Live qualification is pending. | [Locate the design commit](#stage-34-sandbox-decision) |
+| 2026-12-29 | Build | Stage 3.4 real Run 1 | `gpt-6.2-sol` | medium | Sol medium fit the runner, database coordination and application integration. Sol builders handled the three independent implementation areas. Astra medium fit the isolation and credential review. | `mistclone-build`, Context7, provider docs and CLIs, Git, Codex logs, and built-in browser `mcp__cua_repl.js` on local MistClone. Context-free builders used `gpt-6.2-sol` medium for GitHub intake and parser tests, Supabase migrations, and live UI tests. The context-free reviewer used `gpt-6.3-astra` medium and checked cancellation, output, deadlines and key handling. | Proved the Vercel runner, applied server-only migrations and integrated Run 1. Published both approved public demos. | The browser observed one incomplete preparation due to an invalid provider policy option, then verified both local demo reports after correction. npm registry access, external DNS denial and command reconnect passed. Confirmed five RLS tables, server-only access and an active retention job. 85 tests, lint, typecheck, build and Git whitespace passed. | [Commit pending approval](#stage-34-real-run-1) |
 
 ## Locate the ledger commit
 
@@ -103,4 +104,8 @@ The participant approved the commit and push to `stage/03-build`. Find the commi
 
 ## Stage 3.4 sandbox decision
 
-Find the commit with "git log --grep='^design: switch to vercel sandbox$'".
+Find the docs commit with `git log -1 --format=%H --grep="^design: switch to vercel sandbox$" stage/03-build`.
+
+## Stage 3.4 real Run 1
+
+The Run 1 commit awaits participant approval. [Stage notes](../stages/03.md#stage-34-real-run-1).

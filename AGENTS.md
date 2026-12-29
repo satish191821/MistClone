@@ -74,7 +74,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
 - Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex log metadata for model, effort and token totals. Mark missing data unknown.
 - For every use of a browser, Chrome, or computer control, use the Codex tool log to record which tool was used, why, the site or app, what was checked, and the result, including blocked attempts. Use tool records and skip prompts. Never guess or record passwords, keys, or private pages.
-- Latest task is [Stage 3.4 sandbox decision](docs/evidence/ledger.md#stage-34-sandbox-decision).
+- Latest task is [Stage 3.4 real Run 1](docs/evidence/ledger.md#stage-34-real-run-1).
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.

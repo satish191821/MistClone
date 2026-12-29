@@ -1,6 +1,6 @@
 # ADR 001 — Run README setup in fresh Vercel sandboxes
 
-Accepted on 29 December 2026 for Stage 3.4. Live qualification is pending.
+Accepted on 29 December 2026 for Stage 3.4. The live installation, egress and reconnect proof passed. [Stage 3.4 evidence](../stages/03.md#stage-34-real-run-1).
 
 ## Current decision
 

@@ -97,7 +97,7 @@ type RunProgress = {
 }
 ```
 
-Stage 3.4 ends after the baseline. It persists and displays Run 1 evidence with diagnosis, diff and verification unavailable.
+Stage 3.4 uses deterministic selection for recognized setup headings and supported shell commands. Ambiguous workflows end as unsupported. It persists and displays the baseline evidence with diagnosis, diff and verification unavailable.
 
 The report verdict summarizes the check. A baseline scope or network-policy block is `NOT_SUPPORTED`. An unevaluated or unsuccessful fix is `UNVERIFIED`. Keep specific timeout, cancellation, incomplete and blocked outcomes in the relevant `Run.status`, with the reason in the step or report message. If preparation ends before a run exists, the report message carries the reason.
 
@@ -119,11 +119,11 @@ Admit up to **3 new runs per visitor per rolling hour** and **15 new runs site-w
 
 Derive the visitor key in memory with a server-keyed HMAC of the canonical client IP from Vercel's trusted request metadata. Visitors on the same public IP share the hourly limit. If trusted metadata is missing, decline the submission and keep the examples available. Never write raw IP addresses or client IP headers to storage, logs or telemetry. Keep the visitor key for the one-hour window and keep admission timestamps for the 24-hour site-wide window. [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
 
-Under a short database admission lock, resolve the idempotency key, check both quotas and create the draft report and admission record in one transaction. Apply the gate before starting any preparation or allocating a sandbox. On `429`, show the applicable message (“You’ve reached the limit of 3 runs per hour” or “MistClone has reached its daily limit of 30 runs”), the retry time and links to the five saved example reports. If both limits apply, use the later retry time.
+Under a short database admission lock, resolve the idempotency key, check both quotas and create the draft report and admission record in one transaction. Apply the gate before starting any preparation or allocating a sandbox. On `429`, show the applicable message (“You’ve reached the limit of 3 runs per hour” or “MistClone has reached its daily limit of 15 runs”), the retry time and links to the five saved example reports. If both limits apply, use the later retry time.
 
 ## Supabase tables
 
-Use foreign keys from attempts to reports, steps to attempts and output to steps. Keep tables and control functions in an unexposed schema with a restricted server database role. Only the server can write results or project sanitized fields to the browser. [Supabase API security](https://supabase.com/docs/guides/api/securing-your-api).
+Use foreign keys from attempts to reports, steps to attempts and output to steps. Keep tables in an unexposed schema with row-level security. Grant the Data API's run functions only to the server database role. The browser receives sanitized fields through MistClone's routes. [Supabase API security](https://supabase.com/docs/guides/api/securing-your-api).
 
 | Table | Contents and constraints |
 | --- | --- |

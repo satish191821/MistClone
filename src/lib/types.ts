@@ -68,4 +68,6 @@ export type RunProgress = {
   output: OutputChunk[]
   nextCursor: number
   reportUrl: string | null
+  message?: string | null
+  verdict?: Report['verdict'] | null
 }

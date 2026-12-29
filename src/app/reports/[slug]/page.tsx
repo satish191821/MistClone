@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Attempt, PinnedCommit, Runtime, VerdictMark } from "../../evidence";
 import { repositoryName } from "../../../lib/presentation";
 import { sampleReports } from "../../../lib/sample-reports";
 
-export const metadata = { title: "Sample report" };
+export const metadata = { title: "Setup report", robots: { index: false, follow: false } };
 
 export function generateStaticParams() {
   return sampleReports.map(({ slug }) => ({ slug }));
@@ -12,15 +13,21 @@ export function generateStaticParams() {
 
 export default async function ReportPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const report = sampleReports.find((sample) => sample.slug === slug);
+  const sample = sampleReports.find((report) => report.slug === slug);
+  let report = sample;
+  if (!sample) {
+    await connection();
+    const { readPublishedReport } = await import("../../../lib/server/run-service");
+    report = await readPublishedReport(slug) ?? undefined;
+  }
   if (!report) notFound();
   const profile = report.baseline?.profile ?? report.verification?.profile;
 
   return (
     <div className="detail-page report-page">
-      <Link className="back-link" href="/examples">← Example reports</Link>
+      <Link className="back-link" href={sample ? "/examples" : "/"}>{sample ? "← Example reports" : "← New check"}</Link>
       <header className="detail-heading">
-        <p className="eyebrow">SAMPLE REPORT</p>
+        <p className="eyebrow">{sample ? "SAMPLE REPORT" : "SETUP REPORT"}</p>
         <h1>{repositoryName(report.repositoryUrl)}</h1>
         <PinnedCommit sha={report.commitSha} />
       </header>
@@ -30,7 +37,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           <VerdictMark verdict={report.verdict} />
           {report.message && <p>{report.message}</p>}
         </div>
-        <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample <span aria-hidden="true">→</span></Link>
+        {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample <span aria-hidden="true">→</span></Link>}
       </section>
       {profile && <Runtime profile={profile} />}
       <div className="report-comparison">
@@ -49,7 +56,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           <section className="empty-attempt">
             <p className="eyebrow">Run 2</p>
             <h2>Verification</h2>
-            <p>{report.verdict === "PASSED" ? "The original setup passed. No replay was needed." : "This sample has no verification run."}</p>
+            <p>{report.verdict === "PASSED" ? "The original setup passed. No replay was needed." : sample ? "This sample has no verification run." : "Verification is unavailable for this check."}</p>
           </section>
         )}
       </div>

@@ -1,0 +1,213 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  normalizePublicRepositoryUrl,
+  prepareRepository,
+  UnsupportedRepositoryError,
+} from "../src/lib/server/github-repository";
+
+const repository = "https://github.com/owner/project";
+const api = "https://api.github.com/repos/owner/project";
+const sha = "0123456789abcdef0123456789abcdef01234567";
+const archive = Buffer.from([0x1f, 0x8b, 0x08]);
+const root = [
+  { type: "file", name: "package.json" },
+  { type: "file", name: "package-lock.json" },
+];
+
+function github(readme: string, overrides: Record<string, () => Response> = {}) {
+  const responses: Record<string, () => Response> = {
+    [api]: () => Response.json({ private: false, visibility: "public", default_branch: "stable/v1" }),
+    [`${api}/git/ref/heads/stable/v1`]: () => Response.json({ object: { type: "commit", sha } }),
+    [`${api}/contents?ref=${sha}`]: () => Response.json(root),
+    [`${api}/readme?ref=${sha}`]: () => new Response(readme),
+    [`https://codeload.github.com/owner/project/tar.gz/${sha}`]: () => new Response(Uint8Array.from(archive)),
+    ...overrides,
+  };
+  return vi.fn<typeof fetch>(async (url) => {
+    const respond = responses[String(url)];
+    if (!respond) throw new Error(`Unexpected fixture request ${url}`);
+    return respond();
+  });
+}
+
+function code(...commands: string[]) {
+  return ["## Quick Start", "", "```bash", ...commands, "```"].join("\n");
+}
+
+describe("public repository intake", () => {
+  it("normalizes case, the optional git suffix and a trailing slash", () => {
+    expect(normalizePublicRepositoryUrl(" https://GitHub.com/Owner/Project.GIT/ ")).toBe(repository);
+  });
+
+  it.each([
+    "https://github.com@other.example/owner/project",
+    "https://github.com:443/owner/project",
+    "https://github.com/owner/project?key=x",
+    "https://github.com/owner/project#readme",
+    "https://github.com/owner/%70roject",
+    "https://github.com/owner/project/tree/main",
+    "https://github.com/owner/..",
+    "https://github.com.evil/owner/project",
+  ])("rejects %s before any fetch", async (url) => {
+    const request = github("");
+    await expect(prepareRepository(url, new AbortController().signal, request)).rejects.toBeInstanceOf(UnsupportedRepositoryError);
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it("uses anonymous requests to fixed GitHub hosts and pins all data reads", async () => {
+    const signal = new AbortController().signal;
+    const request = github(code("npm ci"));
+    const result = await prepareRepository(repository, signal, request);
+    expect(result.sha).toBe(sha);
+    expect(result.archive).toEqual(archive);
+    expect(request.mock.calls.map(([url]) => url)).toEqual([
+      api,
+      `${api}/git/ref/heads/stable/v1`,
+      `${api}/contents?ref=${sha}`,
+      `${api}/readme?ref=${sha}`,
+      `https://codeload.github.com/owner/project/tar.gz/${sha}`,
+    ]);
+    for (const [, options] of request.mock.calls) {
+      expect(options).toMatchObject({ redirect: "error", cache: "no-store", signal: expect.any(AbortSignal) });
+      expect(options?.signal).not.toBe(signal);
+      expect(new Headers(options?.headers).has("authorization")).toBe(false);
+    }
+  });
+
+  it("does not dereference relocation redirects", async () => {
+    const request = github("", { [api]: () => Response.redirect("https://other.example") });
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toThrow("HTTP 302");
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it("preserves the pinned commit when the repository root has no regular npm lockfile", async () => {
+    const request = github("", {
+      [`${api}/contents?ref=${sha}`]: () => Response.json([root[0], { type: "symlink", name: "package-lock.json" }]),
+    });
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toMatchObject({
+      name: "UnsupportedRepositoryError", commitSha: sha, message: expect.stringContaining("root package.json and an npm lockfile"),
+    });
+    expect(request).toHaveBeenCalledTimes(3);
+  });
+
+  it("requires a full default branch commit SHA", async () => {
+    const request = github("", {
+      [`${api}/git/ref/heads/stable/v1`]: () => Response.json({ object: { type: "commit", sha: sha.slice(0, 7) } }),
+    });
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toThrow("full default branch commit SHA");
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects an oversized stream without trusting its advertised length", async () => {
+    const cancel = vi.fn();
+    const request = github("", {
+      [`${api}/readme?ref=${sha}`]: () => new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new Uint8Array(128 * 1024));
+          controller.enqueue(new Uint8Array(1));
+        },
+        cancel,
+      }), { headers: { "content-length": "1" } }),
+    });
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toMatchObject({
+      commitSha: sha, message: "The pinned README exceeds the supported size.",
+    });
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledTimes(4);
+  });
+
+  it("rejects a snapshot that exceeds the archive cap", async () => {
+    const request = github(code("npm ci"), {
+      [`https://codeload.github.com/owner/project/tar.gz/${sha}`]: () => new Response("oversized", {
+        headers: { "content-length": String(16 * 1024 * 1024 + 1) },
+      }),
+    });
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toMatchObject({
+      commitSha: sha, message: "The pinned snapshot exceeds the supported download size.",
+    });
+  });
+
+  it("cancels a stalled response body when the caller aborts", async () => {
+    const controller = new AbortController();
+    const cancel = vi.fn();
+    const request = github("", { [api]: () => new Response(new ReadableStream({
+      pull() { controller.abort(new Error("Preparation cancelled")); },
+      cancel,
+    })) });
+    await expect(prepareRepository(repository, controller.signal, request)).rejects.toThrow("Preparation cancelled");
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ordered setup plan", () => {
+  it("keeps exact multiline shell commands, README spans and documented working directories", async () => {
+    const readme = [
+      "# Example",                    // 1
+      "## Quick Start",               // 2
+      "~~~sh",                        // 3
+      "# install from the checkout",  // 4
+      "npm ci \\",                    // 5
+      "  --no-audit",                  // 6
+      "cd tools",                     // 7
+      "(",                            // 8
+      "  cd inner &&",                // 9
+      "  npm run build",              // 10
+      ")",                            // 11
+      "~~~",                          // 12
+      "",                             // 13
+      "## Running locally",           // 14
+      "```bash",                      // 15
+      "npm run dev",                  // 16
+      "```",                          // 17
+      "Open [the app](http://localhost:3000/check).",
+      "## Usage examples",
+      "```bash",
+      "npm login",
+      "```",
+    ].join("\r\n");
+    const { steps } = await prepareRepository(repository, new AbortController().signal, github(readme));
+    expect(steps).toEqual([
+      { command: "npm ci \\\n  --no-audit", cwd: ".", readmeLines: [5, 6], kind: "COMMAND", readinessEndpoint: null },
+      { command: "cd tools", cwd: ".", readmeLines: [7, 7], kind: "COMMAND", readinessEndpoint: null },
+      { command: "(\n  cd inner &&\n  npm run build\n)", cwd: "tools", readmeLines: [8, 11], kind: "COMMAND", readinessEndpoint: null },
+      { command: "npm run dev", cwd: "tools", readmeLines: [16, 16], kind: "HTTP_READINESS", readinessEndpoint: "http://localhost:3000/check" },
+    ]);
+  });
+
+  it("retains a final server command with no safe documented endpoint", async () => {
+    const readme = `${code("npm ci", "npm start")}\nOpen http://localhost:3000?secret=demo or https://example.com.`;
+    const { steps } = await prepareRepository(repository, new AbortController().signal, github(readme));
+    expect(steps.at(-1)).toMatchObject({ command: "npm start", kind: "HTTP_READINESS", readinessEndpoint: null });
+  });
+
+  it("uses a loopback URL documented directly before a quoted startup command", async () => {
+    const readme = `${code("npm ci")}\nThe server listens at http://127.0.0.1:4000:\n\`\`\`bash\nnpm run 'dev'\n\`\`\``;
+    const { steps } = await prepareRepository(repository, new AbortController().signal, github(readme));
+    expect(steps.at(-1)).toMatchObject({ command: "npm run 'dev'", kind: "HTTP_READINESS", readinessEndpoint: "http://127.0.0.1:4000" });
+  });
+
+  it.each([
+    ["outside setup", "```bash\nnpm ci\n```"],
+    ["a shell prompt", code("$ npm ci")],
+    ["a credential", `${code("npm ci")}\nBefore setup, create an access token.`],
+    ["stateful shell setup", code("npm ci", "export NODE_ENV=production")],
+    ["an interactive action", code("npm ci", "npm login")],
+    ["an interactive option inside quotes", code("npm ci", "curl '--user=someone' https://example.com")],
+    ["alternatives", `${code("npm ci")}\nAlternatively, run pnpm install.`],
+    ["an alternate shell command", code("npm ci || npm install")],
+    ["a server before other work", code("npm ci", "npm run dev", "npm run build")],
+    ["multiple possible final endpoints", `${code("npm ci", "npm start")}\nOpen http://localhost:3000 or http://localhost:3001.`],
+    ["an escaping working directory", code("npm ci", "cd ../../other")],
+    ["an unfinished group", code("npm ci", "(", "npm run build")],
+    ["an unfinished && chain", code("npm ci", "npm run build &&")],
+    ["an unclear fenced configuration", `${code("npm ci")}\n\`\`\`yaml\nsetting: true\n\`\`\``],
+    ["a nested fence", `${code("npm ci")}\n> \`\`\`bash\n> npm run build\n> \`\`\``],
+  ])("rejects %s without fetching the archive", async (_case, readme) => {
+    const request = github(readme);
+    await expect(prepareRepository(repository, new AbortController().signal, request)).rejects.toMatchObject({
+      name: "UnsupportedRepositoryError", commitSha: sha,
+    });
+    expect(request).toHaveBeenCalledTimes(4);
+  });
+});

@@ -12,9 +12,9 @@ export default function Home() {
         <div className="hero-intro">
           <p className="eyebrow"><span className="highlight-key" /> README setup checks</p>
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
-          <p className="hero-copy">Find the first line that breaks setup. See the exact edit, then check whether it passes from step one in a fresh sandbox.</p>
+          <p className="hero-copy">Find the first README setup failure at a pinned commit. See how a proposed fix is verified in the saved examples.</p>
         </div>
-        <SubmitForm samples={Object.fromEntries(sampleReports.map(({ repositoryUrl, slug }) => [repositoryUrl.toLowerCase(), slug]))} />
+        <SubmitForm />
         <MarkedReadme report={preview} />
       </section>
       <section className="home-index" aria-label="Explore MistClone">
