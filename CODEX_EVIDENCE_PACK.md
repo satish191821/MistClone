@@ -27,8 +27,8 @@ We use these eight stage names and will rename them if the official list differs
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
-| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Closeout in progress |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
+| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Sample UI implemented |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
@@ -139,7 +139,7 @@ Totals are summed from available local Codex usage records. These summaries cont
 
 - Updated the eight lifecycle skills to list agent options and start only the agents each task needs. Updated the contributor guide to allow Astra for major design work and route documentation reviews to the Luna documenter.
 - The participant switched the main chat to `gpt-6-luna` medium for speed during the documentation review. `gpt-6.2-sol` medium finished the repository audit and log reconciliation. The scribe (`gpt-6-luna` low) checked usage metadata. The reviewer (`gpt-6.3-astra` medium) identified three stale documentation claims, which were corrected.
-- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Codex completed item 12 with a review of `62ce2f0` and reported no findings. Item 18 remains open until the maintainer merges and tags. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
+- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Codex completed item 12 with a review of `62ce2f0` and reported no findings. Stage 3.1 confirmed the maintainer merge and tag and checked item 18. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
 
 ### Stage 2 model usage
 
@@ -161,3 +161,8 @@ This closeout snapshot includes MistClone chats started after 01:00 IST on 24 De
 | scribe | `gpt-6-luna` | low | 5 | 2,174,483 |
 
 **Scribe before and after.** With copied parent chat history, the stage checklist closeout scribe used **1,016,339 tokens**. With no inherited chat history, the Stage 2 helper and docs scribe used **237,096 tokens**. Both used `gpt-6-luna` at low effort. The two ledger tasks were similar and differed in scope.
+
+### Stage 3.1 sample UI
+
+- **Participant request.** Start from the tagged Design merge. Set up Next.js, TypeScript, ESLint, and Vitest, implement the submission, live, and report screens with five saved examples, and preview the work locally before committing.
+- **Tools and decisions.** The main chat used `gpt-6.2-sol` medium for implementation and verification. A `gpt-6-luna` low helper wrote only the sample fixtures. Git confirmed the tag and branch base. Context7 supplied current Next.js and Vitest documentation. Valid repository links start sample playback, with the verified example as the default for links outside the fixture list. [Implementation and checks](docs/stages/03.md#stage-31-sample-ui), [task ledger](docs/evidence/ledger.md#stage-31-sample-ui).

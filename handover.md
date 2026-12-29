@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/02-design` (verified locally) |
+| Current branch | `stage/03-build` (verified locally) |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -25,9 +25,9 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 2 **Design** closeout is on `stage/02-design`. Stage 2.7 made lifecycle agent lists optional, audited Markdown, and consolidated the model usage evidence. [Checklist](docs/stages/02.md#checklist), [usage summary](CODEX_EVIDENCE_PACK.md#stage-2-model-usage). The [design](docs/design.md) defines the pages, API, data and build order. It sets 30-second requests, 40-second writer leases, 10-minute attempts and 5-minute ordinary commands. Anonymous limits are 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. V1 stores no raw IP addresses. [ADR 001](docs/adr/001-sandbox.md) records the 60-second readiness check, 30-day report retention and five permanent examples.
+Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 adds the participant-approved sample-only submission, playback, and report screens on `stage/03-build`. Run `npm ci` and `npm run dev` to open the local prototype at [127.0.0.1:3000](http://127.0.0.1:3000). [Stage 3 notes](docs/stages/03.md#stage-31-sample-ui).
 
-Codex completed item 12 and reported no findings on `62ce2f0`. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). Item 18 remains open until the maintainer merges and tags `v0.2-design`. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
+The next Build slice is real Run 1. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 
@@ -46,4 +46,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, and `CODEX_EVIDENCE_PACK.md` first. For Stage 2 closeout on `stage/02-design`, check the live PR and the remaining checklist items before moving to Build. Use `$mistclone-design` and update stage evidence and the evidence pack with the prompt, main model and effort, agent models and efforts, tools, work, and actual checks. Do not claim live hook capture has been verified. Use the helper for grouped small edits in Build.
+> Continue MistClone in `D:\MistClone` on `stage/03-build`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/design.md`. Use `$mistclone-build`. Start from the approved Stage 3.1 preview. Update the stage notes and evidence pack with the prompt, models and efforts, work, and actual checks.

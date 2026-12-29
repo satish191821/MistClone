@@ -6,6 +6,10 @@
 
 # Local dependencies and generated output
 node_modules/
+.next/
+.npm-cache/
+next-env.d.ts
+*.tsbuildinfo
 coverage/
 *.log
 
