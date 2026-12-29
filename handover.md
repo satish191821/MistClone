@@ -27,6 +27,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 added sample submission, playback, and reports on `stage/03-build`. Stage 3.2 adds the participant-approved marked README, responsive run comparison, and site navigation. Run `npm ci` and `npm run dev` to start the local prototype. [Stage 3 notes](docs/stages/03.md#stage-32-website-design).
 
+Stage 3.3 linked the `mistclone` Vercel Hobby project, created the `mistclone` Supabase Free project in Mumbai, and published the sample site. `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are in the ignored local environment file and in Vercel production as sensitive server variables. The public sample site uses fixtures. [Public sample site](https://mistclone.vercel.app), [Stage 3.3 notes](docs/stages/03.md#stage-33-vercel-and-supabase).
+
 The next Build slice is real Run 1. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
