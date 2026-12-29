@@ -38,7 +38,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 
 **Ask me first**
 
-- Adding dependencies, changing the Supabase schema or `.codex/config.toml`, deleting files, or doing anything involving environment variables.
+- Adding dependencies, changing the Supabase schema or `.codex/config.toml`, deleting files, doing anything involving environment variables, or controlling my own Chrome window or any other app. Use the built-in browser first for browser tasks.
 
 **Never**
 
@@ -72,8 +72,9 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Update the active stage file and [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) with the task or sanitized prompt, selected model and effort, tools and why they were used, decisions, artifacts, and actual checks.
 - Add one [ledger row](docs/evidence/ledger.md) per task and update the latest-task link below before committing.
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
-- Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex logs for model, effort and token totals only, never prompts; mark missing data unknown.
-- Latest task is [Stage 3.1 sample UI](docs/evidence/ledger.md#stage-31-sample-ui).
+- Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex log metadata for model, effort and token totals. Mark missing data unknown.
+- For every use of a browser, Chrome, or computer control, use the Codex tool log to record which tool was used, why, the site or app, what was checked, and the result, including blocked attempts. Use tool records and skip prompts. Never guess or record passwords, keys, or private pages.
+- Latest task is [Stage 3.2 website design](docs/evidence/ledger.md#stage-32-website-design).
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.

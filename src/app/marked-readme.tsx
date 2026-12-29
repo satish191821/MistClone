@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { repositoryName, statusLabel } from "../lib/presentation";
+import type { Report, Step } from "../lib/types";
+import { VerdictMark } from "./evidence";
+
+function Mark({ step, className }: { step: Step; className: string }) {
+  const symbols: Partial<Record<Step["status"], string>> = { PASSED: "✓", FAILED: "×", UNRUN: "–" };
+  const sign = symbols[step.status];
+
+  return (
+    <span className={`margin-mark ${step.status.toLowerCase()} ${className}`}>
+      {sign && <span className="mark-symbol" aria-hidden="true">{sign}</span>}
+      <span className={sign ? "mark-label" : undefined}>{statusLabel(step.status)}</span>
+    </span>
+  );
+}
+
+export function MarkedReadme({ report }: { report: Report }) {
+  const { baseline, verification } = report;
+  if (!baseline || !verification) return null;
+
+  const headings = ["Install dependencies", "Build the project", "Start the server"];
+
+  return (
+    <figure className="marked-readme" aria-labelledby="sheet-title">
+      <figcaption className="sheet-top">
+        <span className="file-icon" aria-hidden="true">≡</span>
+        <div><strong id="sheet-title">README.md</strong><span className="sheet-repo">{repositoryName(report.repositoryUrl)}</span></div>
+        <span className="sheet-label">Sample setup</span>
+      </figcaption>
+      <table className="sheet-lines" aria-label="Sample README excerpt with results for both runs">
+        <colgroup><col className="line-col" /><col /><col className="mark-col" /><col className="mark-col" /></colgroup>
+        <thead><tr><th scope="col">Line</th><th scope="col">Setup</th><th scope="col">Run 1</th><th scope="col">Run 2</th></tr></thead>
+        {baseline.steps.map((step, index) => {
+          const [line, endLine] = step.readmeLines;
+          const replay = verification.steps.find(({ position }) => position === step.position);
+          const failure = step.position === baseline.firstFailurePosition;
+          const revised = replay?.command && replay.command !== step.command;
+
+          return (
+            <tbody className={`sheet-group sheet-step-${index + 1}`} key={step.position}>
+              <tr className="sheet-section"><td /><td><span aria-hidden="true">## </span>{headings[index]}</td><td /><td /></tr>
+              <tr className={failure ? "sheet-failure" : undefined}>
+                <th scope="row">{line === endLine ? line : `${line}–${endLine}`}</th>
+                <td className="sheet-command"><code><span className={failure ? "broken-command" : undefined}>{step.command}</span></code></td>
+                <td><Mark step={step} className="baseline-mark" /></td>
+                {!revised && <td>{replay && <Mark step={replay} className="replay-mark" />}</td>}
+                {revised && <td />}
+              </tr>
+              {revised && (
+                <tr className="sheet-revision">
+                  <th scope="row">{replay.readmeLines[0]}</th>
+                  <td><code><mark><span aria-hidden="true">+ </span>{replay.command}</mark></code></td>
+                  <td />
+                  <td><Mark step={replay} className="replay-mark" /></td>
+                </tr>
+              )}
+              {failure && step.message && <tr className="sheet-diagnosis"><td /><td colSpan={3}>{step.message}</td></tr>}
+            </tbody>
+          );
+        })}
+      </table>
+      <div className="sheet-bottom">
+        <VerdictMark verdict={report.verdict} />
+        <Link href={`/reports/${report.slug}`}>Inspect report <span aria-hidden="true">→</span></Link>
+      </div>
+    </figure>
+  );
+}

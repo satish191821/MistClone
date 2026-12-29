@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteNavigation } from "./site-navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "MistClone · README setup checks", template: "%s · MistClone" },
-  description: "Inspect README setup steps, terminal output, and clean verification runs.",
+  description: "Find the first README setup failure, inspect the exact edit, and see the result of a clean replay.",
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -15,16 +16,19 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="brand" href="/">
-              <span className="brand-icon" aria-hidden="true">›_</span>
+              <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>
               MistClone
             </Link>
-            <div className="header-links">
-              <Link href="/#examples">Examples</Link>
-              <span className="sample-tag"><span aria-hidden="true" />Sample mode</span>
-            </div>
+            <SiteNavigation />
           </div>
         </header>
         <main id="main" className="shell">{children}</main>
+        <footer className="site-footer">
+          <div className="shell footer-inner">
+            <p><Link href="/">MistClone</Link> <span>README setup checks</span></p>
+            <a href="https://github.com/satish191821/MistClone">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </footer>
       </body>
     </html>
   );

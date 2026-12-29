@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 adds the participant-approved sample-only submission, playback, and report screens on `stage/03-build`. Run `npm ci` and `npm run dev` to open the local prototype at [127.0.0.1:3000](http://127.0.0.1:3000). [Stage 3 notes](docs/stages/03.md#stage-31-sample-ui).
+Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 added sample submission, playback, and reports on `stage/03-build`. Stage 3.2 adds the participant-approved marked README, responsive run comparison, and site navigation. Run `npm ci` and `npm run dev` to start the local prototype. [Stage 3 notes](docs/stages/03.md#stage-32-website-design).
 
 The next Build slice is real Run 1. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
 
@@ -46,4 +46,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone` on `stage/03-build`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/design.md`. Use `$mistclone-build`. Start from the approved Stage 3.1 preview. Update the stage notes and evidence pack with the prompt, models and efforts, work, and actual checks.
+> Continue MistClone in `D:\MistClone` on `stage/03-build`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/design.md`. Use `$mistclone-build`. Start from the approved Stage 3.2 website design. Update the stage notes and evidence pack with the prompt, models and efforts, work, and actual checks.

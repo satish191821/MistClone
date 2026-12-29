@@ -37,10 +37,10 @@ export function SubmitForm({ samples }: { samples: Record<string, string> }) {
           onChange={() => setError(false)}
           required
         />
-        <button className="button primary" type="submit">Run setup <span aria-hidden="true">→</span></button>
+        <button className="button primary" type="submit">Run sample <span aria-hidden="true">→</span></button>
       </div>
       {error && <p className="input-error" id="url-error" role="alert">Enter a repository link like https://github.com/owner/repo.</p>}
-      <p id="sample-help" className="form-help">Valid links open a sample run. <Link href="/runs/verified-setup">Try it without a link <span aria-hidden="true">↗</span></Link></p>
+      <p id="sample-help" className="form-help">This preview replays saved examples. Other GitHub URLs open the <Link href="/runs/verified-setup">default sample</Link>.</p>
     </form>
   );
 }

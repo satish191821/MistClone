@@ -54,11 +54,11 @@ function output(attempt: Run['attempt'], stepPosition: number, text: string): Ou
   return { cursor: 0, attempt, stepPosition, text }
 }
 
-const healthySha = '1111111111111111111111111111111111111111'
-const verifiedSha = '2222222222222222222222222222222222222222'
-const unverifiedSha = '3333333333333333333333333333333333333333'
-const readinessSha = '4444444444444444444444444444444444444444'
-const noResponseSha = '5555555555555555555555555555555555555555'
+const healthySha = '7ce915bd043f6a8ce92dd2801abd6753fa18e9c4'
+const verifiedSha = 'c4b83fe9d12a70658f3d4e1b84ab2907e6f5a731'
+const unverifiedSha = '9f306adb24e5c781b67c007ca3be25df9a18d462'
+const readinessSha = '3da62be79f04c1a8d598eb698524fd1e0743bc6a'
+const noResponseSha = 'e61b9c40af5830492b7dd9756c5f2a1be8f4c360'
 
 function withCursors(chunks: OutputChunk[]): OutputChunk[] {
   return chunks.map((chunk, index) => ({ ...chunk, cursor: index + 1 }))

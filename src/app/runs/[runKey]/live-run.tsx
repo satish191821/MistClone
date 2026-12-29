@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Attempt, Runtime } from "../../evidence";
+import { Attempt, PinnedCommit, Runtime } from "../../evidence";
 import { playbackLength, sampleProgress } from "../../../lib/playback";
 import { repositoryName, verdictLabels } from "../../../lib/presentation";
 import type { Report } from "../../../lib/types";
@@ -28,7 +28,7 @@ export function LiveRun({ report }: { report: Report }) {
       <header className="detail-heading">
         <p className="eyebrow">SAMPLE RUN</p>
         <h1>{repositoryName(progress.repositoryUrl)}</h1>
-        <p className="commit-line">Pinned commit <code>{progress.commitSha ?? "Unavailable"}</code></p>
+        <PinnedCommit sha={progress.commitSha} />
       </header>
       <div className="run-summary">
         <div>

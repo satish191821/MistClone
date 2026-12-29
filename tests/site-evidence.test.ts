@@ -1,0 +1,56 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import ExamplesPage from "../src/app/examples/page";
+import { MarkedReadme } from "../src/app/marked-readme";
+import ReportPage from "../src/app/reports/[slug]/page";
+import { sampleReports } from "../src/lib/sample-reports";
+
+const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
+
+describe("marked README", () => {
+  it("keeps the original and corrected command at the same README line with their respective marks", () => {
+    const html = renderToStaticMarkup(createElement(MarkedReadme, { report: verified }));
+    expect(html).toMatch(/<th scope="row">11<\/th>.*npm run compile.*baseline-mark.*Failed/);
+    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*npm run build.*replay-mark.*Passed/);
+    expect(html).toContain("Verified fix");
+    expect(html).toContain(`href="/reports/${verified.slug}"`);
+  });
+});
+
+describe("sample report pages", () => {
+  it("places the exact README diff between the two runs in document order", async () => {
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
+    const headings = Array.from(html.matchAll(/<h2 id="(baseline-title|diff-title|verification-title)">/g), ([, id]) => id);
+    expect(headings).toEqual(["baseline-title", "diff-title", "verification-title"]);
+    const diff = html.match(/aria-label="Exact README diff"><code>([\s\S]*?)<\/code>/)?.[1];
+    expect(diff?.replace(/<\/?span[^>]*>/g, "")).toBe(verified.readmeDiff);
+  });
+
+  it("explains why a passing baseline has no verification run", async () => {
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: "healthy-setup" }) }));
+    expect(html).toContain("The original setup passed. No replay was needed.");
+    expect(html).not.toContain('id="verification-title"');
+  });
+
+  it.each([
+    ["verified-setup", "stamp", "Verified fix"],
+    ["healthy-setup", "status result-status passed", "Passed"],
+    ["unverified-setup", "status result-status unverified", "Unverified"],
+  ])("shows the verdict treatment for %s and discloses its full commit", async (slug, resultClass, label) => {
+    const { commitSha } = sampleReports.find((report) => report.slug === slug)!;
+    expect(commitSha).toMatch(/^[0-9a-f]{40}$/);
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug }) }));
+    expect(html).toContain(`class="${resultClass}"><span aria-hidden="true">`);
+    expect(html).toContain(`</span>${label}</span>`);
+    expect(html).toContain(`<code>${commitSha?.slice(0, 7)}</code></summary><code class="full-commit">${commitSha}</code>`);
+    expect(html.includes('class="stamp"')).toBe(slug === "verified-setup");
+  });
+
+  it("links each saved report from the examples index", () => {
+    const html = renderToStaticMarkup(createElement(ExamplesPage));
+    for (const { slug } of sampleReports) {
+      expect(html).toContain(`href="/reports/${slug}"`);
+    }
+  });
+});
