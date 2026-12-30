@@ -1,0 +1,95 @@
+{
+  "slug": "2f45f21a-5305-4e2f-961f-121c7102adfc",
+  "repositoryUrl": "https://github.com/satish191821/mistclone-demo-code-bug",
+  "commitSha": "e73255ecc19efb1111615b6b22c6a9c5b07487ff",
+  "baseline": {
+    "steps": [
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm ci",
+        "message": null,
+        "exitCode": 0,
+        "position": 1,
+        "required": true,
+        "startedAt": "2026-12-30T19:47:02.101+00:00",
+        "finishedAt": "2026-12-30T19:47:07.815+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          8,
+          8
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "COMMAND",
+        "status": "FAILED",
+        "command": "npm run build",
+        "message": "The setup command returned a nonzero exit code.",
+        "exitCode": 1,
+        "position": 2,
+        "required": true,
+        "startedAt": "2026-12-30T19:48:02.96+00:00",
+        "finishedAt": "2026-12-30T19:48:08.082+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          9,
+          9
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      }
+    ],
+    "status": "FAILED",
+    "attempt": "BASELINE",
+    "profile": {
+      "vcpus": 1,
+      "limitsId": "v1-stage-3.4",
+      "memoryMiB": 2048,
+      "npmVersion": "11.21.3",
+      "nodeVersion": "24.24.0",
+      "imageRevision": "vercel/sandbox/universal@sha256:78064682bc28570147a4a9fb0f16cab97ae260cee2bfc94c82ed03a3f5827a3b",
+      "networkPolicyId": "npm-registry-only-v1"
+    },
+    "commitSha": "e73255ecc19efb1111615b6b22c6a9c5b07487ff",
+    "startedAt": "2026-12-30T19:46:56.227+00:00",
+    "finishedAt": "2026-12-30T19:48:08.082+00:00",
+    "firstFailurePosition": 2
+  },
+  "verification": null,
+  "diagnosis": "The build script exists and runs, but Node.js reports a syntax error at a closing brace in src/index.js on line 6. The source needs fixing; no README change is supported.",
+  "diagnosisStarted": true,
+  "diagnosisModel": "gpt-6.2-sol",
+  "certainty": "likely",
+  "readmeDiff": null,
+  "modelUsage": [
+    {
+      "model": "gpt-6.2-sol",
+      "inputTokens": 646,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 70,
+      "costUsd": 0.001992
+    }
+  ],
+  "elapsedMs": null,
+  "output": [
+    {
+      "cursor": 1,
+      "attempt": "BASELINE",
+      "stepPosition": 1,
+      "text": "\nup to date, audited 1 package in 399ms\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "cursor": 2,
+      "attempt": "BASELINE",
+      "stepPosition": 2,
+      "text": "\n> mistclone-demo-code-bug@1.0.0 build\n> node --check src/index.js\n\n/workspace/checkout/src/index.js:6\n}\n^\n\nSyntaxError: Unexpected token '}'\n    at wrapSafe (node:internal/modules/cjs/loader:1873:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v24.24.0\n"
+    }
+  ],
+  "verdict": "UNVERIFIED",
+  "message": "No supported README fix could be established.",
+  "createdAt": "2026-12-30T19:46:28.375458+00:00",
+  "expiresAt": null
+}

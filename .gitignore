@@ -4,6 +4,7 @@
 !.env.example
 !.env.*.example
 .vercel/
+fixtures/live-demos/
 supabase/.temp/
 
 # Local dependencies and generated output

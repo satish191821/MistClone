@@ -1,0 +1,86 @@
+{
+  "slug": "b1745b8a-24b0-48a2-8341-c45391645829",
+  "repositoryUrl": "https://github.com/satish191821/mistclone-demo-server-ready",
+  "commitSha": "7387992d8efee8b7c814462bf0749e135649c83e",
+  "baseline": {
+    "steps": [
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm ci",
+        "message": null,
+        "exitCode": 0,
+        "position": 1,
+        "required": true,
+        "startedAt": "2026-12-30T19:45:47.293+00:00",
+        "finishedAt": "2026-12-30T19:45:53.665+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          8,
+          8
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "HTTP_READINESS",
+        "status": "PASSED",
+        "command": "npm start",
+        "message": null,
+        "exitCode": null,
+        "position": 2,
+        "required": true,
+        "startedAt": "2026-12-30T19:45:59.496+00:00",
+        "finishedAt": "2026-12-30T19:46:07.304+00:00",
+        "httpStatus": 200,
+        "readmeLines": [
+          9,
+          9
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": "http://127.0.0.1:3000/health"
+      }
+    ],
+    "status": "PASSED",
+    "attempt": "BASELINE",
+    "profile": {
+      "vcpus": 1,
+      "limitsId": "v1-stage-3.4",
+      "memoryMiB": 2048,
+      "npmVersion": "11.21.3",
+      "nodeVersion": "24.24.0",
+      "imageRevision": "vercel/sandbox/universal@sha256:78064682bc28570147a4a9fb0f16cab97ae260cee2bfc94c82ed03a3f5827a3b",
+      "networkPolicyId": "npm-registry-only-v1"
+    },
+    "commitSha": "7387992d8efee8b7c814462bf0749e135649c83e",
+    "startedAt": "2026-12-30T19:45:41.248+00:00",
+    "finishedAt": "2026-12-30T19:46:07.304+00:00",
+    "firstFailurePosition": null
+  },
+  "verification": null,
+  "diagnosis": null,
+  "diagnosisStarted": false,
+  "diagnosisModel": null,
+  "certainty": null,
+  "readmeDiff": null,
+  "modelUsage": [],
+  "elapsedMs": 34385,
+  "output": [
+    {
+      "cursor": 1,
+      "attempt": "BASELINE",
+      "stepPosition": 1,
+      "text": "\nup to date, audited 1 package in 412ms\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "cursor": 2,
+      "attempt": "BASELINE",
+      "stepPosition": 2,
+      "text": "\n> mistclone-demo-server-ready@1.0.0 start\n> node server.js\n\n"
+    }
+  ],
+  "verdict": "PASSED",
+  "message": null,
+  "createdAt": "2026-12-30T19:45:32.919699+00:00",
+  "expiresAt": null
+}

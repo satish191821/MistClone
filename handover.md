@@ -51,6 +51,8 @@ Stage 3.12 turns those stages into a walkthrough. The evidence pane follows live
 
 The Stage 3.12 status-tag follow-up gives the selected step a yellow fill, completed and failed steps green and red labels, clearer muted waiting text, square corners and larger status words. The branch task is recorded in the [ledger](docs/evidence/ledger.md#stage-312-status-tags).
 
+Stage 3.13 adds three public demo repositories and permanently archives their live reports alongside the existing two real reports. `/examples` shows all five real reports before the five practice reports. The build-step case earned Verified fix, the server answered HTTP 200, and the code syntax error remained Unverified with no README diff. The five reports record $0.006652 total AI cost. [Stage 3.13 notes](docs/stages/03.md#stage-313-permanent-real-reports), [ledger](docs/evidence/ledger.md#stage-313-permanent-real-reports).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

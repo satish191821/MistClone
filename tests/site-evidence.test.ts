@@ -5,8 +5,10 @@ import ExamplesPage from "../src/app/examples/page";
 import HowItWorksPage from "../src/app/how-it-works/page";
 import { MarkedReadme } from "../src/app/marked-readme";
 import ReportPage from "../src/app/reports/[slug]/page";
+import { GET as getReportApi } from "../src/app/api/reports/[slug]/route";
 import SupportPage from "../src/app/support/page";
 import { sampleReports } from "../src/lib/sample-reports";
+import { realReports } from "../src/lib/real-reports";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
@@ -55,6 +57,44 @@ describe("sample report pages", () => {
     const html = renderToStaticMarkup(createElement(ExamplesPage));
     for (const { slug } of sampleReports) {
       expect(html).toContain(`href="/reports/${slug}"`);
+    }
+  });
+
+  it("lists all five archived real reports before the practice reports", () => {
+    const html = renderToStaticMarkup(createElement(ExamplesPage));
+    const realEnd = html.indexOf("Practice reports");
+    expect(realReports).toHaveLength(5);
+    expect(html).toContain("Five real checks on public repositories");
+    for (const { slug } of realReports) {
+      const link = `href="/reports/${slug}"`;
+      expect(html.slice(0, realEnd)).toContain(link);
+    }
+    expect(html).toContain("A source syntax error needs a code change, so no README fix is claimed.");
+  });
+
+  it("renders the archived code bug as unverified without a README diff", async () => {
+    const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
+    expect(html).toContain("The source needs fixing; no README change is supported.");
+    expect(html).toContain("No README diff available.");
+    expect(html).toContain("$0.001992");
+  });
+
+  it("keeps every archived report permanent and matches its snapshot slug", () => {
+    expect(new Set(realReports.map(({ slug }) => slug)).size).toBe(5);
+    for (const report of realReports) {
+      expect(report.expiresAt).toBeNull();
+      expect(report.slug).toMatch(/^[0-9a-f-]{36}$/);
+    }
+  });
+
+  it("serves archived real reports without storage", async () => {
+    for (const report of realReports) {
+      const response = await getReportApi(new Request(`https://example.test/api/reports/${report.slug}`), {
+        params: Promise.resolve({ slug: report.slug }),
+      });
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toEqual(report);
     }
   });
 });
