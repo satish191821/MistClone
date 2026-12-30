@@ -20,6 +20,23 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
 | Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
 
+## Services and tools
+
+| Name | Purpose | First stage | Who set it up | Free or paid | What runs automatically |
+| --- | --- | --- | --- | --- | --- |
+| Codex and MistClone lifecycle skills | Build, review, and record task evidence | 1 Understand | Participant directed setup. Codex created the project skills and configured project roles. | Codex plan cost unknown. Project skills are free. | Codex records local tool and run metadata. Skills run when selected. |
+| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Design for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | No project GitHub Actions recorded. |
+| Codex Review on GitHub | Review MistClone pull requests | 2 Design | The participant enabled automatic reviews. | Codex plan cost unknown. | Codex automatically reviews pull requests. |
+| AgentTrace plugin and CLI | Capture local agent activity | 1 Understand | Codex installed it at the participant's request. The participant approved the hooks. | Free tool. | Hooks are configured. Live capture remains unverified. |
+| Context7 MCP and official documentation search | Verify service, CLI, and framework behavior | 2 Design | Codex configured Context7 at the participant's request. | Context7 plan unknown. Public documentation is free. | Fetches documentation when called. |
+| Addy Agent Skills | Provide the five allowed engineering workflows | 2 Design | Codex installed the plugin at the participant's request. | Free skills. | Runs when a skill is selected. |
+| PowerShell, Node.js, npm, and npx | Edit and inspect files, run project checks, invoke CLIs | 1 Understand for PowerShell. 3 Build for the Node.js project toolchain. | PowerShell was available. Codex set up the project scripts. | Free tools. | Vercel installs dependencies and runs the build during deployment. |
+| Built-in browser, Computer Use, and Chrome | Check layouts, run submissions, and handle sign-in | 3 Build | Codex used the browser tools. The participant handled provider sign-in. | Tool access cost unknown. Chrome is free. | Checks run when invoked. |
+| Vercel Hosting and Vercel CLI | Publish the app and serve server routes | 3.3 Build | Codex created and linked the project. The participant approved device sign-in. | Hobby, free within plan limits. | Vercel builds on deployment and serves requests. |
+| Supabase and Supabase CLI | Store runs and reports, apply migrations | 3.3 Build | The participant signed in and confirmed the plan. Codex created the project and applied the Stage 3.4 migrations. | Free plan. | Supabase Cron sweeps expired records every minute. |
+| Vercel Sandbox | Run public README setup in disposable sessions | 3.4 Build | The participant chose the provider. Codex proved the runner and integrated it. | Hobby, free within included usage. | Live run requests advance the setup and the session has a fixed expiry. |
+| OpenAI API | Planned README classification and failure diagnosis | 1 Understand for selection. Application integration pending. | The participant personally added $5 credit. | Paid. | No application calls yet. |
+
 ## Lifecycle stages
 
 We use these eight stage names and will rename them if the official list differs.
@@ -189,5 +206,11 @@ This closeout snapshot includes MistClone chats started after 01:00 IST on 24 De
 ### Stage 3.4 real Run 1
 
 - **Participant request.** Prove the Vercel runner before app code. Implement the pinned baseline only with live output and first-failure stopping. Use server-only Supabase storage, keep policy blocks and timeouts distinct from README failures, publish two fixtures after approval, and have an Astra reviewer check isolation and credentials without inheriting chat history.
-- **Tools and decisions.** The main chat used `mistclone-build`, Context7, official provider docs, CLI tools, Git, and local Codex log metadata. The log identifies `gpt-6.2-sol` medium and recorded 11,361,696 cumulative tokens at the evidence check. Three context-free builders used Sol medium for GitHub intake, persistence, and live UI. The context-free reviewer used `gpt-6.3-astra` medium. Subagent token totals are unknown. [Task ledger](docs/evidence/ledger.md#stage-34-real-run-1).
+- **Tools and decisions.** The main chat used `mistclone-build`, Context7, official provider docs, CLI tools, Git, and local Codex log metadata. The log identifies `gpt-6.2-sol` medium and recorded 11,361,696 cumulative tokens at the original evidence check. Three general agents used `gpt-6.2-sol` medium for GitHub intake, persistence, and live UI. A fourth general agent used `gpt-6.3-astra` medium for the security review. All four started without inherited chat history. [Task ledger](docs/evidence/ledger.md#stage-34-real-run-1).
 - **Checks.** Vercel ran a locked npm install, blocked a second hostname and recovered a detached command. The built-in browser `mcp__cua_repl.js` verified local MistClone on port 3014. It observed the initial incomplete preparation, then both successful end-to-end demonstrations after the policy correction. The passing README ran both commands. The broken README report showed the missing script and its later unrun step. The manual Supabase permission query, fake-only tests, lint, typecheck and production build verified the slice. [Stage notes](docs/stages/03.md#stage-34-real-run-1).
+
+### Stage 3.4 Run 1 fixes and tool records
+
+- **Participant request.** Restore the unchecked checklist item, correct the agent records, fix long-line secret redaction, expand tool evidence, and put both demos on the live site after commit approval. The participant first sent the request in the original Stage 3.4 chat on `gpt-6.2-sol` high. That attempt stopped at the usage limit.
+- **Tools and result.** Used `mistclone-build` with `gpt-6.2-sol` medium and no subagents. PowerShell and local Codex logs confirmed the four prior general-agent launches. Git verified the branch and recovered the original checklist text. Node.js and npm verified the redaction fix and application. The participant confirmed the OpenAI API credit purchase. [Stage notes](docs/stages/03.md#stage-34-run-1-fixes-and-tool-records), [task ledger](docs/evidence/ledger.md#stage-34-run-1-fixes-and-tool-records).
+- **Checks.** One local 65,524-byte line took 1,360 ms before the redaction fix and 2.1 ms after. All 86 tests, lint, typecheck, production build, and Git whitespace checks passed. The participant approved the commit, push, production deployment, and two live demo submissions.

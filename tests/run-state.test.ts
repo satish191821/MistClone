@@ -106,6 +106,17 @@ describe("baseline orchestration with provider fakes", () => {
 });
 
 describe("bounded public output", () => {
+  it("redacts an assignment after a near-64 KiB word with repeated sensitive markers", () => {
+    const longWord = "token".repeat(13_100);
+    const input = `${longWord} "API-KEY"="dummy value"`;
+    const started = performance.now();
+    const output = sanitizeText(input);
+    const elapsed = performance.now() - started;
+
+    expect(output).toBe(`${longWord} [redacted]`);
+    expect(elapsed).toBeLessThan(500);
+  });
+
   it("holds a partial line and redacts quoted keys, authorization and multi-line secrets across polls", () => {
     const first = Buffer.from('ready\n{"secret":"first');
     const poll = appendOutput([], 1, first, false, false);

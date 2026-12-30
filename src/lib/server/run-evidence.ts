@@ -7,7 +7,8 @@ const secretPatterns = [
   /\b(?:sb_secret_|gh[pousr]_|github_pat_|sk-(?:proj-)?|npm_)[A-Za-z0-9_-]{10,}\b/g,
   /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,
   /\b(?:Bearer|Basic)[ \t]+[A-Za-z0-9._~+/-]+=*/gi,
-  /(?<![\w-])["']?[\w-]*(?:token|secret|password|api[_-]?key|authorization)[\w-]*["']?[ \t]*[:=][ \t]*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^ \t,;]+)/gi,
+  // Check for a sensitive word once so a missing separator cannot retry every possible split of the key.
+  /(?<![\w-])["']?(?=[\w-]*(?:token|secret|password|api[_-]?key|authorization))[\w-]+["']?[ \t]*[:=][ \t]*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^ \t,;]+)/gi,
   /https?:\/\/[^/ \t]+@/gi,
 ];
 
