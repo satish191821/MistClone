@@ -1,15 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { repositoryName, statusLabel } from "../lib/presentation";
 import type { Report, Step } from "../lib/types";
 import { CommandText } from "./command-text";
 import { VerdictMark } from "./evidence";
 
-function Mark({ step, className }: { step: Step; className: string }) {
+function Mark({ step, className, fixed = false }: { step: Step; className: string; fixed?: boolean }) {
   const symbols: Partial<Record<Step["status"], string>> = { PASSED: "✓", FAILED: "×", UNRUN: "–" };
   const sign = symbols[step.status];
 
   return (
-    <span className={`margin-mark ${step.status.toLowerCase()} ${className}`}>
+    <span className={`margin-mark ${step.status.toLowerCase()} ${fixed ? "fixed" : ""} ${className}`}>
       {sign && <span className="mark-symbol" aria-hidden="true">{sign}</span>}
       <span className={sign ? "mark-label" : undefined}>{statusLabel(step.status)}</span>
     </span>
@@ -17,13 +20,29 @@ function Mark({ step, className }: { step: Step; className: string }) {
 }
 
 export function MarkedReadme({ report }: { report: Report }) {
+  const [replay, setReplay] = useState(0);
+  const [paused, setPaused] = useState(false);
   const { baseline, verification } = report;
+
+  useEffect(() => {
+    if (paused) return;
+
+    const timer = window.setTimeout(() => setReplay((current) => current + 1), 9_750);
+    return () => window.clearTimeout(timer);
+  }, [paused, replay]);
+
   if (!baseline || !verification) return null;
 
   const headings = ["Install dependencies", "Build the project", "Start the server"];
 
   return (
-    <figure className="marked-readme" aria-labelledby="sheet-title">
+    <figure
+      key={replay}
+      className="marked-readme"
+      aria-labelledby="sheet-title"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <figcaption className="sheet-top">
         <span className="file-icon" aria-hidden="true">≡</span>
         <div><strong id="sheet-title">README.md</strong><span className="sheet-repo">{repositoryName(report.repositoryUrl)}</span></div>
@@ -41,7 +60,7 @@ export function MarkedReadme({ report }: { report: Report }) {
           return (
             <tbody className={`sheet-group sheet-step-${index + 1}`} key={step.position}>
               <tr className="sheet-section"><td /><td><span aria-hidden="true">## </span>{headings[index]}</td><td /><td /></tr>
-              <tr className={failure ? "sheet-failure" : undefined}>
+              <tr className={`sheet-outcome-row sheet-baseline-check ${failure ? "sheet-failure" : ""}`}>
                 <th scope="row">{line === endLine ? line : `${line}–${endLine}`}</th>
                 <td className="sheet-command"><code><span className={failure ? "broken-command" : undefined}><CommandText command={step.command} /></span></code></td>
                 <td><Mark step={step} className="baseline-mark" /></td>
@@ -53,7 +72,7 @@ export function MarkedReadme({ report }: { report: Report }) {
                   <th scope="row">{replay.readmeLines[0]}</th>
                   <td><code><mark><span aria-hidden="true">+ </span><CommandText command={replay.command} /></mark></code></td>
                   <td />
-                  <td><Mark step={replay} className="replay-mark" /></td>
+                  <td><Mark step={replay} className="replay-mark" fixed /></td>
                 </tr>
               )}
               {failure && step.message && <tr className="sheet-diagnosis"><td /><td colSpan={3}>{step.message}</td></tr>}

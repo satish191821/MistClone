@@ -53,6 +53,8 @@ The Stage 3.12 status-tag follow-up gives the selected step a yellow fill, compl
 
 Stage 3.13 adds three public demo repositories and permanently archives their live reports alongside the existing two real reports. `/examples` shows all five real reports before the five practice reports. The build-step case earned Verified fix, the server answered HTTP 200, and the code syntax error remained Unverified with no README diff. The five reports record $0.006652 total AI cost. [Stage 3.13 notes](docs/stages/03.md#stage-313-permanent-real-reports), [ledger](docs/evidence/ledger.md#stage-313-permanent-real-reports).
 
+Stage 3.14 makes the home page README preview replay its animation, pause on hover, highlight checked lines in yellow, and respect reduced-motion preferences. Passed, Failed and fixed line labels now use colored tags. Tests, lint, typecheck and whitespace checks passed; the branch push is recorded in the [ledger](docs/evidence/ledger.md#stage-314-home-readme-animation-and-status-tags). No deployment was made.
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
