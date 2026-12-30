@@ -15,9 +15,13 @@ Next.js on Vercel serves the UI and API, Supabase stores progress, and Vercel Sa
 
 | Page | Content |
 | --- | --- |
-| `/` | GitHub URL paste box, run button and five example links to saved reports. If a run limit is reached, explain which limit was hit and when to retry. Keep all five example reports available. |
-| `/runs/:runKey` | Commit, numbered setup steps, incoming output, first failure and status for each attempt, including any HTTP response code. Keep this page open to advance the check. Show a cancel action while active and a report link when finished. |
-| `/reports/:slug` | Shareable commit and environment, both run histories with any HTTP response code, diagnosis, exact diff and verification verdict. Show an unavailable message for missing or expired reports. |
+| `/` | GitHub URL form with sample replay nearby. Four full-width sections explain the process, show a sample README change, link all five saved reports, and describe what the check supports. The sample switches between the change and the fixed excerpt and copies the replacement command. Run limits show the applicable message and retry time. |
+| `/runs/:runKey` | Evidence timeline with the repository and pinned commit, setup plan, each confirmed sandbox, recorded commands and their results, the first failure, diagnosis, the frozen README change, and the terminal verdict. Keep this page open to advance the check. Show a cancel action while active and a report link when finished. |
+| `/reports/:slug` | The same timeline with collapsible output and a switch between the exact README diff and the fixed excerpt. Copy the displayed view. A verified fix links to the repository's current README on GitHub, which may have changed since the check. Show an unavailable message for missing or expired reports. |
+
+The header theme control remembers the selected mode in the browser. Blue marks running work, red marks failure, yellow marks an edit or the selected README view, and green marks a passing check. Command text highlights `npm` in blue and the following word in purple.
+
+Each timeline entry explains its purpose in one short line. Use saved evidence for timestamps and results. Show sandbox and command entries when supported by the recorded state, and keep terminal output collapsed until requested. Clearly label sample replay as playback of saved evidence. Show elapsed time and OpenAI token cost when recorded, including partial cost when some usage is missing. The existing timestamps can measure a normal terminal attempt from admission. Completion time is unavailable for a check that ends before a sandbox or after the last attempt without a recorded terminal timestamp.
 
 ## Types
 
@@ -77,6 +81,8 @@ type Report = {
   baseline: Run | null
   verification: Run | null
   diagnosis: string | null
+  diagnosisStarted?: boolean
+  diagnosisModel?: 'gpt-6.2-sol' | null
   certainty?: 'likely' | 'uncertain' | null
   modelUsage?: {
     model: 'gpt-6-luna' | 'gpt-6.2-sol'
@@ -87,6 +93,7 @@ type Report = {
     costUsd: number
   }[]
   modelUsageIncomplete?: boolean
+  elapsedMs?: number | null
   readmeDiff: string | null
   output: OutputChunk[]
   verdict: 'PASSED' | 'VERIFIED_FIX' | 'UNVERIFIED' | 'NOT_SUPPORTED'
@@ -104,8 +111,21 @@ type RunProgress = {
   output: OutputChunk[]
   nextCursor: number
   reportUrl: string | null
+  createdAt?: string
+  diagnosis?: string | null
+  diagnosisStarted?: boolean
+  diagnosisModel?: 'gpt-6.2-sol' | null
+  certainty?: Report['certainty']
+  readmeDiff?: string | null
+  modelUsage?: Report['modelUsage']
+  modelUsageIncomplete?: boolean
+  elapsedMs?: number | null
+  message?: string | null
+  verdict?: Report['verdict'] | null
 }
 ```
+
+`diagnosisStarted` indicates that the failure review intent was persisted. Show the diagnosis model when recorded usage identifies it. The public projection exposes individual display fields and excludes sandbox session, command launch, lease and submission identifiers.
 
 Stage 3.5 routes both models through a server transport that takes an explicit API key. The request defaults to the server's `OPENAI_API_KEY`. The transport has no access to sandbox credentials or repository code execution. Persist each model request intent before dispatch so a lost reply cannot trigger a second paid call. Keep recorded usage for incomplete model replies.
 

@@ -8,6 +8,14 @@ export function playbackLength(report: Report) {
   return playableSteps(report.baseline).length + playableSteps(report.verification).length;
 }
 
+export function sampleElapsedMs(report: Report) {
+  const startedAt = report.baseline?.startedAt;
+  const finishedAt = (report.verification ?? report.baseline)?.finishedAt;
+  if (!startedAt || !finishedAt) return null;
+  const elapsed = Date.parse(finishedAt) - Date.parse(startedAt);
+  return Number.isFinite(elapsed) && elapsed >= 0 ? elapsed : null;
+}
+
 function revealRun(run: Run | null, completed: number, cancelled: boolean): Run | null {
   if (!run) return null;
   const sequence = playableSteps(run);
@@ -50,6 +58,7 @@ export function sampleProgress(report: Report, completed: number, cancelled = fa
     revealedSteps[chunk.attempt].some((step) => step.position === chunk.stepPosition),
   );
   const complete = completed >= playbackLength(report);
+  const baselineComplete = completed >= baselineLength;
 
   return {
     phase: complete ? "COMPLETE" : verification ? "VERIFICATION" : "BASELINE",
@@ -60,5 +69,14 @@ export function sampleProgress(report: Report, completed: number, cancelled = fa
     output,
     nextCursor: output.at(-1)?.cursor ?? 0,
     reportUrl: complete ? `/reports/${report.slug}` : null,
+    diagnosis: baselineComplete ? report.diagnosis : null,
+    certainty: baselineComplete ? report.certainty : null,
+    diagnosisModel: baselineComplete ? report.diagnosisModel : null,
+    readmeDiff: baselineComplete ? report.readmeDiff : null,
+    message: complete ? report.message : null,
+    verdict: complete ? report.verdict : null,
+    modelUsage: complete ? report.modelUsage : undefined,
+    modelUsageIncomplete: complete ? report.modelUsageIncomplete : undefined,
+    elapsedMs: complete ? sampleElapsedMs(report) : null,
   };
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Attempt, PinnedCommit, Runtime } from "../../evidence";
+import { CheckTimeline } from "../../check-timeline";
 import { playbackLength, sampleProgress } from "../../../lib/playback";
 import { repositoryName, verdictLabels } from "../../../lib/presentation";
 import type { Report } from "../../../lib/types";
@@ -26,9 +26,8 @@ export function LiveRun({ report }: { report: Report }) {
   return (
     <>
       <header className="detail-heading">
-        <p className="eyebrow">SAMPLE RUN</p>
+        <p className="eyebrow">SAMPLE RUN · SAVED EVIDENCE</p>
         <h1>{repositoryName(progress.repositoryUrl)}</h1>
-        <PinnedCommit sha={progress.commitSha} />
       </header>
       <div className="run-summary">
         <div>
@@ -42,11 +41,7 @@ export function LiveRun({ report }: { report: Report }) {
         }}>Restart replay</button>}
         {progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>View report <span aria-hidden="true">→</span></Link>}
       </div>
-      {progress.baseline && <Runtime profile={progress.baseline.profile} />}
-      <div className="attempts">
-        {progress.baseline && <Attempt run={progress.baseline} output={progress.output} />}
-        {progress.verification && <Attempt run={progress.verification} output={progress.output} />}
-      </div>
+      <CheckTimeline evidence={progress} sample />
     </>
   );
 }

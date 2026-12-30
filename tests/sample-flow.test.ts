@@ -29,6 +29,7 @@ describe("sample playback", () => {
     expect(initial.baseline?.steps.map(({ status }) => status)).toEqual(["RUNNING", "PENDING", "PENDING"]);
     expect(initial.output).toEqual([]);
     expect(initial.verification).toBeNull();
+    expect(initial).toMatchObject({ diagnosis: null, readmeDiff: null, verdict: null, elapsedMs: null });
     expect(sampleProgress(verified, 1).output.map(({ cursor }) => cursor)).toEqual([1]);
 
     const replay = sampleProgress(verified, 2);
@@ -38,6 +39,7 @@ describe("sample playback", () => {
     expect(replay.verification?.steps.map(({ status }) => status)).toEqual(["RUNNING", "PENDING", "PENDING"]);
     expect(replay.output.map(({ cursor }) => cursor)).toEqual([1, 2]);
     expect(replay.reportUrl).toBeNull();
+    expect(replay).toMatchObject({ diagnosis: verified.diagnosis, readmeDiff: verified.readmeDiff, verdict: null, elapsedMs: null });
   });
 
   it("preserves completed evidence when cancelled without showing future output", () => {
@@ -55,6 +57,8 @@ describe("sample playback", () => {
     expect(result.output).toEqual(report.output);
     expect(result.baseline).toEqual(report.baseline);
     expect(result.verification).toEqual(report.verification);
+    expect(result.verdict).toBe(report.verdict);
+    expect(result.elapsedMs).toBeGreaterThan(0);
   });
 });
 

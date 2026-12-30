@@ -11,8 +11,8 @@ const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 describe("marked README", () => {
   it("keeps the original and corrected command at the same README line with their respective marks", () => {
     const html = renderToStaticMarkup(createElement(MarkedReadme, { report: verified }));
-    expect(html).toMatch(/<th scope="row">11<\/th>.*npm run compile.*baseline-mark.*Failed/);
-    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*npm run build.*replay-mark.*Passed/);
+    expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> compile.*baseline-mark.*Failed/);
+    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> build.*replay-mark.*Passed/);
     expect(html).toContain("Verified fix");
     expect(html).toContain(`href="/reports/${verified.slug}"`);
   });
@@ -21,8 +21,8 @@ describe("marked README", () => {
 describe("sample report pages", () => {
   it("places the exact README diff between the two runs in document order", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
-    const headings = Array.from(html.matchAll(/<h2 id="(baseline-title|diff-title|verification-title)">/g), ([, id]) => id);
-    expect(headings).toEqual(["baseline-title", "diff-title", "verification-title"]);
+    const headings = Array.from(html.matchAll(/<h3>(Clean sandbox for Run 1|Exact README change|Fresh sandbox for Run 2)<\/h3>/g), ([, title]) => title);
+    expect(headings).toEqual(["Clean sandbox for Run 1", "Exact README change", "Fresh sandbox for Run 2"]);
     const diff = html.match(/aria-label="Exact README diff"><code>([\s\S]*?)<\/code>/)?.[1];
     expect(diff?.replace(/<\/?span[^>]*>/g, "")).toBe(verified.readmeDiff);
   });
@@ -30,7 +30,7 @@ describe("sample report pages", () => {
   it("explains why a passing baseline has no verification run", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: "healthy-setup" }) }));
     expect(html).toContain("The original setup passed. No replay was needed.");
-    expect(html).not.toContain('id="verification-title"');
+    expect(html).not.toContain("Fresh sandbox for Run 2");
   });
 
   it.each([

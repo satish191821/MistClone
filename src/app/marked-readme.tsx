@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { repositoryName, statusLabel } from "../lib/presentation";
 import type { Report, Step } from "../lib/types";
+import { CommandText } from "./command-text";
 import { VerdictMark } from "./evidence";
 
 function Mark({ step, className }: { step: Step; className: string }) {
@@ -42,7 +43,7 @@ export function MarkedReadme({ report }: { report: Report }) {
               <tr className="sheet-section"><td /><td><span aria-hidden="true">## </span>{headings[index]}</td><td /><td /></tr>
               <tr className={failure ? "sheet-failure" : undefined}>
                 <th scope="row">{line === endLine ? line : `${line}–${endLine}`}</th>
-                <td className="sheet-command"><code><span className={failure ? "broken-command" : undefined}>{step.command}</span></code></td>
+                <td className="sheet-command"><code><span className={failure ? "broken-command" : undefined}><CommandText command={step.command} /></span></code></td>
                 <td><Mark step={step} className="baseline-mark" /></td>
                 {!revised && <td>{replay && <Mark step={replay} className="replay-mark" />}</td>}
                 {revised && <td />}
@@ -50,7 +51,7 @@ export function MarkedReadme({ report }: { report: Report }) {
               {revised && (
                 <tr className="sheet-revision">
                   <th scope="row">{replay.readmeLines[0]}</th>
-                  <td><code><mark><span aria-hidden="true">+ </span>{replay.command}</mark></code></td>
+                  <td><code><mark><span aria-hidden="true">+ </span><CommandText command={replay.command} /></mark></code></td>
                   <td />
                   <td><Mark step={replay} className="replay-mark" /></td>
                 </tr>

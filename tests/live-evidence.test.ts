@@ -92,7 +92,46 @@ describe("live run evidence", () => {
     });
     expect(html).toContain("Not supported here");
     expect(html).toContain("An npm lockfile is required.");
-    expect(html).not.toContain('id="baseline-title"');
+    expect(html).not.toContain("Clean sandbox for Run 1");
+  });
+
+  it("adds only evidenced command rows while the current step is starting", () => {
+    const html = liveMarkup({
+      ...baseProgress,
+      baseline: {
+        ...baseProgress.baseline!,
+        steps: [
+          baseline.steps[0],
+          { ...baseline.steps[1], status: "STARTING", startedAt: null, finishedAt: null, exitCode: null, message: null },
+          { ...baseline.steps[2], status: "SKIPPED", message: null },
+        ],
+      },
+    });
+    expect(html).toContain("Run 1 · Step 1");
+    expect(html).toContain("Run 1 · Step 2");
+    expect(html).toContain('class="status starting">Starting');
+    expect(html).not.toContain("Run 1 · Step 3");
+    expect(html).not.toContain("Exact README change");
+  });
+
+  it("shows actual diagnosis, model evidence, and exact diff as soon as recorded", () => {
+    const html = liveMarkup({
+      ...baseProgress,
+      phase: "VERIFICATION",
+      baseline,
+      diagnosis: example.diagnosis,
+      diagnosisModel: "gpt-6.2-sol",
+      readmeDiff: example.readmeDiff,
+    });
+    expect(html).toContain("First failure");
+    expect(html).toContain("Review of the first failure");
+    expect(html).toContain("gpt-6.2-sol");
+    expect(html).toContain("Exact README change");
+    expect(html).not.toContain("Fresh sandbox for Run 2");
+
+    const queued = liveMarkup({ ...baseProgress, phase: "DIAGNOSING", baseline });
+    expect(queued).toContain("Failure review queued");
+    expect(queued).not.toContain("gpt-6.2-sol");
   });
 });
 
@@ -125,5 +164,25 @@ describe("real report pages", () => {
   it("rejects missing or expired reports", async () => {
     readPublishedReport.mockResolvedValueOnce(null);
     await expect(ReportPage({ params: Promise.resolve({ slug: "expired" }) })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+
+  it("shows elapsed and partial cost evidence and opens the current README only for a verified fix", async () => {
+    const report: Report = {
+      ...example,
+      slug: "verified-live-example",
+      repositoryUrl: baseProgress.repositoryUrl,
+      elapsedMs: 65_000,
+      modelUsage: [{ model: "gpt-6.2-sol", inputTokens: 12, cachedInputTokens: 0, cacheWriteTokens: 0, outputTokens: 4, costUsd: 0.001 }],
+      modelUsageIncomplete: true,
+    };
+    readPublishedReport.mockResolvedValueOnce(report);
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
+    expect(html).toContain("1m 5s");
+    expect(html).toContain("$0.001 recorded (incomplete)");
+    expect(html).toContain('href="https://github.com/owner/new-project#readme" target="_blank" rel="noopener noreferrer"');
+    expect(html).toContain("It may have changed since this check.");
+    readPublishedReport.mockResolvedValueOnce({ ...report, verdict: "UNVERIFIED" });
+    const unverified = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
+    expect(unverified).not.toContain("Edit README on GitHub");
   });
 });

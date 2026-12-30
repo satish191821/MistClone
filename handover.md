@@ -33,6 +33,8 @@ Stage 3.4 selected Vercel Sandbox and lowered the site-wide limit to 15 checks p
 
 Stage 3.5 implements OpenAI diagnosis, an exact README replacement or prerequisite insertion, fresh replay with the baseline image digest and settings, and a shareable report with model usage. Both local model probes passed. The updated broken demo and Supabase migration are published. Commit `b9fae27` is pushed and live with a sensitive production key. Both production demos completed after the quota reset. The broken demo earned Verified fix and completed checklist items 3–5. It used one Sol call costing $0.002144. The passing demo used no model. [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf), [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d). [Stage 3.5 notes](docs/stages/03.md#stage-35-readme-fix-and-second-run).
 
+Stage 3.6 updates the home page, persistent theme, and live and saved evidence timelines on `stage/03-build`. The local fixture preview and all project checks passed. The participant is reviewing the preview before commit or deployment. [Stage 3.6 notes](docs/stages/03.md#stage-36-design-update).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

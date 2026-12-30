@@ -53,16 +53,22 @@ export type ModelUsage = {
   costUsd: number
 }
 
-export type Report = {
+type CheckEvidence = {
+  diagnosisStarted?: boolean
+  diagnosisModel?: 'gpt-6.2-sol' | null
+  certainty?: 'likely' | 'uncertain' | null
+  modelUsage?: ModelUsage[]
+  modelUsageIncomplete?: boolean
+  elapsedMs?: number | null
+}
+
+export type Report = CheckEvidence & {
   slug: string
   repositoryUrl: string
   commitSha: string | null
   baseline: Run | null
   verification: Run | null
   diagnosis: string | null
-  certainty?: 'likely' | 'uncertain' | null
-  modelUsage?: ModelUsage[]
-  modelUsageIncomplete?: boolean
   readmeDiff: string | null
   output: OutputChunk[]
   verdict: 'PASSED' | 'VERIFIED_FIX' | 'UNVERIFIED' | 'NOT_SUPPORTED'
@@ -71,7 +77,7 @@ export type Report = {
   expiresAt: string | null
 }
 
-export type RunProgress = {
+export type RunProgress = CheckEvidence & {
   phase: 'PREPARING' | 'BASELINE' | 'DIAGNOSING' | 'VERIFICATION' | 'COMPLETE'
   repositoryUrl: string
   commitSha: string | null
@@ -80,6 +86,9 @@ export type RunProgress = {
   output: OutputChunk[]
   nextCursor: number
   reportUrl: string | null
+  createdAt?: string
+  diagnosis?: string | null
+  readmeDiff?: string | null
   message?: string | null
   verdict?: Report['verdict'] | null
 }

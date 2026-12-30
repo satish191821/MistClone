@@ -83,22 +83,30 @@ describe("clean README replay", () => {
 
   it("replays every step in order, separates logs by attempt, and publishes recorded cost only once", async () => {
     const test = repairFixture();
-    const { tick, runner, state, diagnose, prepareVerification } = test;
+    const { tick, runner, state, diagnose, prepareVerification, jump } = test;
     await failBaseline(test);
     expect(state().phase).toBe("DIAGNOSING");
     expect(runner.stop).toHaveBeenCalledWith(expect.objectContaining({ sessionId: "session-1" }), expect.any(AbortSignal));
     expect(toReport(state())).toBeNull();
+    expect(toProgress(state(), 0)).toMatchObject({ phase: "DIAGNOSING", diagnosisModel: null, elapsedMs: null });
     await tick();
     expect(state()).toMatchObject({ phase: "VERIFICATION", readmeDiff: diff, modelUsage: [usage] });
+    const review = toProgress(state(), 0);
+    expect(review).toMatchObject({ diagnosis: "The named script is missing.", diagnosisStarted: true, diagnosisModel: "gpt-6.2-sol", readmeDiff: diff, modelUsage: [usage] });
+    expect(review).not.toHaveProperty("runKey");
+    expect(review).not.toHaveProperty("baselineSessionId");
+    expect(review).not.toHaveProperty("provisioningName");
+    expect(review).not.toHaveProperty("launch");
     await tick();
     expect(prepareVerification).toHaveBeenCalledWith(expect.objectContaining({ commitSha: sha, readmeDiff: diff }), expect.any(AbortSignal));
     expect(runner.provision).toHaveBeenLastCalledWith(expect.any(String), expect.objectContaining({ sha, readmeEdit }), expect.any(AbortSignal), profile);
     runner.observe.mockResolvedValueOnce({ output: Buffer.from("verification install\n"), result: passed })
       .mockResolvedValueOnce({ output: Buffer.from("verification check\n"), result: passed });
+    jump(18_000);
     for (let i = 0; i < 4; i++) await tick();
     const report = toReport(state());
     expect(report).toMatchObject({
-      verdict: "VERIFIED_FIX", certainty: "likely", readmeDiff: diff, modelUsage: [usage],
+      verdict: "VERIFIED_FIX", certainty: "likely", readmeDiff: diff, modelUsage: [usage], elapsedMs: 18_000,
       baseline: { status: "FAILED", commitSha: sha }, verification: { status: "PASSED", commitSha: sha },
     });
     expect(report?.output.filter(({ stepPosition }) => stepPosition === 1).map(({ attempt, text }) => [attempt, text])).toEqual([
@@ -141,7 +149,7 @@ describe("clean README replay", () => {
     await expect(test.tick()).rejects.toThrow("lost save");
     expect(test.state()).toMatchObject({ phase: "DIAGNOSING", diagnosisStarted: true, modelUsagePending: true });
     await test.tick();
-    expect(toReport(test.state())).toMatchObject({ verdict: "UNVERIFIED", modelUsageIncomplete: true });
+    expect(toReport(test.state())).toMatchObject({ verdict: "UNVERIFIED", modelUsageIncomplete: true, diagnosisStarted: true, diagnosisModel: null, elapsedMs: null });
     expect(test.diagnose).toHaveBeenCalledOnce();
     expect(test.prepareVerification).not.toHaveBeenCalled();
   });

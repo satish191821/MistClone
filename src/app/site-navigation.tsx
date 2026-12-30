@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { toggleTheme } from "./theme";
 
 const links = [
   { href: "/how-it-works", label: "How it works" },
@@ -31,6 +32,21 @@ export function SiteNavigation() {
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpenOn(null)}>{label}</Link>
         ))}
       </nav>
+      <button className="theme-toggle" type="button" onClick={toggleTheme}>
+        <span className="theme-switch-dark">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20.7 15.2A9 9 0 0 1 8.8 3.3 9 9 0 1 0 20.7 15.2Z" />
+          </svg>
+          <span className="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span className="theme-switch-light">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19" />
+          </svg>
+          <span className="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Attempt, PinnedCommit, Runtime } from "../../evidence";
+import { CheckTimeline } from "../../check-timeline";
 import { repositoryName, statusLabel, verdictLabels } from "../../../lib/presentation";
 import type { RunProgress } from "../../../lib/types";
 
@@ -109,7 +109,6 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
       <header className="detail-heading">
         <p className="eyebrow">SETUP CHECK</p>
         <h1>{repositoryName(progress.repositoryUrl)}</h1>
-        <PinnedCommit sha={progress.commitSha} />
       </header>
       <section className="run-summary" aria-label="Run status">
         <div>
@@ -123,13 +122,7 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
         {active && <button className="button secondary" type="button" onClick={cancel} disabled={cancelState === "pending" || cancelState === "requested"}>{cancelState === "pending" ? "Requesting cancellation…" : "Cancel check"}</button>}
         {progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>View report <span aria-hidden="true">→</span></Link>}
       </section>
-      {progress.baseline && <Runtime profile={progress.baseline.profile} />}
-      {progress.baseline && (
-        <div className="attempts" style={progress.verification ? undefined : { gridTemplateColumns: "minmax(0, 1fr)" }}>
-          <Attempt run={progress.baseline} output={progress.output} />
-          {progress.verification && <Attempt run={progress.verification} output={progress.output} />}
-        </div>
-      )}
+      <CheckTimeline evidence={progress} />
     </>
   );
 }

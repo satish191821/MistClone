@@ -253,3 +253,14 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 - The participant approved the commit, push, sensitive Vercel key, production deployment and demo checks. The corrected agent record identifies the two prior general agents by launch name. The main chat used `gpt-6.2-sol` high and no further subagents. The available Codex log snapshot reached 20,537,760 cumulative tokens for the main chat, including the build turn.
 - Git pushed the approved build commit. The Vercel CLI received the approved key via Node's standard-input pipe, stored it as a sensitive Production variable, built an archive of the committed app files and aliased the Ready deployment. The built-in browser submitted the passing demo. The site reported the hourly visitor limit and supplied a retry time of 11:52 a.m. local time on 30 December 2026. The submission was rejected before any OpenAI call. After the reset, the browser ran the broken demo first, then the passing demo. The broken report showed Verified fix and matched commit and runtime across both runs. The passing report showed Passed with zero model calls. Codex checked both public report payloads for exact usage and cost, then checked off items 3–5. [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf), [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d). [Commit](https://github.com/satish191821/MistClone/commit/b9fae27), [stage notes](docs/stages/03.md#stage-35-production-rollout).
+
+### Stage 3.6 design update
+
+- The participant requested a home-first redesign with dark mode and a shared timeline grounded in saved evidence. They reviewed the initial screenshots, requested a roomier home layout and refined the README switch, copy behavior and GitHub link. The production preview was built locally and left open in the built-in browser. [Design](docs/design.md#pages), [stage checks](docs/stages/03.md#stage-36-design-update), [ledger](docs/evidence/ledger.md#stage-36-design-update).
+- The configured builder and reviewer agent types started without inherited chat context. The builder implemented the UI and tests. The reviewer found the last-line diff rendering issue, which the builder fixed. PowerShell read local Codex log metadata for the models, efforts and cumulative token snapshots below. These are Codex tokens, including cached input. The local preview incurred no application model calls.
+
+| Codex role | Model | Effort | Tokens recorded |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | medium | 11,651,589 |
+| Builder | `gpt-6.2-sol` | medium | 6,186,238 |
+| Reviewer | `gpt-6.3-astra` | medium | 256,099 |

@@ -317,6 +317,26 @@ function publicOutput(output: StoredOutput[], after: number) {
   }));
 }
 
+function publicCheckEvidence(state: RunState) {
+  const modelUsage = state.modelUsage?.map(({ model, inputTokens, cachedInputTokens, cacheWriteTokens, outputTokens, costUsd }) => ({
+    model, inputTokens, cachedInputTokens, cacheWriteTokens, outputTokens, costUsd,
+  }));
+  // A baseline timestamp cannot time a later diagnosis or failed sandbox preparation.
+  const terminalRun = state.verification ?? (state.phaseStartedAt ? null : state.baseline);
+  const finishedAt = state.phase === "COMPLETE" ? terminalRun?.finishedAt : null;
+  const elapsed = finishedAt ? Date.parse(finishedAt) - Date.parse(state.createdAt) : NaN;
+  return {
+    diagnosis: state.diagnosis ?? null,
+    diagnosisStarted: Boolean(state.diagnosisStarted),
+    diagnosisModel: modelUsage?.some(({ model }) => model === "gpt-6.2-sol") ? "gpt-6.2-sol" as const : null,
+    certainty: state.certainty ?? null,
+    readmeDiff: state.readmeDiff ?? null,
+    ...(modelUsage && { modelUsage }),
+    ...((state.modelUsageIncomplete || state.modelUsagePending) && { modelUsageIncomplete: true }),
+    elapsedMs: Number.isFinite(elapsed) && elapsed >= 0 ? elapsed : null,
+  };
+}
+
 export function toProgress(state: RunState, after: number): RunProgress {
   return {
     phase: state.phase,
@@ -329,6 +349,8 @@ export function toProgress(state: RunState, after: number): RunProgress {
     reportUrl: state.phase === "COMPLETE" ? "/reports/" + state.slug : null,
     message: state.message,
     verdict: state.verdict,
+    createdAt: state.createdAt,
+    ...publicCheckEvidence(state),
   };
 }
 
@@ -340,11 +362,7 @@ export function toReport(state: RunState): Report | null {
     commitSha: state.commitSha,
     baseline: state.baseline,
     verification: state.verification ?? null,
-    diagnosis: state.diagnosis ?? null,
-    certainty: state.certainty ?? null,
-    readmeDiff: state.readmeDiff ?? null,
-    ...(state.modelUsage && { modelUsage: state.modelUsage }),
-    ...((state.modelUsageIncomplete || state.modelUsagePending) && { modelUsageIncomplete: true }),
+    ...publicCheckEvidence(state),
     output: publicOutput(state.output, 0),
     verdict: state.verdict,
     message: state.message,
