@@ -249,6 +249,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .tone-broken { --tone: var(--red); --tone-wash: var(--red-wash); }
 .tone-fix { --tone: var(--yellow-ink); --tone-wash: var(--yellow-wash); }
 .tone-proved { --tone: var(--green); --tone-wash: var(--green-wash); }
+.tone-waiting { --tone: var(--muted); --tone-wash: transparent; }
 .code-npm { color: var(--blue); }
 .code-npm-verb { color: var(--purple); }
 .home-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 34px clamp(30px, 6vw, 92px); }

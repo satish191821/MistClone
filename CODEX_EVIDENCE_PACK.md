@@ -324,3 +324,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 - The participant asked for step-by-step navigation that follows live progress until a manual selection, with recorded evidence for each stage, a shorter failure banner and the last log line visible at completion. They requested no agents, a branch push and no deployment.
 - Codex used `gpt-6.2-sol` medium, `mistclone-build`, PowerShell, patch editing and the built-in browser. The saved real check verified the stage controls, timed sandbox rows, diagnosis, exact edit and usage, mobile fit and final log behavior. npm/Vitest passed 232 tests and ESLint, TypeScript and Git whitespace checks passed. [Stage notes and tool results](docs/stages/03.md#stage-312-check-walkthrough), [task ledger](docs/evidence/ledger.md#stage-312-check-walkthrough).
+
+### Stage 3.12 status tags
+
+- The participant requested a yellow selected step, green completed tag, red failed tag, muted waiting text, square corners and larger status words in light and dark themes. They specified `gpt-6-luna` high, no agents, a branch push and no deployment.
+- Used `mistclone-build`, PowerShell, Git and `apply_patch`; npm/Vitest, ESLint, TypeScript and Git whitespace checks verified the change. Reused the global home-page tone tokens and added a muted waiting tone. No browser or service API was used; no deployment occurred. Codex log token totals were unavailable. [Stage notes](docs/stages/03.md#stage-312-status-tags), [task ledger](docs/evidence/ledger.md#stage-312-status-tags).

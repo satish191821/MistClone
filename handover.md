@@ -49,6 +49,8 @@ Stage 3.11 adds six named check stages with log jumps and summaries from saved e
 
 Stage 3.12 turns those stages into a walkthrough. The evidence pane follows live progress until the visitor picks a step. Back, Next and arrow keys navigate the stages, and the log scrolls to the end when the run finishes. [Stage 3.12 notes](docs/stages/03.md#stage-312-check-walkthrough).
 
+The Stage 3.12 status-tag follow-up gives the selected step a yellow fill, completed and failed steps green and red labels, clearer muted waiting text, square corners and larger status words. The branch task is recorded in the [ledger](docs/evidence/ledger.md#stage-312-status-tags).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

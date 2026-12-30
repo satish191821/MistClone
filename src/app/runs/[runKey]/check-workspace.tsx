@@ -95,7 +95,9 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
           {stages.map(({ id, name, status }, index) => (
             <li key={id}>
               {index > 0 && <span className="check-track-arrow" aria-hidden="true">→</span>}
-              <button type="button" data-status={status} aria-current={current.id === id ? "step" : undefined}
+              <button type="button" data-status={status}
+                className={current.id === id ? "tone-fix" : status === "Done" ? "tone-proved" : status === "Failed" ? "tone-broken" : status === "Waiting" ? "tone-waiting" : "tone-running"}
+                aria-current={current.id === id ? "step" : undefined}
                 disabled={status === "Waiting"} onClick={() => pickStage(id)}>
                 <strong>{name}</strong><span>{status}</span>
               </button>
