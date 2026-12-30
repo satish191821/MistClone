@@ -16,11 +16,10 @@ export function fixedReadmeExcerpt(diff: string) {
     .join("\n") + "\n";
 }
 
-export function HomeReadmePreview({ diff, id = "home-readme", copyCommand, githubReadmeUrl }: {
+export function HomeReadmePreview({ diff, id = "home-readme", copyCommand }: {
   diff: string;
   id?: string;
   copyCommand?: string;
-  githubReadmeUrl?: string;
 }) {
   const [view, setView] = useState<ReadmeView>("change");
   const [copyStatus, setCopyStatus] = useState("");
@@ -43,7 +42,7 @@ export function HomeReadmePreview({ diff, id = "home-readme", copyCommand, githu
       await navigator.clipboard.writeText(copyCommand ?? content);
       setCopyStatus(copyCommand ? "Fixed command copied." : `${contentLabel} copied.`);
     } catch {
-      setCopyStatus("Copy unavailable. Select the text to copy it.");
+      setCopyStatus("Your browser couldn’t copy this text. Select it and copy it manually.");
     }
   }
 
@@ -62,12 +61,8 @@ export function HomeReadmePreview({ diff, id = "home-readme", copyCommand, githu
           <input className="visually-hidden" type="radio" id={`${id}-fixed`} name={`${id}-view`} checked={!showingChange} onChange={() => selectView("fixed")} aria-controls={`${id}-code`} />
           <label htmlFor={`${id}-fixed`}>Fixed README</label>
         </fieldset>
-        <div className="home-readme-actions">
-          <button className="home-readme-copy" type="button" onClick={copy} aria-label={copyLabel}>{copyCommand ? "Copy command" : "Copy"}</button>
-          {githubReadmeUrl && <a className="home-readme-copy" href={githubReadmeUrl} target="_blank" rel="noopener noreferrer">Edit README on GitHub <span aria-hidden="true">↗</span></a>}
-        </div>
+        <button className="home-readme-copy" type="button" onClick={copy} aria-label={copyLabel}>{copyCommand ? "Copy command" : "Copy"}</button>
       </div>
-      {githubReadmeUrl && <p className="home-readme-github-note">Opens the current GitHub README in a new tab. It may have changed since this check.</p>}
       <pre id={`${id}-code`} aria-label={contentLabel}>
         <code>{lines.map((line, index) => {
           const tone = showingChange && (copyCommand || index >= 3) && (line.startsWith("-") ? "tone-broken" : line.startsWith("+") ? "tone-fix" : undefined);

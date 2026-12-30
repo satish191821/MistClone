@@ -14,7 +14,7 @@ export function LiveRun({ report }: { report: Report }) {
   const active = !cancelled && progress.phase !== "COMPLETE";
   const total = playbackLength(report);
   const status = cancelled ? "Cancelled" : active
-    ? progress.phase === "VERIFICATION" ? "Running verification" : "Running baseline"
+    ? progress.phase === "VERIFICATION" ? "Replaying the second try" : "Replaying the first try"
     : verdictLabels[report.verdict];
 
   useEffect(() => {

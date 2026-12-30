@@ -21,16 +21,18 @@ describe("marked README", () => {
 describe("sample report pages", () => {
   it("places the exact README diff between the two runs in document order", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
-    const headings = Array.from(html.matchAll(/<h3>(Clean sandbox for Run 1|Exact README change|Fresh sandbox for Run 2)<\/h3>/g), ([, title]) => title);
-    expect(headings).toEqual(["Clean sandbox for Run 1", "Exact README change", "Fresh sandbox for Run 2"]);
+    const headings = Array.from(html.matchAll(/<h3>(Clean environment for the first try|Exact README change|Fresh environment for the second try)<\/h3>/g), ([, title]) => title);
+    expect(headings).toEqual(["Clean environment for the first try", "Exact README change", "Fresh environment for the second try"]);
+    expect(html.slice(html.indexOf('id="check-timeline-title"'))).toContain("Every required step passed on the second try with the exact README change.");
     const diff = html.match(/aria-label="Exact README diff"><code>([\s\S]*?)<\/code>/)?.[1];
     expect(diff?.replace(/<\/?span[^>]*>/g, "")).toBe(verified.readmeDiff);
+    expect(html).not.toContain(`href="${verified.repositoryUrl}`);
   });
 
   it("explains why a passing baseline has no verification run", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: "healthy-setup" }) }));
-    expect(html).toContain("The original setup passed. No replay was needed.");
-    expect(html).not.toContain("Fresh sandbox for Run 2");
+    expect(html).toContain("The original setup passed on the first try.");
+    expect(html).not.toContain("Fresh environment for the second try");
   });
 
   it.each([

@@ -6,10 +6,10 @@ export const metadata = { title: "Examples" };
 
 const descriptions: Record<string, string> = {
   "healthy-setup": "The original README setup completes.",
-  "verified-setup": "Replacing a missing npm script fixes setup in a clean replay.",
+  "verified-setup": "All steps pass on the second try after changing a missing npm script.",
   "unverified-setup": "The replacement command still fails with a TypeScript error.",
-  "readiness-404": "The server responds with HTTP 404, which passes the readiness check.",
-  "no-http-response": "The server exits before the readiness endpoint responds.",
+  "readiness-404": "The server answers with a page-not-found response, so we know it started.",
+  "no-http-response": "The server stops before it answers.",
 };
 
 export default function ExamplesPage() {
@@ -18,7 +18,7 @@ export default function ExamplesPage() {
       <header className="editorial-heading">
         <p className="eyebrow"><span className="highlight-key" /> Sample evidence</p>
         <h1>Example reports</h1>
-        <p>Explore fictional setup checks. Each report includes the recorded commands, results, and any README change tested in the replay.</p>
+        <p>Explore fictional setup checks and see what worked, what broke, and what we tried to fix.</p>
       </header>
       <ul className="example-list">
         {sampleReports.map((report) => (

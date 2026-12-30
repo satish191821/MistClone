@@ -18,6 +18,7 @@ describe("home", () => {
     const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];
     expect(form).toContain('id="repository-url"');
     expect(form).toContain('href="/runs/verified-setup"');
+    expect(html).toContain("a temporary cloud sandbox without installing anything on your computer");
 
     const sections = [...html.matchAll(/<h2 id="(home-[^"]+)">/g)].map((match) => match[1]);
     expect(sections).toEqual(["home-workflow", "home-sample", "home-examples", "home-scope"]);

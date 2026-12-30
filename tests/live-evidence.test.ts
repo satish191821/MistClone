@@ -1,9 +1,11 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { CheckTimeline } from "../src/app/check-timeline";
 import ReportPage, { dynamic as reportRendering } from "../src/app/reports/[slug]/page";
 import RunPage, { dynamic as runRendering } from "../src/app/runs/[runKey]/page";
 import { RealRun } from "../src/app/runs/[runKey]/real-run";
+import { sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
 import type { Report, RunProgress } from "../src/lib/types";
 
@@ -31,6 +33,11 @@ function liveMarkup(progress: RunProgress) {
   return renderToStaticMarkup(createElement(RealRun, { runKey: "test-live-run", initial: progress }));
 }
 
+function technicalDetails(markup: string) {
+  return [...markup.matchAll(/<details class="timeline-details"><summary>Technical details<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, details]) => details);
+}
+
 describe("live run evidence", () => {
   it("renders run and report routes on request for identifiers created after deployment", () => {
     expect(runRendering).toBe("force-dynamic");
@@ -53,10 +60,10 @@ describe("live run evidence", () => {
   it("shows the live controls and persisted runtime while the baseline is active", () => {
     const html = liveMarkup(baseProgress);
     expect(html).toContain("owner/new-project");
-    expect(html).toContain("Running baseline");
+    expect(html).toContain("First try running");
     expect(html).toContain("Cancel check");
-    expect(html).toContain("Keep this page open to advance the check.");
-    expect(html).toContain("Runtime profile");
+    expect(html).toContain("Keep this page open so MistClone can start each step.");
+    expect(html).toMatch(/<details class="timeline-details"><summary>Technical details<\/summary>.*?Runtime profile/);
     expect(html).not.toContain("View report");
   });
 
@@ -86,13 +93,16 @@ describe("live run evidence", () => {
       phase: "COMPLETE",
       commitSha: null,
       baseline: null,
-      message: "An npm lockfile is required.",
+      message: "The pinned project needs a root package.json and an npm lockfile.",
       verdict: "NOT_SUPPORTED",
       reportUrl,
     });
     expect(html).toContain("Not supported here");
-    expect(html).toContain("An npm lockfile is required.");
-    expect(html).not.toContain("Clean sandbox for Run 1");
+    expect(html).toContain("MistClone needs a package.json and an npm lockfile at the top of the repository.");
+    expect(technicalDetails(html).some((details) => details.includes("The pinned project needs a root package.json and an npm lockfile."))).toBe(true);
+    expect(html).not.toContain("Clean environment for the first try");
+    expect(html).not.toContain("Exact version we tested");
+    expect(html).not.toContain("The check ended before a second try.");
   });
 
   it("adds only evidenced command rows while the current step is starting", () => {
@@ -107,11 +117,62 @@ describe("live run evidence", () => {
         ],
       },
     });
-    expect(html).toContain("Run 1 · Step 1");
-    expect(html).toContain("Run 1 · Step 2");
+    expect(html).toContain("First try · Step 1");
+    expect(html).toContain("First try · Step 2");
     expect(html).toContain('class="status starting">Starting');
-    expect(html).not.toContain("Run 1 · Step 3");
+    expect(html).toContain("Waiting for launch confirmation");
+    expect(html).not.toContain("First try · Step 3");
     expect(html).not.toContain("Exact README change");
+  });
+
+  it("shows elapsed time from recorded timestamps and marks an unfinished active command as still running", () => {
+    const html = liveMarkup({
+      ...baseProgress,
+      baseline: {
+        ...baseProgress.baseline!,
+        finishedAt: null,
+        steps: [
+          baseline.steps[0],
+          { ...baseline.steps[1], command: "npm ci && npm run configure", status: "RUNNING", finishedAt: null, exitCode: null, message: null },
+        ],
+      },
+    });
+    expect(html).toContain("Exact version we tested");
+    expect(html).toContain("Install the packages listed in the lockfile.");
+    expect(html).toContain("10s elapsed");
+    expect(html).toContain("Follow this setup instruction from the README.");
+    expect(html).toMatch(/class="status running">Running.*?<span>Still running<\/span>/);
+    expect(html).not.toContain("Finished Unavailable");
+    expect(html).toContain('dateTime="2026-01-15T12:10:10.000Z">2026-01-15 12:10:10.000 UTC');
+  });
+
+  it("distinguishes later commands from the first failure and preserves skipped steps", () => {
+    const html = liveMarkup({
+      ...baseProgress,
+      phase: "COMPLETE",
+      verdict: "UNVERIFIED",
+      baseline: {
+        ...baseline,
+        steps: [
+          ...baseline.steps,
+          { ...baseline.steps[2], position: 4, status: "SKIPPED", message: null },
+        ],
+      },
+    });
+    expect(html).toMatch(/First failure.*?First try · Step 3.*?class="status unrun">Not reached/);
+    expect(html).toMatch(/First try · Step 4.*?class="status skipped">Skipped/);
+    expect(html).toContain("1 of 4 passed");
+  });
+
+  it("hides synthetic steps when sample playback starts or is stopped", () => {
+    const active = renderToStaticMarkup(createElement(CheckTimeline, { evidence: sampleProgress(example, 0), sample: true }));
+    const cancelled = renderToStaticMarkup(createElement(CheckTimeline, { evidence: sampleProgress(example, 1, true), sample: true }));
+    expect(active).toContain("Version selected for this check");
+    expect(active).not.toContain("First try · Step 1");
+    expect(cancelled).toContain("First try · Step 1");
+    expect(cancelled).not.toContain("First try · Step 2");
+    expect(cancelled).not.toContain("Not reached");
+    expect(cancelled).not.toContain("Total elapsed");
   });
 
   it("shows actual diagnosis, model evidence, and exact diff as soon as recorded", () => {
@@ -127,11 +188,37 @@ describe("live run evidence", () => {
     expect(html).toContain("Review of the first failure");
     expect(html).toContain("gpt-6.2-sol");
     expect(html).toContain("Exact README change");
-    expect(html).not.toContain("Fresh sandbox for Run 2");
+    expect(html).not.toContain("Fresh environment for the second try");
 
     const queued = liveMarkup({ ...baseProgress, phase: "DIAGNOSING", baseline });
     expect(queued).toContain("Failure review queued");
     expect(queued).not.toContain("gpt-6.2-sol");
+  });
+
+  it.each([
+    ["PASSED", "The original setup passed on the first try."],
+    ["VERIFIED_FIX", "Every required step passed on the second try with the exact README change."],
+  ] as const)("shows the recorded %s verdict without claiming that missing evidence proves it", (verdict, claim) => {
+    const evidence = { ...example, verification: null, verdict, message: "Stored success message." };
+    const html = renderToStaticMarkup(createElement(CheckTimeline, { evidence }));
+    expect(html).toContain(verdict === "PASSED" ? "Passed" : "Verified fix");
+    expect(html).not.toContain(claim);
+    expect(html).not.toContain('class="timeline-message">Stored success message.');
+    expect(technicalDetails(html).some((details) => details.includes("Stored success message."))).toBe(true);
+  });
+
+  it("shows the failure reason unless another view already supplies it", () => {
+    const evidence = { ...example, verdict: "UNVERIFIED" as const, message: "The run was cancelled." };
+    const html = renderToStaticMarkup(createElement(CheckTimeline, { evidence }));
+    const embedded = renderToStaticMarkup(createElement(CheckTimeline, { evidence, showResultReason: false }));
+    const alreadyShown = renderToStaticMarkup(createElement(CheckTimeline, {
+      evidence: { ...evidence, message: "Additional recorded reason." },
+      showResultReason: false,
+    }));
+    expect(html).toContain('class="timeline-message">This check was stopped.');
+    expect(embedded).not.toContain('class="timeline-message">This check was stopped.');
+    expect(technicalDetails(embedded).some((details) => details.includes("The run was cancelled."))).toBe(true);
+    expect(alreadyShown).not.toContain("Additional recorded reason.");
   });
 });
 
@@ -154,9 +241,10 @@ describe("real report pages", () => {
     expect(readPublishedReport).toHaveBeenCalledWith(report.slug);
     expect(html).toContain("SETUP REPORT");
     expect(html).toContain("First failure");
-    expect(html).toContain("&lt;script&gt;untrusted output&lt;/script&gt;");
+    expect(technicalDetails(html).some((details) => details.includes("Missing script: compile")
+      && details.includes("&lt;script&gt;untrusted output&lt;/script&gt;"))).toBe(true);
     expect(html).toContain("No README diff available.");
-    expect(html).toContain("Verification is unavailable for this check.");
+    expect(html).toContain("The check ended before a second try.");
     expect(html).not.toContain("Replay sample");
     expect(html).not.toContain("Verified fix");
   });
@@ -179,10 +267,12 @@ describe("real report pages", () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
     expect(html).toContain("1m 5s");
     expect(html).toContain("$0.001 recorded (incomplete)");
+    expect(html).toMatch(/<details class="timeline-details"><summary>Technical details<\/summary>.*?12 input tokens/);
     expect(html).toContain('href="https://github.com/owner/new-project#readme" target="_blank" rel="noopener noreferrer"');
-    expect(html).toContain("It may have changed since this check.");
+    expect(html).toContain("GitHub shows the current README.");
+    expect(html.slice(html.indexOf('id="check-timeline-title"'))).not.toContain("Open README on GitHub");
     readPublishedReport.mockResolvedValueOnce({ ...report, verdict: "UNVERIFIED" });
     const unverified = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
-    expect(unverified).not.toContain("Edit README on GitHub");
+    expect(unverified).not.toContain("Open README on GitHub");
   });
 });

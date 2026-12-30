@@ -14,7 +14,7 @@ export default function HowItWorksPage() {
   const correction = verification.steps.find(({ position }) => position === failure.position)!;
 
   const stages = [
-    { title: "Pin the commit", description: "Resolve the public GitHub repository to one commit and identify the ordered setup commands in its README.", excerpt: (
+    { title: "Choose the version to test", description: "Record the exact version from GitHub and find the setup steps in its README.", excerpt: (
       <PinnedCommit sha={sample.commitSha} />
     ) },
     { title: "Run the README", description: "Start in a clean Linux sandbox. Run each required step in order and record its README line and output. Stop at the first failure.", excerpt: (
@@ -30,7 +30,7 @@ export default function HowItWorksPage() {
         <div className="excerpt-line"><span className="excerpt-line-number">{correction.readmeLines[0]}</span><code><mark className="diff-add">+ {correction.command}</mark></code></div>
       </>
     ) },
-    { title: "Verify from step one", description: "Apply the exact diff to a temporary copy of the same commit. Start a fresh sandbox with the same runtime profile and run the full revised setup from step one. The fix is verified only if every required step passes.", excerpt: (
+    { title: "Try the fix from the start", description: "Make the exact README change on a temporary copy of the same version. Run every step from the start in a fresh sandbox with the same settings. Every required step must pass to verify the fix.", excerpt: (
       <>
         <div className="excerpt-line"><span className="excerpt-line-number">{firstStep.readmeLines[0]}</span><code>{firstStep.command}</code><span className="status passed"><span aria-hidden="true">✓ </span>{statusLabel(verification.steps[0].status)}</span></div>
         <div className="excerpt-verdict"><VerdictMark verdict={sample.verdict} /></div>
@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
     <div className="editorial-page">
       <header className="editorial-heading">
         <h1>How it works</h1>
-        <p>Two clean runs connect the first setup failure to the exact README edit. The current preview shows that workflow with saved samples.</p>
+        <p>See where the first try stops, what README change we suggest, and how the second try turns out.</p>
       </header>
       <ol className="process-list">
         {stages.map(({ title, description, excerpt }, index) => (

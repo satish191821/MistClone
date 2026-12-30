@@ -123,7 +123,6 @@ h2 { font-size: 1.45rem; line-height: 1.17; letter-spacing: -.03em; }
   background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%), var(--hero-marker-background);
 }
 .hero-copy { max-width: 36ch; color: var(--muted); font-size: clamp(1.04rem, 1.55vw, 1.25rem); }
-.hero-copy strong { color: var(--tone); font-weight: 800; }
 label { display: block; margin-bottom: 8px; font-size: .87rem; font-weight: 750; }
 .input-row { display: flex; }
 input { min-width: 0; width: 100%; padding: 11px 12px; color: var(--ink); background: var(--sheet); border: 1px solid var(--control-line); border-radius: 0; font: .82rem var(--mono); }
@@ -156,7 +155,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .sheet-label { margin-inline-start: auto; text-align: right; text-transform: uppercase; }
 .sheet-lines { width: 100%; table-layout: fixed; border-collapse: collapse; font: clamp(.71rem, 1.05vw, .88rem)/1.45 var(--mono); }
 .line-col { width: 64px; }
-.mark-col { width: clamp(70px, 7.7vw, 107px); }
+.mark-col { width: clamp(86px, 8.2vw, 112px); }
 .sheet-lines th, .sheet-lines td { padding: 6px 10px; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
 .sheet-lines tr > :first-child { color: var(--muted); text-align: right; white-space: nowrap; border-inline-end: 1px solid var(--line); }
 .sheet-lines thead { background: var(--mist); border-block: 1px solid var(--line); }
@@ -169,7 +168,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .margin-mark { display: inline-flex; align-items: baseline; gap: .35em; white-space: nowrap; font-size: .9em; }
 .margin-mark.passed, .stamp { color: var(--green); }
 .margin-mark.failed, .sheet-diagnosis td:last-child { color: var(--red); }
-.margin-mark.unrun { color: var(--muted); }
+.margin-mark.unrun { color: var(--muted); white-space: normal; }
 .broken-command { background: var(--red-wash); box-shadow: 0 2px var(--red); }
 .sheet-diagnosis td { padding-block: 0 8px; font-size: .87em; }
 .sheet-revision mark { padding: 1px 4px; background: var(--yellow-wash); color: var(--ink); }
@@ -245,10 +244,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .home-readme-views input:checked + label { border-color: var(--marker-ink); background: var(--yellow); color: var(--marker-ink); }
 .home-readme-views input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 .home-readme-copy { border-color: var(--control-line); }
-.home-readme-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-a.home-readme-copy { display: inline-flex; gap: 6px; text-decoration: none; }
 .home-readme-copy:hover, .home-readme-views label:hover { background: var(--sheet); }
-.home-readme-github-note { padding: 8px clamp(9px, 2vw, 21px); color: var(--muted); font-size: .82rem; }
 .home-readme-preview pre { min-height: 244px; padding-block: 13px; font-size: clamp(.75rem, 1.3vw, 1rem); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .home-readme-preview pre code > span { display: block; padding: 4px clamp(9px, 2vw, 21px); }
 .home-readme-preview pre code > .tone-broken, .home-readme-preview pre code > .tone-fix { color: var(--tone); background: var(--tone-wash); }
@@ -325,9 +321,6 @@ a.home-readme-copy { display: inline-flex; gap: 6px; text-decoration: none; }
 .status.failed { color: var(--red); }
 .status.running, .status.starting { color: var(--blue); }
 .result-status { margin-top: 3px; font: 800 1.42rem/1.2 "Schibsted Grotesk", system-ui, sans-serif; }
-.runtime { padding-block: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
-.runtime summary { cursor: pointer; font-size: .88rem; font-weight: 700; }
-.runtime summary span { color: var(--muted); font-weight: 400; margin-inline-start: 7px; }
 .runtime-grid { display: flex; gap: 10px 25px; flex-wrap: wrap; margin: 12px 0 0; font-size: .85rem; }
 .runtime-grid dt { font-weight: 700; }
 .runtime-grid dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
@@ -358,10 +351,9 @@ a.home-readme-copy { display: inline-flex; gap: 6px; text-decoration: none; }
 .timeline-why { margin-block-start: 4px; color: var(--muted); font-size: .91rem; }
 .timeline-facts { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-block-start: 10px; color: var(--muted); font: .75rem/1.55 var(--mono); }
 .timeline-facts time { color: var(--ink); }
-.timeline-body .commit-line, .timeline-message, .timeline-output { margin-block-start: 9px; font-size: .9rem; }
-.timeline-body .runtime { margin-block-end: 0; border-block-end: 0; padding-block-end: 0; }
-.timeline-output summary { width: fit-content; cursor: pointer; font-weight: 700; }
-.timeline-output pre { max-width: 78ch; }
+.timeline-body .commit-line, .timeline-message, .timeline-details { margin-block-start: 9px; font-size: .9rem; }
+.timeline-details summary { width: fit-content; cursor: pointer; font-weight: 700; }
+.timeline-details pre { max-width: 78ch; }
 .timeline-body .home-readme-preview { max-width: 56rem; margin-block-start: 15px; }
 .timeline-body .home-readme-preview pre { min-height: 0; }
 .timeline-totals { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-block: 12px 0; }

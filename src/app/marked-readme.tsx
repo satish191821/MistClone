@@ -31,7 +31,7 @@ export function MarkedReadme({ report }: { report: Report }) {
       </figcaption>
       <table className="sheet-lines" aria-label="Sample README excerpt with results for both runs">
         <colgroup><col className="line-col" /><col /><col className="mark-col" /><col className="mark-col" /></colgroup>
-        <thead><tr><th scope="col">Line</th><th scope="col">Setup</th><th scope="col">Run 1</th><th scope="col">Run 2</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col">Setup</th><th scope="col">First try</th><th scope="col">Second try</th></tr></thead>
         {baseline.steps.map((step, index) => {
           const [line, endLine] = step.readmeLines;
           const replay = verification.steps.find(({ position }) => position === step.position);

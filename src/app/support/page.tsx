@@ -7,7 +7,7 @@ export default function SupportPage() {
     <div className="editorial-page">
       <header className="editorial-heading">
         <h1>What we support</h1>
-        <p>This preview replays saved evidence. Live repository checks are still in development. Here’s the scope for the first release.</p>
+        <p>Check whether your GitHub project’s setup fits before starting a check.</p>
       </header>
       <div className="scope-list">
         <section>
@@ -15,7 +15,7 @@ export default function SupportPage() {
           <ul>
             <li>A public GitHub repository with a Node.js project and an npm lockfile.</li>
             <li>One linear Linux setup flow documented in fenced shell blocks.</li>
-            <li>A documented server start with a local HTTP readiness check. An HTTP response below 500 passes readiness.</li>
+            <li>If setup starts a server, include a local URL to check that it answers. An HTTP response below 500 passes this check.</li>
           </ul>
         </section>
         <section>
@@ -28,7 +28,7 @@ export default function SupportPage() {
         </section>
         <section>
           <h2>What counts as verified</h2>
-          <p>A fix is verified when every required step passes in the clean replay. A failed, skipped, blocked, timed-out, or incomplete required step leaves the fix unverified.</p>
+          <p>We verify a fix only when every required step passes on the second try, from the start in a fresh sandbox.</p>
         </section>
       </div>
       <Link className="button secondary" href="/examples">Browse sample reports <span aria-hidden="true">→</span></Link>

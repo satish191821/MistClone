@@ -264,3 +264,15 @@ Probe token counts came from the Responses API. Production token counts came fro
 | Main chat | `gpt-6.2-sol` | medium | 11,651,589 |
 | Builder | `gpt-6.2-sol` | medium | 6,186,238 |
 | Reviewer | `gpt-6.3-astra` | medium | 256,099 |
+
+### Stage 3.6 plain-language follow-up
+
+- The participant approved the design commit and branch push and asked Codex to leave deployment paused. The commit records configured builder Tesla and reviewer Faraday by their logged roles and model settings. The follow-up makes the setup outcome and next steps easier to find and puts detailed evidence behind disclosures. [Design commit](https://github.com/satish191821/MistClone/commit/7a46fed), [follow-up checks](docs/stages/03.md#stage-36-plain-language-follow-up), [ledger](docs/evidence/ledger.md#stage-36-plain-language-follow-up).
+- Builders Heisenberg and Avicenna used `gpt-6.2-sol` at medium effort for report and timeline implementation. Reviewer Hooke used `gpt-6.3-astra` at medium effort and found three ways the UI could overstate saved evidence or hide a distinct reason for failure. The fixes share one display guard and keep the recorded reason. The main chat used `gpt-6.2-sol` at medium effort according to Codex log metadata.
+
+| Codex role | Model | Effort | Cumulative tokens in the log snapshot |
+| --- | --- | --- | ---: |
+| Main chat, including the earlier design task | `gpt-6.2-sol` | medium | 33,057,132 |
+| Builder Heisenberg | `gpt-6.2-sol` | medium | 3,649,929 |
+| Builder Avicenna | `gpt-6.2-sol` | medium | 5,458,022 |
+| Reviewer Hooke | `gpt-6.3-astra` | medium | 160,279 |

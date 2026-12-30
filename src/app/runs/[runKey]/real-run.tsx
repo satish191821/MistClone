@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CheckTimeline } from "../../check-timeline";
-import { repositoryName, statusLabel, verdictLabels } from "../../../lib/presentation";
+import { checkMessage, repositoryName, statusLabel, verdictLabels } from "../../../lib/presentation";
+import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 
 const pollInterval = 2000;
 
 function runStatus(progress: RunProgress) {
   if (progress.phase === "PREPARING") return "Preparing check";
-  if (progress.phase === "BASELINE") return "Running baseline";
+  if (progress.phase === "BASELINE") return "First try running";
   if (progress.phase === "DIAGNOSING") return "Reviewing the failure";
-  if (progress.phase === "VERIFICATION") return "Running verification";
+  if (progress.phase === "VERIFICATION") return "Second try running";
   if (progress.verdict === "NOT_SUPPORTED") return verdictLabels.NOT_SUPPORTED;
   const attempt = progress.verification ?? progress.baseline;
   if (attempt && attempt.status !== "PASSED") return statusLabel(attempt.status);
@@ -28,6 +29,8 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
   const cancelling = useRef(false);
   const polling = useRef<Promise<void> | null>(null);
   const active = progress.phase !== "COMPLETE";
+  const successEvidenceMissing = (progress.verdict === "PASSED" && !recordedPass(progress.baseline))
+    || (progress.verdict === "VERIFIED_FIX" && !recordedVerifiedFix(progress));
 
   useEffect(() => {
     if (initial.phase === "COMPLETE") return;
@@ -98,7 +101,7 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
     return (
       <>
         <h1>Run unavailable</h1>
-        <p>This setup check could not be found. You can start a new check or open a saved example.</p>
+        <p>This setup check may have expired. Check the link, start a new check, or open a saved example.</p>
         <Link className="button primary" href="/examples">View example reports</Link>
       </>
     );
@@ -113,16 +116,19 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
       <section className="run-summary" aria-label="Run status">
         <div>
           <strong role="status">{runStatus(progress)}</strong>
-          {progress.message && <p>{progress.message}</p>}
-          {active && <p>Keep this page open to advance the check.</p>}
-          {active && reconnecting && <p role="status">Connection interrupted. Retrying…</p>}
+          {successEvidenceMissing ? <p>Some setup evidence is unavailable. Open the report to see what was saved.</p>
+            : progress.message && <p>{checkMessage(progress.message)}</p>}
+          {!active && progress.verdict === "UNVERIFIED" && <p>We couldn’t prove a fix. Open the report to see what happened and what to try next.</p>}
+          {!active && progress.verdict === "NOT_SUPPORTED" && <p><Link href="/support">See which setups MistClone can check.</Link></p>}
+          {active && <p>Keep this page open so MistClone can start each step.</p>}
+          {active && reconnecting && <p role="status">MistClone lost contact with the check. Keep this page open while it tries to reconnect.</p>}
           {active && cancelState === "requested" && <p role="status">Cancellation requested.</p>}
-          {active && cancelState === "failed" && <p role="alert">The cancellation request could not be confirmed. Try again.</p>}
+          {active && cancelState === "failed" && <p role="alert">MistClone couldn’t confirm the check stopped. Select Cancel check again to retry.</p>}
         </div>
         {active && <button className="button secondary" type="button" onClick={cancel} disabled={cancelState === "pending" || cancelState === "requested"}>{cancelState === "pending" ? "Requesting cancellation…" : "Cancel check"}</button>}
         {progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>View report <span aria-hidden="true">→</span></Link>}
       </section>
-      <CheckTimeline evidence={progress} />
+      <CheckTimeline evidence={progress} showResultReason={false} />
     </>
   );
 }

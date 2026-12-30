@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import { normalizeRepositoryUrl } from "../lib/presentation";
+import { normalizeRepositoryUrl, repositoryLinkHelp, submissionMessage } from "../lib/presentation";
 
 type SubmissionResponse = {
   runKey?: string;
   runUrl?: string;
-  error?: { message?: string };
+  error?: { code?: string; message?: string };
 };
 
 function retryTime(header: string | null) {
@@ -55,10 +55,9 @@ export function SubmitForm() {
         return;
       }
       const retry = response.status === 429 ? retryTime(response.headers.get("Retry-After")) : null;
-      const message = data?.error?.message ?? (response.status === 429 ? "MistClone has reached its run limit." : "The check could not start.");
-      setError(retry ? `${message.replace(/\.?$/, ".")} Retry at ${retry}.` : message);
+      setError(submissionMessage(data?.error?.code, response.status, data?.error?.message, retry));
     } catch {
-      setError("The check request could not be completed. Try again.");
+      setError("Your browser couldn’t confirm the check started. Check your connection and try again.");
     }
 
     pending.current = false;
@@ -88,7 +87,7 @@ export function SubmitForm() {
         />
         <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Starting check…" : "Run setup check"} <span aria-hidden="true">→</span></button>
       </div>
-      {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? "Enter a repository link like https://github.com/owner/repo." : error}</p>}
+      {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
       <p id="sample-help" className="form-help"><Link href="/examples">View saved example reports</Link> or <Link href="/runs/verified-setup">replay a sample check</Link>.</p>
     </form>
   );

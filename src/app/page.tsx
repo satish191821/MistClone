@@ -7,9 +7,9 @@ import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
 const examples: Record<string, [title: string, outcome: string]> = {
-  "healthy-setup": ["Original setup passes", "Both setup commands pass in the first run."],
+  "healthy-setup": ["Original setup passes", "Both setup commands pass on the first try."],
   "verified-setup": ["README edit verified", "Replacing the missing script lets all three steps pass in a clean replay."],
-  "unverified-setup": ["Build fails in the replay", "The corrected command runs and encounters a TypeScript error."],
+  "unverified-setup": ["Build fails on the second try", "The corrected command runs and hits a TypeScript error."],
   "readiness-404": ["Server runs, page not found", "HTTP 404 confirms the server is listening because readiness accepts any HTTP response below 500."],
   "no-http-response": ["Server exits early", "The process exits before the readiness probe gets an HTTP response."],
 };
@@ -32,26 +32,26 @@ export default function Home() {
   const workflow = [
     {
       tone: "running", label: "Running", title: "Run the setup",
-      description: "Pin the commit and run the README commands in order in a clean sandbox.",
-      caption: "Run 1 · First command",
+      description: "Run the README commands in order in a temporary cloud sandbox and record the exact version we tested.",
+      caption: "First try · First command",
       evidence: <code><CommandText command={firstStep.command} /></code>,
     },
     {
       tone: "broken", label: "Broken", title: "Find the first failure",
       description: "Stop at the first failed command and record its README line and error.",
-      caption: `Run 1 · README line ${failure.readmeLines[0]}`,
+      caption: `First try · README line ${failure.readmeLines[0]}`,
       evidence: <><code><CommandText command={failure.command} /></code><span className="workflow-result">{failure.message}</span></>,
     },
     {
       tone: "fix", label: "Fix", title: "Propose the exact edit",
-      description: "When the evidence supports a fix, show the README diff that will be tested.",
+      description: "When there’s a possible fix, show the exact README line to change.",
       caption: "README change",
       evidence: <><code className="tone-broken">-<CommandText command={failure.command} /></code><code className="tone-fix">+<CommandText command={correction.command} /></code></>,
     },
     {
-      tone: "proved", label: "Proved", title: "Replay from step one",
-      description: "Apply that diff to the same commit and replay every step in a fresh sandbox with the same runtime.",
-      caption: "Run 2 · Verified fix",
+      tone: "proved", label: "Proved", title: "Try the fix from the start",
+      description: "Test the exact change on the same version, in a fresh sandbox with the same settings.",
+      caption: "Second try · Verified fix",
       evidence: <span className="workflow-result">{verification.steps.filter(({ status }) => status === "PASSED").length} of {verification.steps.length} required steps passed</span>,
     },
   ];
@@ -62,7 +62,7 @@ export default function Home() {
         <div className="hero-intro">
           <p className="eyebrow"><span className="highlight-key" /> README setup checks</p>
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
-          <p className="hero-copy">See your setup <strong className="tone-running">running</strong> at a pinned commit, find what’s <strong className="tone-broken">broken</strong>, and see whether the README fix is <strong className="tone-proved">proved</strong> in a clean replay.</p>
+          <p className="hero-copy">MistClone checks whether a GitHub project’s README setup works by running it in a temporary cloud sandbox without installing anything on your computer.</p>
         </div>
         <SubmitForm />
         <MarkedReadme report={preview} />
@@ -91,7 +91,7 @@ export default function Home() {
       <section className="home-section home-split home-sample" aria-labelledby="home-sample">
         <div className="home-section-heading">
           <h2 id="home-sample">One missing script. <span>One verified README edit.</span></h2>
-          <p>The first run stops at line {failure.readmeLines[0]}. The README points to a script that doesn’t exist. Change it to the existing build command and all {verification.steps.length} steps pass in a clean replay.</p>
+          <p>The first try stops at line {failure.readmeLines[0]}. The README points to a script that doesn’t exist. With the existing build command in its place, all {verification.steps.length} steps pass on the second try.</p>
           <Link className="home-link" href={`/reports/${preview.slug}`}>Read the sample report <span aria-hidden="true">→</span></Link>
         </div>
         <HomeReadmePreview diff={preview.readmeDiff!} copyCommand={correction.command ?? undefined} />
