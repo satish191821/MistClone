@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { sampleReports } from "../../../lib/sample-reports";
 import { LiveRun } from "./live-run";
 import { RealRun } from "./real-run";
 
 export const metadata = { title: "Setup check", robots: { index: false, follow: false } };
 
-export function generateStaticParams() {
-  return sampleReports.map(({ slug }) => ({ runKey: slug }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function RunPage({ params }: { params: Promise<{ runKey: string }> }) {
   const { runKey } = await params;
@@ -23,7 +20,6 @@ export default async function RunPage({ params }: { params: Promise<{ runKey: st
     );
   }
 
-  await connection();
   const { readRunProgress } = await import("../../../lib/server/run-service");
   const initial = await readRunProgress(runKey);
   if (!initial) notFound();

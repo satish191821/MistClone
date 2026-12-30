@@ -1,22 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Attempt, PinnedCommit, Runtime, VerdictMark } from "../../evidence";
 import { repositoryName } from "../../../lib/presentation";
 import { sampleReports } from "../../../lib/sample-reports";
 
 export const metadata = { title: "Setup report", robots: { index: false, follow: false } };
 
-export function generateStaticParams() {
-  return sampleReports.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function ReportPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const sample = sampleReports.find((report) => report.slug === slug);
   let report = sample;
   if (!sample) {
-    await connection();
     const { readPublishedReport } = await import("../../../lib/server/run-service");
     report = await readPublishedReport(slug) ?? undefined;
   }

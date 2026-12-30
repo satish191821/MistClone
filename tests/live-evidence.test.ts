@@ -1,8 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import ReportPage from "../src/app/reports/[slug]/page";
-import RunPage from "../src/app/runs/[runKey]/page";
+import ReportPage, { dynamic as reportRendering } from "../src/app/reports/[slug]/page";
+import RunPage, { dynamic as runRendering } from "../src/app/runs/[runKey]/page";
 import { RealRun } from "../src/app/runs/[runKey]/real-run";
 import { sampleReports } from "../src/lib/sample-reports";
 import type { Report, RunProgress } from "../src/lib/types";
@@ -11,7 +11,6 @@ const { readPublishedReport, readRunProgress } = vi.hoisted(() => ({
   readPublishedReport: vi.fn<(slug: string) => Promise<Report | null>>(),
   readRunProgress: vi.fn<(runKey: string) => Promise<RunProgress | null>>(),
 }));
-vi.mock("next/server", () => ({ connection: async () => undefined }));
 vi.mock("../src/lib/server/run-service", () => ({ readPublishedReport, readRunProgress }));
 
 const example = sampleReports[1];
@@ -33,6 +32,11 @@ function liveMarkup(progress: RunProgress) {
 }
 
 describe("live run evidence", () => {
+  it("renders run and report routes on request for identifiers created after deployment", () => {
+    expect(runRendering).toBe("force-dynamic");
+    expect(reportRendering).toBe("force-dynamic");
+  });
+
   it("loads stored progress for a real run and still serves the saved replay directly", async () => {
     const runKey = "test-live-run";
     readRunProgress.mockResolvedValueOnce(baseProgress);
