@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "./back-link";
 import { SiteNavigation } from "./site-navigation";
 import { themeBootstrap } from "./theme";
 import "./globals.css";
@@ -27,11 +28,11 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
             <SiteNavigation />
           </div>
         </header>
-        <main id="main" className="shell">{children}</main>
+        <main id="main" className="shell"><BackLink />{children}</main>
         <footer className="site-footer">
           <div className="shell footer-inner">
             <p><Link href="/">MistClone</Link> <span>README setup checks</span></p>
-            <a href="https://github.com/satish191821/MistClone">GitHub <span aria-hidden="true">↗</span></a>
+            <div className="footer-credits"><a href="https://github.com/satish191821/MistClone">GitHub <span aria-hidden="true">↗</span></a><span>© 2026 Satish</span></div>
           </div>
         </footer>
       </body>

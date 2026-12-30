@@ -27,7 +27,7 @@ export function MarkedReadme({ report }: { report: Report }) {
   useEffect(() => {
     if (paused) return;
 
-    const timer = window.setTimeout(() => setReplay((current) => current + 1), 9_750);
+    const timer = window.setTimeout(() => setReplay((current) => current + 1), 7_000);
     return () => window.clearTimeout(timer);
   }, [paused, replay]);
 

@@ -52,6 +52,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 
 | 2026-12-31 | Build | Stage 3.14 home README animation and status tags | `gpt-6-luna` | high | The participant selected Luna high; it suits a focused UI behavior and visual styling change. | `mistclone-build`, PowerShell, `apply_patch`, Git CLI, npm/Vitest, ESLint and TypeScript. No agents or browser/service tools. Local Codex log: 1,108,278 cumulative thread tokens (1,098,524 input, 1,026,482 cached, 9,754 output). | Replayed the home README animation every 9.75 seconds, paused on hover, highlighted checked rows in yellow, and added green Passed, red Failed and yellow fixed tags. `page.tsx` needed no change. No deployment. | Initial test exposed a markup-class assertion; kept `.sheet-revision` unchanged and moved animation targeting to CSS. Final `npm test` passed 236 tests across 13 files; `npm run lint`, `npm run typecheck` and `git diff --check` passed. | [Stage 3.14 home README animation and status tags](#stage-314-home-readme-animation-and-status-tags) |
 | 2026-12-31 | Build | Stage 3.15 links, button contrast and navigation | `gpt-6-sol` | medium | The participant selected Sol medium for scoped cross-page CSS and navigation; local Codex settings confirm it. | `mistclone-build`, PowerShell, `apply_patch`, Git, npm/Vitest, ESLint, TypeScript and local Codex log metadata. No agents, browser, service APIs or deployment. Log snapshot: 1,045,271 cumulative tokens (1,038,699 input, 903,601 cached input, 6,572 output). | Restored blue underlined text links, fixed report secondary button hover contrast, added yellow active and hover menu states and a GitHub icon link. | 236 tests across 13 files, lint, typecheck and Git whitespace passed. Audited every button style for foreground and background contrast. | [Stage 3.15 links, button contrast and navigation](#stage-315-links-button-contrast-and-navigation) |
+| 2026-12-31 | Build | Stage 3.16 README, examples and inner-page navigation | `gpt-6-sol` | medium | The local Codex log confirms Sol medium; it fits the scoped UI behavior, styling, navigation and browser verification. | `mistclone-build`, PowerShell, `apply_patch`, Git, npm/Vitest, ESLint, TypeScript, Next.js build, built-in browser and local Codex log metadata. No agents, service APIs or deployment. Log snapshot at 2026-12-30 20:40 UTC: 5,736,865 cumulative tokens (5,718,520 input, 5,589,196 cached input, 18,345 output, including 5,114 reasoning output). | Strengthened light-mode README marks and green stamp, softened seven-second replay, made five real report cards and quieter practice rows, matched home tags, added contextual Back and footer credit. | 236 tests in 13 files, lint, typecheck, build and Git whitespace passed. Built-in browser checked both themes, narrow cards, Back and direct fallback, footer and zero console errors. Initial static home test failed on missing Next router and was removed; browser covered it. | [Stage 3.16 README, examples and inner-page navigation](#stage-316-readme-examples-and-inner-page-navigation) |
 
 ## Locate the ledger commit
 
@@ -189,3 +190,15 @@ Find the commit with `git log -1 --format=%H --grep="^build: walk through check 
 ## Stage 3.12 status tags
 
 Find the commit with `git log -1 --format=%H --grep="^build: style check walkthrough statuses$" stage/03-build`. [Implementation and checks](../stages/03.md#stage-312-status-tags).
+
+## Stage 3.14 home README animation and status tags
+
+Find the commit with `git log -1 --format=%H --grep="^build: replay home README and clarify status tags$" stage/03-build`. [Implementation and checks](../stages/03.md#stage-314-home-readme-animation-and-status-tags).
+
+## Stage 3.15 links, button contrast and navigation
+
+Find the commit with `git log -1 --format=%H --grep="^build: clarify links and navigation$" stage/03-build`. [Implementation and checks](../stages/03.md#stage-315-links-button-contrast-and-navigation).
+
+## Stage 3.16 README, examples and inner-page navigation
+
+Find the commit with `git log -1 --format=%H --grep="^build: clarify README and examples presentation$" stage/03-build`. [Implementation and checks](../stages/03.md#stage-316-readme-examples-and-inner-page-navigation).

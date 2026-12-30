@@ -27,11 +27,11 @@ export default function ExamplesPage() {
         <p>Five real checks on public repositories, followed by practice reports for other outcomes.</p>
       </header>
       <h2>Real reports</h2>
-      <ul className="example-list">
+      <ul className="example-list real-example-list">
         {realReports.map((report) => (
-          <li key={report.slug}>
+          <li className="example-card" key={report.slug}>
             <Link href={`/reports/${report.slug}`} className="example-link">
-              <strong>{repositoryName(report.repositoryUrl).split("/").at(-1)}</strong>
+              <strong>{repositoryName(report.repositoryUrl)}</strong>
               <span className="example-description">{descriptions[report.slug]}</span>
               <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
               <span className="row-arrow" aria-hidden="true">→</span>
@@ -39,19 +39,22 @@ export default function ExamplesPage() {
           </li>
         ))}
       </ul>
-      <h2>Practice reports</h2>
-      <ul className="example-list">
-        {sampleReports.map((report) => (
-          <li key={report.slug}>
-            <Link href={`/reports/${report.slug}`} className="example-link">
-              <strong>{repositoryName(report.repositoryUrl).split("/").at(-1)}</strong>
-              <span className="example-description">{descriptions[report.slug]}</span>
-              <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
-              <span className="row-arrow" aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <section className="practice-reports" aria-labelledby="practice-reports-title">
+        <h2 id="practice-reports-title">Practice reports</h2>
+        <p>Sample outcomes for exploring the report screens.</p>
+        <ul className="example-list practice-example-list">
+          {sampleReports.map((report) => (
+            <li key={report.slug}>
+              <Link href={`/reports/${report.slug}`} className="example-link">
+                <strong>{repositoryName(report.repositoryUrl).split("/").at(-1)}</strong>
+                <span className="example-description">{descriptions[report.slug]}</span>
+                <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
+                <span className="row-arrow" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

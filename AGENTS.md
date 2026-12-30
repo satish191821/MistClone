@@ -75,7 +75,7 @@ MistClone runs a public GitHub repository’s README setup at a pinned commit an
 - Explain why the selected model and effort fit the work in the ledger’s Why column.
 - Record the main chat model and effort in their ledger columns. In Codex features used, log each subagent's role, model, effort, assigned work and result; explain selection rationale in Why for hackathon evaluation. Use local Codex log metadata for model, effort and token totals. Mark missing data unknown.
 - Use Codex tool logs to record every service, CLI, skill, MCP tool, browser, computer-control tool, and automatic setup. Record what was used, why, the relevant target, what changed or was checked, the result (including blocked attempts), and what the participant did directly. For automatic setup, name the trigger and action. Use tool records and skip prompts. Attribute manual actions to the participant when confirmed. Keep credentials, account IDs, and private pages out of public evidence.
-- Latest task is [Stage 3.15 links, button contrast and navigation](docs/evidence/ledger.md#stage-315-links-button-contrast-and-navigation).
+- Latest task is [Stage 3.16 README, examples and inner-page navigation](docs/evidence/ledger.md#stage-316-readme-examples-and-inner-page-navigation).
 - Make one commit per task. Start with `<stage>: <summary>` and end with `Codex: <model> <effort>`. Preserve Git history.
 - Title the PR `Stage N Name`. In the body, state what changed, why it changed, and how it was checked.
 - Before closing a stage, check every project Markdown file for currency and links (local targets and anchors, external links where possible); show the participant a table of file, status and gaps. Close with a PR and `@codex review`; the maintainer merges without squashing and tags.

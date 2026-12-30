@@ -6,9 +6,9 @@ import { HomeReadmePreview } from "./home-readme-preview";
 import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
-const realReports = [
-  { slug: brokenReadmeReport.slug, title: "README fix verified", result: "Verified fix" },
-  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed", result: "Passed" },
+const realReports: { slug: string; title: string; verdict: "VERIFIED_FIX" | "PASSED" }[] = [
+  { slug: brokenReadmeReport.slug, title: "README fix verified", verdict: "VERIFIED_FIX" },
+  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed", verdict: "PASSED" },
 ];
 
 const samples: Record<string, [title: string, outcome: string]> = {
@@ -66,7 +66,7 @@ export default function Home() {
       <section id="examples" className="home-section home-short" aria-labelledby="home-examples">
         <div className="home-section-heading"><h2 id="home-examples">See every kind of result. <span>Including the ones that fail.</span></h2><Link className="home-link" href="/examples">Browse all reports <span aria-hidden="true">→</span></Link></div>
         <ul className="home-examples">
-          {realReports.map(({ slug, title, result }) => <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Real report</span><span className="status">{result}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>)}
+          {realReports.map(({ slug, title, verdict }) => <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Real report</span><span className={`status ${verdict.toLowerCase()}`}>{verdictLabels[verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>)}
           {sampleReports.map(({ slug, verdict }) => {
             const [title, outcome] = samples[slug];
             return <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Sample · {outcome}</span><span className={`status ${verdict.toLowerCase()}`}>{verdictLabels[verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>;

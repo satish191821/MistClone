@@ -70,6 +70,12 @@ describe("sample report pages", () => {
       expect(html.slice(0, realEnd)).toContain(link);
     }
     expect(html).toContain("A source syntax error needs a code change, so no README fix is claimed.");
+    expect(html.match(/class="example-card"/g)).toHaveLength(5);
+    expect(html).toContain('class="example-list real-example-list"');
+    expect(html).toContain('class="example-list practice-example-list"');
+    expect(html).toContain('class="status verified_fix">Verified fix</span>');
+    expect(html).toContain('class="status passed">Passed</span>');
+    expect(html).toContain('class="status unverified">Unverified</span>');
   });
 
   it("renders the archived code bug as unverified without a README diff", async () => {
