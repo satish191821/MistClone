@@ -14,6 +14,7 @@
 
 :root {
   color-scheme: light dark;
+  --site-header-height: 72px;
   --mist: light-dark(#eef0f2, #191c20);
   --sheet: light-dark(#fcfcfa, #22262b);
   --ink: light-dark(#17191c, #f1f2f3);
@@ -66,7 +67,7 @@ pre, figure, h1, h2, p { margin: 0; }
 
 .site-header, .site-footer { border-block-end: 1px solid var(--line); }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.header-inner { min-height: 72px; }
+.header-inner { min-height: var(--site-header-height); }
 .navigation { position: relative; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 1.32rem; font-weight: 820; letter-spacing: -.055em; }
 .brand-icon { display: grid; align-content: center; gap: 3px; width: 31px; height: 31px; padding: 6px 7px; background: var(--yellow); border: 1px solid var(--marker-ink); }
@@ -402,7 +403,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 32px); }
-  .header-inner { min-height: 62px; }
+  :root { --site-header-height: 62px; }
   .hero { padding-block: 39px 40px; }
   .hero h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
   .input-row { display: grid; gap: 8px; }

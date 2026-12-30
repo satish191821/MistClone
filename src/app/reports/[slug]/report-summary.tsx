@@ -92,7 +92,7 @@ export function ReportSummary({ report, sample }: { report: Report; sample: bool
         <div className="result-intro">
           {checkedFix && firstFailure ? (
             <>
-              <p>The setup broke on <strong>README line {lineRange(firstFailure.readmeLines)}</strong>. {checkMessage(firstFailure.message)}</p>
+              <p>The setup broke on <strong>README line {lineRange(firstFailure.readmeLines)}</strong>. {report.diagnosis || firstFailure.message}</p>
               <p>We {checkedFix.kind === "insert" ? "added one line" : "changed that line"} and ran everything again from the start. <strong>It works now.</strong></p>
             </>
           ) : firstTryPassed ? (

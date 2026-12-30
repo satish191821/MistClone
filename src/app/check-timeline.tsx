@@ -62,7 +62,7 @@ function commandPurpose(step: Step) {
   return "Follow this setup instruction from the README.";
 }
 
-function StepEntry({ step, run, output, sampleReplay }: { step: Step; run: Run; output: Evidence["output"]; sampleReplay: boolean }) {
+function StepEntry({ step, run, output, sampleReplay, fixVerified }: { step: Step; run: Run; output: Evidence["output"]; sampleReplay: boolean; fixVerified: boolean }) {
   if (step.status === "PENDING" || (sampleReplay && run.status === "CANCELLED" && step.status === "UNRUN")) return null;
   const log = output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position).map(({ text }) => text).join("");
   if (sampleReplay && (step.status === "RUNNING" || step.status === "INCOMPLETE") && !step.startedAt && !step.finishedAt && !step.message && !log) return null;
@@ -72,7 +72,9 @@ function StepEntry({ step, run, output, sampleReplay }: { step: Step; run: Run; 
   const stillRunning = run.status === "RUNNING" && step.status === "RUNNING" && !step.finishedAt;
   const tone = step.status === "FAILED" ? "broken" : step.status === "PASSED" ? "proved"
     : step.status === "RUNNING" || step.status === "STARTING" ? "running" : undefined;
-  const plainMessage = checkMessage(step.message);
+  const plainMessage = fixVerified
+    ? step.status === "UNRUN" ? "The check stopped at the first failure." : step.message
+    : checkMessage(step.message);
   const originalMessage = step.message !== plainMessage ? step.message : null;
   const message = run.firstFailurePosition === step.position ? null : plainMessage
     ?? (step.status === "UNRUN" && run.firstFailurePosition !== null && step.position > run.firstFailurePosition
@@ -119,7 +121,7 @@ function StepEntry({ step, run, output, sampleReplay }: { step: Step; run: Run; 
   );
 }
 
-function AttemptEntries({ run, output, sampleReplay }: { run: Run; output: Evidence["output"]; sampleReplay: boolean }) {
+function AttemptEntries({ run, output, sampleReplay, fixVerified = false }: { run: Run; output: Evidence["output"]; sampleReplay: boolean; fixVerified?: boolean }) {
   const baseline = run.attempt === "BASELINE";
   const label = tryLabel(run);
 
@@ -141,11 +143,11 @@ function AttemptEntries({ run, output, sampleReplay }: { run: Run; output: Evide
       )}
       {run.steps.map((step) => (
         <Fragment key={step.position}>
-          <StepEntry step={step} run={run} output={output} sampleReplay={sampleReplay} />
+          <StepEntry step={step} run={run} output={output} sampleReplay={sampleReplay} fixVerified={fixVerified} />
           {step.position === run.firstFailurePosition && step.status === "FAILED" && (
             <Entry label={label} title="First failure" tone="broken">
               <p className="timeline-message">{readmeLines(step)}{step.command && <> · <code><CommandText command={step.command} /></code></>}</p>
-              {step.message && <p className="timeline-message">{checkMessage(step.message)}</p>}
+              {step.message && <p className="timeline-message">{fixVerified ? step.message : checkMessage(step.message)}</p>}
             </Entry>
           )}
         </Fragment>
@@ -232,7 +234,7 @@ export function CheckTimeline({ evidence, sample = false, showResultReason = tru
           <Entry label="README plan" title={`${steps} required setup ${steps === 1 ? "step" : "steps"} selected`}
             why="Follow the setup commands in the order they appear in the README." />
         )}
-        {baseline && <AttemptEntries run={baseline} output={output} sampleReplay={sampleReplay} />}
+        {baseline && <AttemptEntries run={baseline} output={output} sampleReplay={sampleReplay} fixVerified={verified} />}
         {(diagnosis || diagnosisStarted || phase === "DIAGNOSING") && (
           <Entry label="Diagnosis" title={diagnosis ? "Review of the first failure" : diagnosisStarted ? "Failure review started" : "Failure review queued"}
             why={diagnosis ? undefined : "Check whether a README change can address the failure."} tone="fix">

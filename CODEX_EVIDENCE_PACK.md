@@ -304,3 +304,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 - The participant asked to follow their local reference for the check and result screens while retaining MistClone’s palette and home page. The check now pairs README lines with a live log. The result shows the verified edit, both attempts, time and cost, and disclosures for full output and technical evidence.
 - The main chat used `gpt-6.2-sol` medium, the configured builder updated regression tests on `gpt-6.2-sol` medium, and the configured reviewer checked the UI and evidence on `gpt-6.3-astra` medium. Local Codex logs confirm each selection.
 - Compared both screens with the reference in the built-in browser and checked replay controls, result disclosures, both themes and the phone layout. All 222 tests, lint, typecheck and whitespace checks passed. Preview runs locally from saved evidence. [Stage notes and tool records](docs/stages/03.md#stage-39-check-and-result-screens), [task ledger](docs/evidence/ledger.md#stage-39-check-and-result-screens).
+
+### Stage 3.9 screen polish
+
+- The participant requested softer terminal styling, a shorter verified result explanation, the home header across pages, and a proof heading that stays on one line. They authorized a branch push and held deployment.
+- The main chat used `gpt-6.2-sol` medium directly. All 224 tests, lint, typecheck and whitespace checks passed. The built-in browser checked the saved replay, result summary and shared menu. [Stage notes](docs/stages/03.md#stage-39-screen-polish), [task ledger](docs/evidence/ledger.md#stage-39-screen-polish).

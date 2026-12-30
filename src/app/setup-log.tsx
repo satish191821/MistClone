@@ -7,6 +7,17 @@ function clockTime(value: string | null) {
   return value?.match(/T(\d\d:\d\d:\d\d)/)?.[1] ?? "";
 }
 
+function TerminalText({ text }: { text: string }) {
+  return text.split(/(^[>$][ \t]+[^\n]*)/m).map((line, lineIndex) => {
+    if (lineIndex % 2 === 0) return line;
+    return line.split(/(^\$|(?<!\S)(?:npm|node)(?=\s|$)|(?<!\S)--?[\w][\w-]*(?=[=\s]|$))/g).map((part, tokenIndex) => {
+      if (tokenIndex % 2 === 0) return part;
+      const token = part === "$" ? "prompt" : part.startsWith("-") ? "option" : "program";
+      return <span className={`setup-log-${token}`} key={`${lineIndex}-${tokenIndex}`}>{part}</span>;
+    });
+  });
+}
+
 export function SetupLog({ entries, live = false, active = false }: { entries: LogEntry[]; live?: boolean; active?: boolean }) {
   const [feedback, setFeedback] = useState("");
   const viewport = useRef<HTMLDivElement>(null);
@@ -43,7 +54,10 @@ export function SetupLog({ entries, live = false, active = false }: { entries: L
         {entries.map((entry) => (
           <div className="setup-log-entry" data-tone={entry.tone} id={`log-${entry.id}`} key={entry.id} tabIndex={-1}>
             {entry.time && <time dateTime={entry.time}>{clockTime(entry.time)}</time>}
-            <pre>{entry.text}</pre>
+            <pre>
+              <TerminalText text={entry.text} />
+              {live && active && entry.running && <span className="setup-log-cursor" aria-hidden="true" />}
+            </pre>
           </div>
         ))}
       </div>

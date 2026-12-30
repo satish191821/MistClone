@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
 import { setupLog } from "../src/lib/check-display";
 import { sampleReports } from "../src/lib/sample-reports";
@@ -49,6 +50,24 @@ describe("check and result evidence", () => {
     });
     expect(log).toContainEqual(expect.objectContaining({ text: "Launch requested for npm ci" }));
     expect(log.some(({ text }) => text === "$ npm ci")).toBe(false);
+  });
+
+  it("colors command tokens and indents output with a cursor only on the live running command", () => {
+    const baseline = example.baseline!;
+    const step = { ...baseline.steps[0], command: "npm run check -- --check", status: "RUNNING" as const, finishedAt: null };
+    const entries = setupLog({
+      baseline: { ...baseline, status: "RUNNING", steps: [step] },
+      verification: null,
+      output: [{ cursor: 1, attempt: "BASELINE", stepPosition: 1, text: "> node --check setup.test.js\nplain npm output" }],
+    });
+    const html = renderToStaticMarkup(createElement(SetupLog, { entries, live: true, active: true }));
+    expect(html).toContain('<span class="setup-log-prompt">$</span> <span class="setup-log-program">npm</span>');
+    expect(html).toContain('<span class="setup-log-option">--check</span><span class="setup-log-cursor" aria-hidden="true">');
+    expect(html).toMatch(/data-tone="output".*<span class="setup-log-program">node<\/span> <span class="setup-log-option">--check<\/span>/);
+    expect(html).toContain("plain npm output");
+    expect(renderToStaticMarkup(createElement(SetupLog, { entries }))).not.toContain("setup-log-cursor");
+    expect(renderToStaticMarkup(createElement(SetupLog, { entries, live: true }))).not.toContain("setup-log-cursor");
+    expect(setupLog(example).some(({ running }) => running)).toBe(false);
   });
 
   it("preserves streamed output order and keeps unrun commands out of the terminal", () => {

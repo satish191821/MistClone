@@ -41,7 +41,13 @@ export function attemptLabel(run: Run | null) {
   return `${run.steps.filter(({ status }) => status === "PASSED").length} of ${run.steps.length} passed`;
 }
 
-export type LogEntry = { id: string; time: string | null; text: string; tone?: "pass" | "fail" | "command" | "attempt" | "fix" };
+export type LogEntry = {
+  id: string;
+  time: string | null;
+  text: string;
+  tone: "pass" | "fail" | "command" | "output" | "attempt" | "fix";
+  running?: boolean;
+};
 
 export function setupLog({ baseline, verification, output, diagnosis }: Evidence) {
   const chunks = new Map<string, string[]>();
@@ -67,10 +73,16 @@ export function setupLog({ baseline, verification, output, diagnosis }: Evidence
       const ran = step.startedAt || step.finishedAt || outputText || step.status === "RUNNING";
       if (!ran) continue;
       const command = `$ ${stepText(step)}`;
-      log.push({ id, time: step.startedAt, text: step.status === "STARTING" && !outputText ? `Launch requested for ${stepText(step)}` : command, tone: "command" });
+      log.push({
+        id,
+        time: step.startedAt,
+        text: step.status === "STARTING" && !outputText ? `Launch requested for ${stepText(step)}` : command,
+        tone: "command",
+        running: run.status === "RUNNING" && step.status === "RUNNING" && !step.finishedAt,
+      });
       const text = outputText.startsWith(command + "\n") ? outputText.slice(command.length + 1) : outputText;
-      if (text && text !== command) log.push({ id: `${id}-output`, time: null, text });
-      if (step.outputTruncated) log.push({ id: `${id}-truncated`, time: null, text: "Output truncated." });
+      if (text && text !== command) log.push({ id: `${id}-output`, time: null, text, tone: "output" });
+      if (step.outputTruncated) log.push({ id: `${id}-truncated`, time: null, text: "Output truncated.", tone: "output" });
       if (step.finishedAt || step.status === "PASSED" || step.status === "FAILED") {
         const tone = step.status === "PASSED" ? "pass" : "fail";
         const status = step.status === "FAILED" ? `Failed on README line ${lineRange(step.readmeLines)}` : statusLabel(step.status);

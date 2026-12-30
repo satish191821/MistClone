@@ -143,7 +143,7 @@ describe("live run evidence", () => {
     expect(liveStatus(html)).toBe("First try, step 2 of 2");
     expect(html).toContain('aria-label="First try running"');
     expect(html).toContain('dateTime="2026-01-15T12:10:11.000Z">12:10:11</time>');
-    expect(html).toContain("<pre>$ npm ci &amp;&amp; npm run configure</pre>");
+    expect(html).toMatch(/<pre><span class="setup-log-prompt">\$<\/span> .*?ci &amp;&amp; .*?run configure<span class="setup-log-cursor"/);
     expect(html).not.toContain('id="log-BASELINE-2-status"');
   });
 
@@ -155,7 +155,8 @@ describe("live run evidence", () => {
         { cursor: 2, attempt: "BASELINE", stepPosition: 1, text: " complete</i>\n" },
       ],
     });
-    expect(html.split("<pre>$ npm ci</pre>")).toHaveLength(2);
+    const commands = [...html.matchAll(/<pre>(.*?)<\/pre>/g)].map(([, line]) => line.replace(/<[^>]+>/g, ""));
+    expect(commands.filter((line) => line === "$ npm ci")).toHaveLength(1);
     expect(html).toContain("<pre>&lt;i&gt;install complete&lt;/i&gt;</pre>");
   });
 

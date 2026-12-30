@@ -32,6 +32,21 @@ describe("saved report", () => {
     expect(html).not.toContain("Open on GitHub");
   });
 
+  it("explains a verified failure without asking the reader to fix it again", () => {
+    const baseline = verified.baseline!;
+    const html = renderSummary({
+      ...verified,
+      baseline: {
+        ...baseline,
+        steps: baseline.steps.map((step) => step.position === baseline.firstFailurePosition
+          ? { ...step, message: "The setup command returned a nonzero exit code." } : step),
+      },
+    });
+    expect(html).toContain("The README names a compile script that is absent from the package scripts.");
+    expect(html).toContain("We changed that line and ran everything again from the start. <strong>It works now.</strong>");
+    expect(html).not.toMatch(/before trying again|Fix that failure/);
+  });
+
   it("links the real verified report to the current README and copies the added line", () => {
     const html = renderSummary({ ...verified, repositoryUrl: "https://github.com/owner/repository" });
     expect(html).toContain('href="https://github.com/owner/repository#readme" target="_blank" rel="noopener noreferrer"');

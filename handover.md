@@ -41,6 +41,8 @@ The Stage 3.8 color follow-up restored only the global color tokens from commit 
 
 Stage 3.9 follows the participant’s reference for the split README and live log and the result’s fix, proof and totals. The local preview uses saved evidence. [Check preview](http://127.0.0.1:3110/runs/verified-setup), [result preview](http://127.0.0.1:3110/reports/verified-setup), [Stage 3.9 notes](docs/stages/03.md#stage-39-check-and-result-screens).
 
+The Stage 3.9 follow-up restores the shared home header on the check and result, polishes the terminal, and keeps verified reports focused on the cause and successful replay. [Follow-up notes](docs/stages/03.md#stage-39-screen-polish).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
