@@ -2,8 +2,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ExamplesPage from "../src/app/examples/page";
+import HowItWorksPage from "../src/app/how-it-works/page";
 import { MarkedReadme } from "../src/app/marked-readme";
 import ReportPage from "../src/app/reports/[slug]/page";
+import SupportPage from "../src/app/support/page";
 import { sampleReports } from "../src/lib/sample-reports";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
@@ -54,5 +56,23 @@ describe("sample report pages", () => {
     for (const { slug } of sampleReports) {
       expect(html).toContain(`href="/reports/${slug}"`);
     }
+  });
+});
+
+describe("support page", () => {
+  it("uses the same yes and no scope as the home page and remains available", () => {
+    const html = renderToStaticMarkup(createElement(SupportPage));
+    expect(html).toContain("Public GitHub repos that use Node.js, npm and a lockfile.");
+    expect(html).toContain("Browser extensions, other languages, pnpm and yarn.");
+    expect(html).toContain("Private repos, or setups that need passwords or keys.");
+    expect(html).toContain('href="/examples"');
+  });
+});
+
+describe("legacy how-it-works page", () => {
+  it("still renders its detailed explanation and sample report link", () => {
+    const html = renderToStaticMarkup(createElement(HowItWorksPage));
+    expect(html).toContain("See where the first try stops, what README change we suggest, and how the second try turns out.");
+    expect(html).toContain('href="/reports/verified-setup"');
   });
 });

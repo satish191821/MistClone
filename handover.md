@@ -35,6 +35,8 @@ Stage 3.5 implements OpenAI diagnosis, an exact README replacement or prerequisi
 
 Stage 3.6 updates the home page, persistent theme, and live and saved evidence timelines on `stage/03-build`. Stage 3.7 refines the home copy, entry form and color palette; its local preview is at [127.0.0.1:3110](http://127.0.0.1:3110). No push or deployment was done for Stage 3.7. [Stage 3.6 notes](docs/stages/03.md#stage-36-design-update), [follow-up](docs/stages/03.md#stage-36-plain-language-follow-up), [Stage 3.7 notes](docs/stages/03.md#stage-37-clearer-home-page-intro).
 
+Stage 3.8 shortens the home page below the hero and matches the participant-supplied external layout reference using MistClone components. The reference file is outside the repository. The two real reports lead the examples list, fixtures are marked as samples, support wording is aligned across the home and support page, and the new README badge and `npx mistclone` are marked “Not available yet.” The home menu links to its sections, and the old pages remain available. The preview is [127.0.0.1:3110](http://127.0.0.1:3110). No push or deployment was done for Stage 3.8. [Stage 3.8 notes](docs/stages/03.md#stage-38-shorter-home-page).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

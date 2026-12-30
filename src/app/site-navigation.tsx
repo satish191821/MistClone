@@ -6,9 +6,11 @@ import { useRef, useState } from "react";
 import { toggleTheme } from "./theme";
 
 const links = [
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/examples", label: "Examples" },
-  { href: "/support", label: "What we support" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#report", label: "A report you can share" },
+  { href: "/#examples", label: "Examples" },
+  { href: "/#support", label: "What we support" },
+  { href: "/#coming-next", label: "Coming next" },
 ];
 
 export function SiteNavigation() {
@@ -29,7 +31,7 @@ export function SiteNavigation() {
       </button>
       <nav id="site-nav" className="header-links" aria-label="Main navigation" data-open={open}>
         {links.map(({ href, label }) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpenOn(null)}>{label}</Link>
+          <Link key={href} href={href} onClick={() => setOpenOn(null)}>{label}</Link>
         ))}
       </nav>
       <button className="theme-toggle" type="button" onClick={toggleTheme}>

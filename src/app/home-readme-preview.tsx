@@ -61,7 +61,6 @@ export function HomeReadmePreview({ diff, id = "home-readme", copyCommand }: {
           <input className="visually-hidden" type="radio" id={`${id}-fixed`} name={`${id}-view`} checked={!showingChange} onChange={() => selectView("fixed")} aria-controls={`${id}-code`} />
           <label htmlFor={`${id}-fixed`}>Fixed README</label>
         </fieldset>
-        <button className="home-readme-copy" type="button" onClick={copy} aria-label={copyLabel}>{copyCommand ? "Copy command" : "Copy"}</button>
       </div>
       <pre id={`${id}-code`} aria-label={contentLabel}>
         <code>{lines.map((line, index) => {
@@ -69,7 +68,10 @@ export function HomeReadmePreview({ diff, id = "home-readme", copyCommand }: {
           return <span className={tone || undefined} key={index}><CommandText command={line} />{finalNewline || index < lines.length - 1 ? "\n" : ""}</span>;
         })}</code>
       </pre>
-      <p className="home-readme-status" role="status">{copyStatus}</p>
+      <div className="home-readme-status">
+        <p role="status">{copyStatus}</p>
+        <button className="home-readme-copy" type="button" onClick={copy} aria-label={copyLabel}>{copyCommand ? "Copy fix" : "Copy"}</button>
+      </div>
     </figure>
   );
 }

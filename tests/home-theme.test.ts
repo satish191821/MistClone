@@ -5,15 +5,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CommandText } from "../src/app/command-text";
 import { fixedReadmeExcerpt, HomeReadmePreview } from "../src/app/home-readme-preview";
 import Home from "../src/app/page";
+import { SiteNavigation } from "../src/app/site-navigation";
 import { nextTheme, themeBootstrap, toggleTheme } from "../src/app/theme";
 import { sampleReports } from "../src/lib/sample-reports";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("home", () => {
-  it("offers sample replay beside the submission and lists all five reports below it", () => {
+  it("keeps the hero intact and presents the five requested lower sections in order", () => {
     const html = renderToStaticMarkup(createElement(Home));
     const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];
     expect(form).toContain('id="repository-url"');
@@ -27,19 +28,44 @@ describe("home", () => {
     expect(html).toContain('<span class="tone-broken">the line that breaks</span>');
     expect(html).toContain('<span class="tone-proved">test the fix</span>');
 
-    const sections = [...html.matchAll(/<h2 id="(home-[^"]+)">/g)].map((match) => match[1]);
-    expect(sections).toEqual(["home-workflow", "home-sample", "home-examples", "home-scope"]);
     for (const { slug } of sampleReports) {
       expect(html).toContain(`href="/reports/${slug}"`);
     }
-    for (const href of ["/how-it-works", "/examples", "/support"]) {
-      expect(html.slice(html.indexOf('id="home-workflow"'))).toContain(`href="${href}"`);
-    }
-    expect(html).toContain("Server runs, page not found");
-    expect(html).toContain("HTTP 404 confirms the server is listening because readiness accepts any HTTP response below 500.");
+    expect(html).toContain('href="/support">Full support details');
+    expect(html).toContain('href="/how-it-works">See the full process');
+    expect(html).toContain('href="/examples">Browse all reports');
+    expect(html).toContain('href="/reports/verified-setup">Open the sample report');
+    expect(html).toContain("Does your README <em>hold up?</em>");
     expect(html).toContain('aria-label="Copy fixed command"');
     expect(html).not.toContain("--- a/README.md");
-    expect(html.match(/<li class="workflow-step /g)).toHaveLength(4);
+    const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
+    expect(sections).toEqual(["how-it-works", "report", "examples", "support", "coming-next"]);
+    expect([...html.matchAll(/<li class="tone-[^"]+"><strong>(Run|Find|Fix|Prove)<\/strong>/g)].map((match) => match[1])).toEqual(["Run", "Find", "Fix", "Prove"]);
+    expect(html).toContain("One check, two clean runs.");
+    expect(html).toContain("With the change ready to copy.");
+    expect(html).toContain("Including the ones that fail.");
+    expect(html).toContain("Not available yet");
+    expect(html).toContain("A badge for your README");
+    expect(html).toContain("npx mistclone");
+    expect(html).not.toContain("Try a broken README");
+  });
+
+  it("lists the two real reports first and labels every fixture report as a sample", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    const realVerified = html.indexOf('href="/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf"');
+    const realPassed = html.indexOf('href="/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d"');
+    const firstSample = html.indexOf('href="/reports/healthy-setup"');
+    expect(realVerified).toBeGreaterThan(-1);
+    expect(realVerified).toBeLessThan(realPassed);
+    expect(realPassed).toBeLessThan(firstSample);
+    expect(html.match(/Sample · /g)).toHaveLength(sampleReports.length);
+  });
+
+  it("points each menu item to its home section", () => {
+    const html = renderToStaticMarkup(createElement(SiteNavigation));
+    for (const section of ["how-it-works", "report", "examples", "support", "coming-next"]) {
+      expect(html).toContain(`href="/#${section}"`);
+    }
   });
 
   it("styles npm and its following word without changing command whitespace", () => {
