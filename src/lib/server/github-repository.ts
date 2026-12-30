@@ -29,6 +29,10 @@ export type PreparedRepository = {
   readmeEdit?: { path: string; original: string; amended: string };
 };
 export type SetupClassifier = (readme: string) => Promise<boolean>;
+export type RepositoryPin = {
+  sha: string | null;
+  onPinned: (sha: string) => Promise<void>;
+};
 
 export function normalizePublicRepositoryUrl(input: string): string | null {
   const normalized = normalizeRepositoryUrl(input)?.toLowerCase();
@@ -311,7 +315,7 @@ export function readSteps(readme: string, allowUnlabeledSetup = false): SetupSte
 }
 
 export async function prepareRepository(
-  url: string, signal: AbortSignal, request = fetch, classify?: SetupClassifier,
+  url: string, signal: AbortSignal, request = fetch, classify?: SetupClassifier, pin?: RepositoryPin,
 ): Promise<PreparedRepository> {
   const repository = normalizePublicRepositoryUrl(url);
   if (!repository) throw new UnsupportedRepositoryError("Enter a public GitHub repository URL.");
@@ -363,12 +367,17 @@ export async function prepareRepository(
     throw new Error("GitHub returned an invalid default branch.");
   }
   const branch = branchSegments.map(encodeURIComponent).join("/");
-  const ref = object(await json(`${api}/git/ref/heads/${branch}`, "The public repository has no default branch commit."));
-  const commit = object(ref?.object);
-  if (commit?.type !== "commit" || typeof commit.sha !== "string" || !fullSha.test(commit.sha)) {
-    throw new Error("GitHub did not return a full default branch commit SHA.");
+  let sha = pin?.sha;
+  if (sha == null) {
+    const ref = object(await json(`${api}/git/ref/heads/${branch}`, "The public repository has no default branch commit."));
+    const commit = object(ref?.object);
+    if (commit?.type !== "commit" || typeof commit.sha !== "string" || !fullSha.test(commit.sha)) {
+      throw new Error("GitHub did not return a full default branch commit SHA.");
+    }
+    sha = commit.sha;
+    await pin?.onPinned(sha);
   }
-  const sha = commit.sha;
+  if (!fullSha.test(sha)) throw new Error("Invalid pinned repository.");
 
   const contents = await json(`${api}/contents?ref=${sha}`, "The pinned project root is unavailable.", sha);
   const files = Array.isArray(contents) ? contents.map(object).filter(entry => entry?.type === "file") : [];

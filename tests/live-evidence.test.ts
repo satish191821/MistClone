@@ -50,7 +50,7 @@ describe("live run evidence", () => {
     const completed = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
 
     expect(run).toContain("mistclone-demo-broken");
-    expect(run).toContain("Sample replay");
+    expect(run).toContain("Replay of a real check");
     expect(completed).toMatchObject({
       reportUrl: "/reports/" + slug,
       verdict: "VERIFIED_FIX",
@@ -134,7 +134,7 @@ describe("live run evidence", () => {
     expect(html).toContain("MistClone needs a package.json and an npm lockfile at the top of the repository.");
     expect(html).toContain('href="/support"');
     expect(html).toContain("No README setup steps were recorded.");
-    expect(html).toContain("No output was saved.");
+    expect(html).toContain("Get repo · Failed · No pinned GitHub version saved");
     expect(html).not.toContain("clean sandbox");
   });
 
@@ -172,7 +172,7 @@ describe("live run evidence", () => {
     });
     expect(liveStatus(html)).toBe("First try, step 2 of 2");
     expect(html).toContain('aria-label="First try running"');
-    expect(html).toContain('dateTime="2026-01-15T12:10:11.000Z">12:10:11</time>');
+    expect(html).toContain('dateTime="2026-01-15T12:10:11.000Z" title="UTC">12:10:11</time>');
     expect(html).toMatch(/<pre><span class="setup-log-prompt">\$<\/span> .*?ci &amp;&amp; .*?run configure<span class="setup-log-cursor"/);
     expect(html).not.toContain('id="log-BASELINE-2-status"');
   });
@@ -235,7 +235,7 @@ describe("live run evidence", () => {
       readmeDiff: example.readmeDiff,
       verification: example.verification,
     });
-    expect(replay).toContain("Second try, new clean sandbox");
+    expect(replay).toContain("New clean sandbox · same version c4b83fe");
     expect(replay).not.toContain("Fix tested.");
     const finished = liveMarkup({ ...sampleProgress(example, playbackLength(example)), reportUrl });
     expect(finished).toContain("Fix tested.");

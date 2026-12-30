@@ -14,7 +14,7 @@ export default async function RunPage({ params }: { params: Promise<{ runKey: st
     ? brokenReadmeReport
     : sampleReports.find((sample) => sample.slug === runKey);
   if (report) {
-    return <LiveRun report={report} />;
+    return <LiveRun report={report} realReplay={report === brokenReadmeReport} />;
   }
 
   const { readRunProgress } = await import("../../../lib/server/run-service");

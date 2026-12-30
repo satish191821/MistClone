@@ -87,6 +87,8 @@ export type RunProgress = CheckEvidence & {
   nextCursor: number
   reportUrl: string | null
   createdAt?: string
+  preparingSandbox?: boolean
+  diagnosisReached?: boolean
   diagnosis?: string | null
   readmeDiff?: string | null
   message?: string | null

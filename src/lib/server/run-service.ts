@@ -72,7 +72,7 @@ export async function requestRunProgress(runKey: string) {
   if (!capabilityPattern.test(runKey)) return false;
   const key = process.env.OPENAI_API_KEY;
   await advanceRun(runKey, store, {
-    prepare: (url, signal, classify) => prepareRepository(url, signal, fetch, classify),
+    prepare: (url, signal, classify, pin) => prepareRepository(url, signal, fetch, classify, pin),
     provision: provisionSandbox,
     start: startSandboxStep,
     observe: observeSandboxStep,

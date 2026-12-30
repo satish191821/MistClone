@@ -1,14 +1,59 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { SetupLog } from "../src/app/setup-log";
+import { logClockTime, SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
-import { setupLog } from "../src/lib/check-display";
+import { checkStages, setupLog } from "../src/lib/check-display";
+import { brokenReadmeReport } from "../src/lib/broken-readme-report";
+import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
 
 const example = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
 describe("check and result evidence", () => {
+  it("routes saved replay facts to their stages without filling in missing evidence", () => {
+    const progress = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
+    const stages = checkStages(progress);
+    expect(stages.map(({ name, status }) => [name, status])).toEqual([
+      ["Get repo", "Done"], ["Read README", "Done"], ["Sandbox 1", "Failed"],
+      ["AI fix", "Done"], ["Sandbox 2", "Done"], ["Report", "Done"],
+    ]);
+    expect(stages[3].detail).toBe("gpt-6.2-sol, 632 input + 88 output tokens, est. $0.002144");
+    expect(stages[4].detail).toBe("New clean sandbox · same version dbb813c · npm registry downloads only");
+    const log = setupLog(progress, stages);
+    expect(log.filter(({ id }) => stages.some((stage) => stage.id === id)).map(({ id }) => id))
+      .toEqual(stages.map(({ id }) => id));
+    for (const stage of stages) expect(log.find(({ id }) => id === stage.id)?.text).toContain(stage.detail);
+    const passing = sampleProgress(sampleReports[0], playbackLength(sampleReports[0]));
+    expect(checkStages(passing).slice(3).map(({ status }) => status)).toEqual(["Not needed", "Not needed", "Done"]);
+    expect(checkStages({ ...progress, modelUsage: undefined })[3].detail).toBe("README edit saved");
+    expect(checkStages({ ...progress, verification: null })[4]).toMatchObject({ status: "Failed", detail: "No second sandbox run saved" });
+  });
+
+  it("distinguishes the live preparation milestones and an interrupted diagnosis", () => {
+    const progress = {
+      ...sampleProgress(example, 0), phase: "PREPARING" as const, baseline: null, commitSha: null,
+    };
+    expect(checkStages(progress).map(({ status }) => status)).toEqual([
+      "Running", "Waiting", "Waiting", "Waiting", "Waiting", "Waiting",
+    ]);
+    const pinned = { ...progress, commitSha: example.commitSha };
+    expect(checkStages(pinned)[1].status).toBe("Running");
+    expect(checkStages({ ...pinned, preparingSandbox: true })[2].status).toBe("Running");
+    const ended = { ...pinned, baseline: example.baseline, phase: "COMPLETE" as const, diagnosisReached: true };
+    expect(checkStages(ended)[3].status).toBe("Failed");
+    expect(checkStages(ended)[4].status).toBe("Not needed");
+  });
+
+  it("uses local clock offsets for the same recorded instant and ignores invalid timestamps", () => {
+    const timestamp = "2026-12-30T07:16:59.256+00:00";
+    const format = (timeZone: string) => new Intl.DateTimeFormat("en-GB", {
+      timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit",
+    });
+    expect(logClockTime(timestamp, format("Asia/Kolkata"))).toBe("12:46:59");
+    expect(logClockTime(timestamp, format("America/Los_Angeles"))).toBe("23:16:59");
+    expect(logClockTime("invalid", format("Asia/Kolkata"))).toBe("");
+  });
   it("shows one row for a shared command and two rows for a replacement", () => {
     const html = renderToStaticMarkup(createElement(SetupProof, {
       baseline: example.baseline,

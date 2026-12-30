@@ -36,10 +36,11 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
     const { signal } = controller;
     let cursor = initial.nextCursor;
     let timer: number;
+    let advanceFailed = false;
 
     function schedulePoll() {
       timer = window.setTimeout(() => {
-        polling.current = poll();
+        void poll();
       }, pollInterval);
     }
 
@@ -48,9 +49,13 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
         schedulePoll();
         return;
       }
+      if (!polling.current) {
+        polling.current = fetch(`${endpoint}/progress`, { method: "POST", signal })
+          .then((response) => { advanceFailed = !response.ok; })
+          .catch(() => { advanceFailed = true; })
+          .finally(() => { polling.current = null; });
+      }
       try {
-        const advance = await fetch(`${endpoint}/progress`, { method: "POST", signal }).catch(() => null);
-        if (signal.aborted) return;
         const read = await fetch(`${endpoint}?after=${cursor}`, { cache: "no-store", signal });
         if (signal.aborted) return;
         if (read.status === 404) {
@@ -63,7 +68,7 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
         if (signal.aborted) return;
         cursor = next.nextCursor;
         setProgress((previous) => ({ ...next, output: [...previous.output, ...next.output] }));
-        setReconnecting(next.phase !== "COMPLETE" && !advance?.ok);
+        setReconnecting(next.phase !== "COMPLETE" && advanceFailed);
         if (next.phase === "COMPLETE") return;
       } catch {
         if (signal.aborted) return;

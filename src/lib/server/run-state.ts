@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { ModelUsage, Report, Run, RunProgress, RuntimeProfile, Step } from "../types";
-import type { PreparedRepository, SetupClassifier } from "./github-repository";
+import type { PreparedRepository, RepositoryPin, SetupClassifier } from "./github-repository";
 import { appendOutput, sanitizeText, setupOutcome, type StoredOutput } from "./run-evidence";
 import type {
   Launch,
@@ -48,7 +48,7 @@ export type StateStore = {
 };
 export type Unsupported = Error & { commitSha?: string | null };
 export type Runner = {
-  prepare: (url: string, signal: AbortSignal, classify?: SetupClassifier) => Promise<PreparedRepository>;
+  prepare: (url: string, signal: AbortSignal, classify?: SetupClassifier, pin?: RepositoryPin) => Promise<PreparedRepository>;
   provision: typeof provisionSandbox;
   start: typeof startSandboxStep;
   observe: typeof observeSandboxStep;
@@ -198,7 +198,13 @@ export async function advanceRun(
           return accepted;
         });
         if (state.classificationStarted && !state.modelUsage?.length) state.modelUsageIncomplete = true;
-        const prepared = await runner.prepare(state.repositoryUrl, prepSignal, classify);
+        const prepared = await runner.prepare(state.repositoryUrl, prepSignal, classify, {
+          sha: state.commitSha,
+          async onPinned(sha) {
+            state.commitSha = sha;
+            if (!await save(false)) throw new Error("Repository preparation lease ended.");
+          },
+        });
         state.commitSha = prepared.sha;
         state.modelUsage ??= [];
         state.allowUnlabeledSetup = prepared.allowUnlabeledSetup ?? false;
@@ -350,6 +356,8 @@ export function toProgress(state: RunState, after: number): RunProgress {
     message: state.message,
     verdict: state.verdict,
     createdAt: state.createdAt,
+    preparingSandbox: Boolean(state.provisioningName && !state.baseline),
+    diagnosisReached: Boolean(state.phaseStartedAt && !state.readmeDiff && !state.verification),
     ...publicCheckEvidence(state),
   };
 }

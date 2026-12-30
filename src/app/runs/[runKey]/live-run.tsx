@@ -7,30 +7,26 @@ import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { Report } from "../../../lib/types";
 import { CheckWorkspace } from "./check-workspace";
 
-export function LiveRun({ report }: { report: Report }) {
+export function LiveRun({ report, realReplay }: { report: Report; realReplay: boolean }) {
   const [frame, setFrame] = useState(0);
   const [cancelled, setCancelled] = useState(false);
   const baselineSteps = playbackLength({ ...report, verification: null });
   const hasDiagnosis = Boolean(report.diagnosis && report.verification);
-  const diagnosisFrame = hasDiagnosis && frame === baselineSteps + 1;
-  const completed = Math.max(0, frame - 1 - Number(hasDiagnosis && frame > baselineSteps + 1));
+  const diagnosisFrame = hasDiagnosis && frame === baselineSteps + 2;
+  const completed = Math.max(0, frame - 2 - Number(hasDiagnosis && frame > baselineSteps + 2));
   let progress = sampleProgress(report, completed, cancelled);
-  if (frame === 0 && !cancelled) {
+  if (frame < 2) {
     progress = {
       ...progress,
       phase: "PREPARING",
-      baseline: progress.baseline && {
-        ...progress.baseline,
-        status: "QUEUED",
-        startedAt: null,
-        steps: progress.baseline.steps.map((step) => ({ ...step, status: "PENDING" })),
-      },
+      commitSha: frame === 0 ? null : progress.commitSha,
+      baseline: null,
       verification: null,
       verdict: null,
       reportUrl: null,
     };
   } else if (diagnosisFrame) {
-    progress = { ...progress, phase: "DIAGNOSING", verification: null, diagnosis: null, readmeDiff: null };
+    progress = { ...progress, phase: "DIAGNOSING", verification: null, diagnosis: null, diagnosisModel: null, diagnosisStarted: false, readmeDiff: null, modelUsage: undefined };
   }
   const active = !cancelled && progress.phase !== "COMPLETE";
 
@@ -44,6 +40,7 @@ export function LiveRun({ report }: { report: Report }) {
     <CheckWorkspace
       progress={progress}
       sample
+      realReplay={realReplay}
       stopped={cancelled}
       finishedLabel={progress.phase === "COMPLETE" ? report.verdict === "VERIFIED_FIX" && recordedVerifiedFix(report) ? "Fixed and tested" : "Replay complete" : undefined}
       action={active

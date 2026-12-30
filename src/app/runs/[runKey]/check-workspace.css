@@ -12,12 +12,36 @@ body:has(.check-workspace) .site-footer { display: none; }
 .check-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .check-heading p { font-size: .83rem; color: var(--muted); }
 .check-heading h1 { margin-block-start: 2px; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.2; letter-spacing: -.035em; }
-.check-track { display: flex; gap: 4px; }
-.check-track span { flex: 1; height: 5px; border-radius: 999px; background: var(--line); }
-.check-track [data-tone="pass"] { background: var(--green); }
-.check-track [data-tone="fail"] { background: var(--red); }
-.check-track [data-tone="active"] { background: var(--blue); }
-.check-track [data-tone="fix"] { background: var(--yellow); }
+.check-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.check-track button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--stage-color, var(--line));
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: start;
+  font-size: .81rem;
+  line-height: 1.2;
+}
+.check-track button:enabled:hover, .check-track [aria-current="step"] { border-color: var(--stage-color, var(--control-line)); }
+.check-track span { color: var(--stage-color, var(--muted)); font-size: .74rem; }
+.check-track [data-status="Running"] { --stage-color: var(--blue); }
+.check-track [data-status="Done"] { --stage-color: var(--green); }
+.check-track [data-status="Failed"] { --stage-color: var(--red); }
+.check-stage-detail { margin-block-start: 7px; color: var(--muted); font-size: .82rem; }
+.check-workspace .setup-log-entry:focus { outline: 1px solid var(--blue); outline-offset: 2px; }
 .check-banner { padding: 11px 13px; border-radius: 6px; font-size: .84rem; background: var(--sheet); }
 .check-banner-pass { color: var(--green); background: var(--green-wash); }
 .check-banner-fail { color: var(--red); background: var(--red-wash); }
@@ -28,8 +52,10 @@ body:has(.check-workspace) .site-footer { display: none; }
 .check-proof-label { padding: 14px 16px; color: var(--green); font-weight: 800; font-size: .85rem; }
 
 @media (max-width: 680px) {
-  .check-workspace { height: auto; min-height: calc(100dvh - var(--site-header-height) - 1px); }
-  .check-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(240px, 1fr); }
-  .check-plan { max-height: 44dvh; }
-  .check-panels .setup-log-output { max-height: 50dvh; }
+  .check-workspace { gap: 8px; padding-block: 10px; min-height: 540px; }
+  .check-track { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .check-track button { flex-direction: row; align-items: center; justify-content: space-between; min-height: 28px; }
+  .check-banner { padding-block: 6px; }
+  .check-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); }
+  .check-panels .setup-panel-heading { min-height: 34px; padding-block: 6px; }
 }

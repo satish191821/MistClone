@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { LogEntry } from "../lib/check-display";
 
-function clockTime(value: string | null) {
-  return value?.match(/T(\d\d:\d\d:\d\d)/)?.[1] ?? "";
+export function logClockTime(value: string | null, formatter?: Intl.DateTimeFormat) {
+  if (!value) return "";
+  const time = new Date(value);
+  if (!Number.isFinite(time.getTime())) return "";
+  return formatter ? formatter.format(time) : time.toISOString().slice(11, 19);
 }
 
 function TerminalText({ text }: { text: string }) {
@@ -20,8 +23,18 @@ function TerminalText({ text }: { text: string }) {
 
 export function SetupLog({ entries, live = false, active = false }: { entries: LogEntry[]; live?: boolean; active?: boolean }) {
   const [feedback, setFeedback] = useState("");
+  const [clock, setClock] = useState<Intl.DateTimeFormat>();
   const viewport = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setClock(new Intl.DateTimeFormat(undefined, {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+      }));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const panel = viewport.current;
@@ -29,7 +42,7 @@ export function SetupLog({ entries, live = false, active = false }: { entries: L
   }, [entries, live]);
 
   async function copy() {
-    const text = entries.map((entry) => [clockTime(entry.time), entry.text].filter(Boolean).join("  ")).join("\n");
+    const text = entries.map((entry) => [logClockTime(entry.time, clock), entry.text].filter(Boolean).join("  ")).join("\n");
     try {
       await navigator.clipboard.writeText(text);
       setFeedback("Log copied.");
@@ -53,7 +66,7 @@ export function SetupLog({ entries, live = false, active = false }: { entries: L
         {!entries.length && <p>{active ? "Waiting for sandbox output…" : "No output was saved."}</p>}
         {entries.map((entry) => (
           <div className="setup-log-entry" data-tone={entry.tone} id={`log-${entry.id}`} key={entry.id} tabIndex={-1}>
-            {entry.time && <time dateTime={entry.time}>{clockTime(entry.time)}</time>}
+            {entry.time && <time dateTime={entry.time} title={clock?.resolvedOptions().timeZone ?? "UTC"}>{logClockTime(entry.time, clock)}</time>}
             <pre>
               <TerminalText text={entry.text} />
               {live && active && entry.running && <span className="setup-log-cursor" aria-hidden="true" />}

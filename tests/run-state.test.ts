@@ -47,6 +47,25 @@ function fixture() {
 
 class SupportFixtureError extends Error {}
 
+it("exposes the saved pin and the sandbox preparation intent independently", async () => {
+  const { runner, state, tick } = fixture();
+  const prepare = runner.prepare.getMockImplementation()!;
+  const provision = runner.provision.getMockImplementation()!;
+  Object.assign(runner, {
+    prepare: async (...[, , , pin]: Parameters<Runner["prepare"]>) => {
+      await pin?.onPinned(sha);
+      expect(toProgress(state(), 0)).toMatchObject({ commitSha: sha, phase: "PREPARING", preparingSandbox: false });
+      return prepare();
+    },
+  });
+  runner.provision.mockImplementationOnce(async () => {
+    expect(toProgress(state(), 0)).toMatchObject({ commitSha: sha, phase: "PREPARING", preparingSandbox: true });
+    return provision();
+  });
+  await tick();
+  expect(toProgress(state(), 0)).toMatchObject({ phase: "BASELINE", preparingSandbox: false });
+});
+
 describe("clean README replay", () => {
   const diff = "frozen README edit";
   const readmeEdit = { path: "README.md", original: "old", amended: "fixed" };

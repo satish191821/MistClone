@@ -82,6 +82,22 @@ describe("public repository intake", () => {
     expect(request).toHaveBeenCalledTimes(1);
   });
 
+  it("publishes the pin before README work and reuses it if preparation is retried", async () => {
+    const request = github(code("npm ci"));
+    const signal = new AbortController().signal;
+    const onPinned = vi.fn(async () => {
+      expect(request.mock.calls.map(([url]) => url)).toEqual([api, `${api}/git/ref/heads/stable/v1`]);
+    });
+    await prepareRepository(repository, signal, request, undefined, { sha: null, onPinned });
+    expect(onPinned).toHaveBeenCalledWith(sha);
+
+    request.mockClear();
+    onPinned.mockClear();
+    await expect(prepareRepository(repository, signal, request, undefined, { sha, onPinned })).resolves.toMatchObject({ sha });
+    expect(request.mock.calls.map(([url]) => url)).not.toContain(`${api}/git/ref/heads/stable/v1`);
+    expect(onPinned).not.toHaveBeenCalled();
+  });
+
   it("preserves the pinned commit when the repository root has no regular npm lockfile", async () => {
     const request = github("", {
       [`${api}/contents?ref=${sha}`]: () => Response.json([root[0], { type: "symlink", name: "package-lock.json" }]),
