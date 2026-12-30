@@ -49,6 +49,10 @@ export type LogEntry = {
   running?: boolean;
 };
 
+export function trimLeadingBlankLines(text: string) {
+  return text.replace(/^(?:[^\S\r\n]*(?:\r\n|\r|\n))+/, "");
+}
+
 export function setupLog({ baseline, verification, output, diagnosis }: Evidence) {
   const chunks = new Map<string, string[]>();
   for (const chunk of output) {
@@ -69,7 +73,7 @@ export function setupLog({ baseline, verification, output, diagnosis }: Evidence
     });
     for (const step of run.steps) {
       const id = `${run.attempt}-${step.position}`;
-      const outputText = chunks.get(id)?.join("").trimEnd() ?? "";
+      const outputText = trimLeadingBlankLines(chunks.get(id)?.join("") ?? "").trimEnd();
       const ran = step.startedAt || step.finishedAt || outputText || step.status === "RUNNING";
       if (!ran) continue;
       const command = `$ ${stepText(step)}`;
@@ -80,7 +84,9 @@ export function setupLog({ baseline, verification, output, diagnosis }: Evidence
         tone: "command",
         running: run.status === "RUNNING" && step.status === "RUNNING" && !step.finishedAt,
       });
-      const text = outputText.startsWith(command + "\n") ? outputText.slice(command.length + 1) : outputText;
+      const text = outputText.startsWith(command + "\n")
+        ? trimLeadingBlankLines(outputText.slice(command.length + 1))
+        : outputText;
       if (text && text !== command) log.push({ id: `${id}-output`, time: null, text, tone: "output" });
       if (step.outputTruncated) log.push({ id: `${id}-truncated`, time: null, text: "Output truncated.", tone: "output" });
       if (step.finishedAt || step.status === "PASSED" || step.status === "FAILED") {

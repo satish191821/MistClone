@@ -77,6 +77,6 @@ export function sampleProgress(report: Report, completed: number, cancelled = fa
     verdict: complete ? report.verdict : null,
     modelUsage: complete ? report.modelUsage : undefined,
     modelUsageIncomplete: complete ? report.modelUsageIncomplete : undefined,
-    elapsedMs: complete ? sampleElapsedMs(report) : null,
+    elapsedMs: complete ? report.elapsedMs ?? sampleElapsedMs(report) : null,
   };
 }

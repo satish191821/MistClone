@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { brokenReadmeReport } from "../../../lib/broken-readme-report";
 import { sampleReports } from "../../../lib/sample-reports";
 import { LiveRun } from "./live-run";
 import { RealRun } from "./real-run";
@@ -9,7 +10,9 @@ export const dynamic = "force-dynamic";
 
 export default async function RunPage({ params }: { params: Promise<{ runKey: string }> }) {
   const { runKey } = await params;
-  const report = sampleReports.find((sample) => sample.slug === runKey);
+  const report = runKey === brokenReadmeReport.slug
+    ? brokenReadmeReport
+    : sampleReports.find((sample) => sample.slug === runKey);
   if (report) {
     return <LiveRun report={report} />;
   }

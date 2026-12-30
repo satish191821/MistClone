@@ -62,7 +62,7 @@ function FixNotProved({ report }: { report: Report }) {
   );
 }
 
-export function ReportSummary({ report, sample }: { report: Report; sample: boolean }) {
+export function ReportSummary({ report, sample, replay = false }: { report: Report; sample: boolean; replay?: boolean }) {
   const { baseline, verification, verdict } = report;
   const firstFailure = firstProblem(baseline);
   const message = checkMessage(report.message);
@@ -87,7 +87,7 @@ export function ReportSummary({ report, sample }: { report: Report; sample: bool
   return (
     <article className="setup-page report-page" aria-labelledby="result-title">
       <header className="result-heading">
-        <p className="result-repository">{name}{sample && " · Sample report"}</p>
+        <p className="result-repository">{name}{sample && " · Sample report"}{replay && " · Saved check replay"}</p>
         <h1 id="result-title">{title.slice(0, -emphasis.length)}<span>{emphasis}</span></h1>
         <div className="result-intro">
           {checkedFix && firstFailure ? (
@@ -153,6 +153,7 @@ export function ReportSummary({ report, sample }: { report: Report; sample: bool
           </section>
           <Link className="button secondary" href="/">Check another README</Link>
           {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample</Link>}
+          {replay && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay this check</Link>}
         </aside>
       </div>
     </article>

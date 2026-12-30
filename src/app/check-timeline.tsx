@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { trimLeadingBlankLines } from "../lib/check-display";
 import { checkMessage, normalizeRepositoryUrl, repositoryName, statusLabel } from "../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../lib/report-evidence";
 import type { Report, Run, RunProgress, Step } from "../lib/types";
@@ -64,7 +65,9 @@ function commandPurpose(step: Step) {
 
 function StepEntry({ step, run, output, sampleReplay, fixVerified }: { step: Step; run: Run; output: Evidence["output"]; sampleReplay: boolean; fixVerified: boolean }) {
   if (step.status === "PENDING" || (sampleReplay && run.status === "CANCELLED" && step.status === "UNRUN")) return null;
-  const log = output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position).map(({ text }) => text).join("");
+  const log = trimLeadingBlankLines(
+    output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position).map(({ text }) => text).join(""),
+  ).trimEnd();
   if (sampleReplay && (step.status === "RUNNING" || step.status === "INCOMPLETE") && !step.startedAt && !step.finishedAt && !step.message && !log) return null;
   if (step.status === "SKIPPED" && run.status === "RUNNING" && !step.startedAt && !step.finishedAt && !step.message && !log) return null;
 
@@ -114,7 +117,7 @@ function StepEntry({ step, run, output, sampleReplay, fixVerified }: { step: Ste
           </div>
           {originalMessage && <p className="timeline-message"><strong>Recorded message.</strong> {originalMessage}</p>}
           {(log || step.outputTruncated) && <p className="timeline-message">Terminal output{step.outputTruncated ? " (truncated)" : ""}</p>}
-          {log && <pre className="terminal-output" tabIndex={0} aria-label={`Terminal output for step ${step.position}`}>{log.trimEnd()}</pre>}
+          {log && <pre className="terminal-output" tabIndex={0} aria-label={`Terminal output for step ${step.position}`}>{log}</pre>}
         </TechnicalDetails>
       )}
     </Entry>

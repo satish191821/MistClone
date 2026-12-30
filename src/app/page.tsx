@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { brokenReadmeReport } from "../lib/broken-readme-report";
 import { verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
 import { HomeReadmePreview } from "./home-readme-preview";
@@ -6,7 +7,7 @@ import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
 const realReports = [
-  { slug: "0456c325-e17f-4fa5-b89f-b5f13827afcf", title: "README fix verified", result: "Verified fix" },
+  { slug: brokenReadmeReport.slug, title: "README fix verified", result: "Verified fix" },
   { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed", result: "Passed" },
 ];
 
@@ -42,7 +43,7 @@ export default function Home() {
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
           <p className="hero-copy">Paste a GitHub link. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
-        <SubmitForm />
+        <SubmitForm replaySlug={brokenReadmeReport.slug} />
         <MarkedReadme report={preview} />
       </section>
 

@@ -1,10 +1,12 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { GET as getReport } from "../src/app/api/reports/[slug]/route";
 import ReportPage, { dynamic as reportRendering } from "../src/app/reports/[slug]/page";
 import { CheckWorkspace } from "../src/app/runs/[runKey]/check-workspace";
 import RunPage, { dynamic as runRendering } from "../src/app/runs/[runKey]/page";
 import { RealRun } from "../src/app/runs/[runKey]/real-run";
+import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
 import type { Report, RunProgress } from "../src/lib/types";
@@ -38,6 +40,34 @@ function liveStatus(html: string) {
 }
 
 describe("live run evidence", () => {
+  it("replays the real broken demo and serves its original result without storage", async () => {
+    const slug = brokenReadmeReport.slug;
+    readRunProgress.mockClear();
+    readPublishedReport.mockClear();
+    const run = renderToStaticMarkup(await RunPage({ params: Promise.resolve({ runKey: slug }) }));
+    const result = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug }) }));
+    const response = await getReport(new Request("http://localhost/api/reports/" + slug), { params: Promise.resolve({ slug }) });
+    const completed = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
+
+    expect(run).toContain("mistclone-demo-broken");
+    expect(run).toContain("Sample replay");
+    expect(completed).toMatchObject({
+      reportUrl: "/reports/" + slug,
+      verdict: "VERIFIED_FIX",
+      output: brokenReadmeReport.output,
+      elapsedMs: 130751,
+    });
+    expect(result).toContain("Saved check replay");
+    expect(result).toContain("Fixed and <span>tested.</span>");
+    expect(result).toContain("up to date, audited 1 package in 372ms\n\nfound 0 vulnerabilities");
+    expect(result).toMatch(/<pre[^>]*>up to date, audited 1 package in 372ms/);
+    expect(result).not.toMatch(/<pre[^>]*>[ \t]*[\r\n]/);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(brokenReadmeReport);
+    expect(readRunProgress).not.toHaveBeenCalled();
+    expect(readPublishedReport).not.toHaveBeenCalled();
+  });
+
   it("renders run and report routes on request for identifiers created after deployment", () => {
     expect(runRendering).toBe("force-dynamic");
     expect(reportRendering).toBe("force-dynamic");

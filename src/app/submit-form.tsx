@@ -19,7 +19,7 @@ function retryTime(header: string | null) {
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function SubmitForm() {
+export function SubmitForm({ replaySlug }: { replaySlug: string }) {
   const router = useRouter();
   const [invalidUrl, setInvalidUrl] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +88,8 @@ export function SubmitForm() {
         <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Starting check…" : "Check README"} <span aria-hidden="true">→</span></button>
       </div>
       {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
-      <p id="sample-help" className="form-help"><Link href="/examples">View saved example reports</Link> or <Link href="/runs/verified-setup">replay a sample check</Link>.</p>
+      <p id="sample-help" className="form-help">No link ready? <Link href={`/runs/${replaySlug}`}>Try a broken README</Link></p>
+      <p className="form-help">Replays a real check without using your check limit.</p>
       <p className="form-help">Works with public Node.js projects that use npm. <Link href="/support">What we support</Link>.</p>
     </form>
   );

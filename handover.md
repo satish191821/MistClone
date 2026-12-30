@@ -43,6 +43,8 @@ Stage 3.9 follows the participant’s reference for the split README and live lo
 
 The Stage 3.9 follow-up restores the shared home header on the check and result, polishes the terminal, and keeps verified reports focused on the cause and successful replay. [Follow-up notes](docs/stages/03.md#stage-39-screen-polish).
 
+Stage 3.10 removes leading blank lines from displayed logs. The home form links to a quota-free replay of the real broken demo, with its public report saved in the repository. The participant confirmed that palette commit `b295af1` used `gpt-6-luna` xhigh. [Stage 3.10 notes](docs/stages/03.md#stage-310-saved-replay-and-log-hydration).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

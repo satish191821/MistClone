@@ -296,7 +296,7 @@ Probe token counts came from the Responses API. Production token counts came fro
 ### Stage 3.8 live palette restoration
 
 - **Participant request.** Restore only the colors from commit `ff4831e` in `globals.css`, keep the current layout, compare the local page against the live site in dark and light mode, then commit without pushing.
-- **Model and tools.** Current model and effort metadata were unavailable, so both are recorded as unknown. Read `mistclone-build`. Used PowerShell and Git for source and diff checks, npm/Vitest, ESLint and TypeScript for project checks, and the built-in browser for the local/live theme comparison. No subagents or service API calls.
+- **Model and tools.** The participant later confirmed `gpt-6-luna` xhigh for palette commit `b295af1`. The original commit trailer still records `unknown unknown`. Read `mistclone-build`. Used PowerShell and Git for source and diff checks, npm/Vitest, ESLint and TypeScript for project checks, and the built-in browser for the local/live theme comparison. No subagents or service API calls.
 - **Result and checks.** Replaced only the global color token values from `ff4831e`. The light background, sheet and ink matched between local and live at `rgb(238, 240, 242)`, `rgb(252, 252, 250)` and `rgb(23, 25, 28)`. Dark values matched at `rgb(25, 28, 32)`, `rgb(34, 38, 43)` and `rgb(241, 242, 243)`. `npm test` passed 217 tests; lint, typecheck and `git diff --check` passed. Local preview remains at `http://127.0.0.1:3110`. No push or deployment. [Stage notes](docs/stages/03.md#stage-38-live-palette-restoration), [task ledger](docs/evidence/ledger.md#stage-38-live-palette-restoration).
 
 ### Stage 3.9 check and result screens
@@ -309,3 +309,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 - The participant requested softer terminal styling, a shorter verified result explanation, the home header across pages, and a proof heading that stays on one line. They authorized a branch push and held deployment.
 - The main chat used `gpt-6.2-sol` medium directly. All 224 tests, lint, typecheck and whitespace checks passed. The built-in browser checked the saved replay, result summary and shared menu. [Stage notes](docs/stages/03.md#stage-39-screen-polish), [task ledger](docs/evidence/ledger.md#stage-39-screen-polish).
+
+### Stage 3.10 saved replay and log hydration
+
+- The participant requested a result hydration fix, the blue “Try a broken README” home link to a quota-free replay of a real check, and corrected model attribution for `b295af1`. The public snapshot now ships with the app and the result keeps the original share URL.
+- The main chat used `gpt-6.2-sol` medium without subagents. The built-in browser followed the replay to the result and found zero console errors after a direct reload. All 225 tests, lint, typecheck and whitespace checks passed. The participant authorized a branch push and held deployment. [Stage notes and tool results](docs/stages/03.md#stage-310-saved-replay-and-log-hydration), [task ledger](docs/evidence/ledger.md#stage-310-saved-replay-and-log-hydration).

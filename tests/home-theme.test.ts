@@ -18,7 +18,8 @@ describe("home", () => {
     const html = renderToStaticMarkup(createElement(Home));
     const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];
     expect(form).toContain('id="repository-url"');
-    expect(form).toContain('href="/runs/verified-setup"');
+    expect(form).toContain('No link ready? <a href="/runs/0456c325-e17f-4fa5-b89f-b5f13827afcf">Try a broken README</a>');
+    expect(form).toContain("Replays a real check without using your check limit.");
     expect(form).toContain("Check README");
     expect(form).toContain("https://github.com/owner/repo");
     expect(form).toContain("Works with public Node.js projects that use npm.");
@@ -47,7 +48,6 @@ describe("home", () => {
     expect(html).toContain("Not available yet");
     expect(html).toContain("A badge for your README");
     expect(html).toContain("npx mistclone");
-    expect(html).not.toContain("Try a broken README");
   });
 
   it("lists the two real reports first and labels every fixture report as a sample", () => {

@@ -139,7 +139,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .input-row .button { margin-inline-start: -1px; }
 .form-help, .input-error { margin-top: 10px; font-size: .83rem; overflow-wrap: anywhere; }
 .form-help { color: var(--muted); }
-.form-help a { color: var(--ink); font-weight: 700; }
+.form-help a { color: var(--blue); font-weight: 700; }
 .input-error { color: var(--red); font-weight: 650; }
 
 .marked-readme {
