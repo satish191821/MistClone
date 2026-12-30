@@ -55,6 +55,8 @@ Stage 3.13 adds three public demo repositories and permanently archives their li
 
 Stage 3.14 makes the home page README preview replay its animation, pause on hover, highlight checked lines in yellow, and respect reduced-motion preferences. Passed, Failed and fixed line labels now use colored tags. Tests, lint, typecheck and whitespace checks passed; the branch push is recorded in the [ledger](docs/evidence/ledger.md#stage-314-home-readme-animation-and-status-tags). No deployment was made.
 
+Stage 3.15 restores blue underlined text links, fixes report action hover contrast, highlights the current home section in the yellow menu, and adds a GitHub menu button. The branch push and checks are recorded in the [ledger](docs/evidence/ledger.md#stage-315-links-button-contrast-and-navigation). No deployment was made.
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

@@ -66,6 +66,9 @@ describe("home", () => {
     for (const section of ["how-it-works", "report", "examples", "support", "coming-next"]) {
       expect(html).toContain(`href="/#${section}"`);
     }
+    expect(html).toContain('href="https://github.com/satish191821/MistClone"');
+    expect(html).toContain('class="github-link"');
+    expect(html).toContain('target="_blank"');
   });
 
   it("styles npm and its following word without changing command whitespace", () => {

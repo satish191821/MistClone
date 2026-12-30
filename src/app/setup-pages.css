@@ -8,7 +8,7 @@ main.shell:has(> .setup-page) { width: min(1200px, calc(100% - 56px)); }
 .report-share .brand-icon { width: 26px; height: 26px; border-radius: 5px; }
 .setup-page .button { min-height: 40px; border-radius: 7px; }
 .setup-page .button.secondary { border-color: var(--line); background: var(--sheet); }
-.setup-page .button.secondary:hover { border-color: var(--control-line); }
+.setup-page .button.secondary:hover { border-color: var(--control-line); background: var(--ink); color: var(--sheet); }
 
 .setup-card, .setup-disclosure {
   min-width: 0;
