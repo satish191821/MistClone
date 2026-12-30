@@ -85,10 +85,11 @@ export function SubmitForm() {
           readOnly={submitting}
           required
         />
-        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Starting check…" : "Run setup check"} <span aria-hidden="true">→</span></button>
+        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Starting check…" : "Check README"} <span aria-hidden="true">→</span></button>
       </div>
       {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
       <p id="sample-help" className="form-help"><Link href="/examples">View saved example reports</Link> or <Link href="/runs/verified-setup">replay a sample check</Link>.</p>
+      <p className="form-help">Works with public Node.js projects that use npm. <Link href="/support">What we support</Link>.</p>
     </form>
   );
 }

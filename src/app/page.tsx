@@ -62,7 +62,7 @@ export default function Home() {
         <div className="hero-intro">
           <p className="eyebrow"><span className="highlight-key" /> README setup checks</p>
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
-          <p className="hero-copy">MistClone checks whether a GitHub project’s README setup works by running it in a temporary cloud sandbox without installing anything on your computer.</p>
+          <p className="hero-copy">Paste a GitHub link. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
         <SubmitForm />
         <MarkedReadme report={preview} />

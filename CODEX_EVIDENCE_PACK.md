@@ -276,3 +276,11 @@ Probe token counts came from the Responses API. Production token counts came fro
 | Builder Heisenberg | `gpt-6.2-sol` | medium | 3,649,929 |
 | Builder Avicenna | `gpt-6.2-sol` | medium | 5,458,022 |
 | Reviewer Hooke | `gpt-6.3-astra` | medium | 160,279 |
+
+### Stage 3.7 clearer home page intro
+
+- **Participant request.** Refine only the listed home-page copy, form, colors and responsive URL layout; preserve the heading, fonts, animated README preview and current links. Update tests and evidence, inspect light, dark and phone layouts, commit with the requested message, and leave one local preview open without pushing or deploying.
+- **Model and tools.** The main chat used `gpt-6-luna` at medium effort, suited to the focused text, color and interface edits. Read the `mistclone-build` skill. PowerShell and Git inspected the branch, source and diff. npm/Vitest, ESLint and TypeScript performed the requested checks. The built-in browser inspected light mode, dark mode and a 390 px viewport. No subagents, service calls or deployments were used. Next.js automatically loaded the existing local `.env.local` on preview startup; no environment values were read or changed.
+- **Usage metadata.** Model and effort match the task selection. The local Codex token snapshot was unavailable during this turn, so cumulative token count is unknown.
+- **Result and checks.** Updated hero copy with blue/red/green emphasis, the “Check README” button, support note, `https://github.com/owner/repo` placeholder, page/card colors and mobile input stacking. The hero spans now apply their semantic color variable. Added regression assertions in `tests/home-theme.test.ts`. All 213 tests passed again after the color and placeholder correction; lint, typecheck and `git diff --check` passed. Browser computed styles confirmed all three light and dark colors. The viewport override was reset.
+- **Preview cleanup.** A targeted listener query identified ports 3108 and 3109 as old MistClone `next start` previews. Both processes were stopped and both ports verified clear. The one final local preview is `http://127.0.0.1:3110`; no push or deployment was performed. [Stage notes](docs/stages/03.md#stage-37-clearer-home-page-intro), [task ledger](docs/evidence/ledger.md#stage-37-clearer-home-page-intro).

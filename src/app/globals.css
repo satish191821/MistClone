@@ -14,24 +14,24 @@
 
 :root {
   color-scheme: light dark;
-  --mist: light-dark(#eef0f2, #191c20);
-  --sheet: light-dark(#fcfcfa, #22262b);
-  --ink: light-dark(#17191c, #f1f2f3);
-  --muted: light-dark(#505760, #b2b8c0);
-  --heading-secondary: light-dark(#51565d, #b9bec5);
-  --line: light-dark(#c6cbd0, #444b54);
-  --control-line: light-dark(#757c83, #818994);
-  --paper-shadow: light-dark(#dce0e4, #111316);
-  --margin-rule: light-dark(#dbc68d, #5c543a);
+  --mist: light-dark(#e4eaf0, #17212c);
+  --sheet: light-dark(#f8fafc, #1f2b38);
+  --ink: light-dark(#17212c, #f1f5f9);
+  --muted: light-dark(#485767, #bbc7d3);
+  --heading-secondary: light-dark(#485767, #bbc7d3);
+  --line: light-dark(#b8c4cf, #465565);
+  --control-line: light-dark(#657585, #8796a5);
+  --paper-shadow: light-dark(#c6d0da, #101820);
+  --margin-rule: light-dark(#b59c61, #76683f);
   --yellow: #f9e650;
   --marker-ink: #17191c;
   --hero-marker-background: light-dark(transparent, var(--yellow));
   --yellow-wash: light-dark(#fff4a1, #423816);
   --yellow-ink: light-dark(#6b500a, #f1d36c);
-  --blue: light-dark(#215bad, #9bc5ff);
+  --blue: light-dark(#18529b, #9bc5ff);
   --blue-wash: light-dark(#dfeafd, #253a57);
   --purple: light-dark(#6336a0, #d0afff);
-  --green: light-dark(#216249, #94d6ad);
+  --green: light-dark(#175b3f, #94d6ad);
   --green-wash: light-dark(#dfefe5, #223c31);
   --red: light-dark(#a22f32, #ffaaa9);
   --red-wash: light-dark(#fbe9e8, #482c2d);
@@ -123,6 +123,7 @@ h2 { font-size: 1.45rem; line-height: 1.17; letter-spacing: -.03em; }
   background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%), var(--hero-marker-background);
 }
 .hero-copy { max-width: 36ch; color: var(--muted); font-size: clamp(1.04rem, 1.55vw, 1.25rem); }
+.hero-copy .tone-running, .hero-copy .tone-broken, .hero-copy .tone-proved { color: var(--tone); font-weight: 650; }
 label { display: block; margin-bottom: 8px; font-size: .87rem; font-weight: 750; }
 .input-row { display: flex; }
 input { min-width: 0; width: 100%; padding: 11px 12px; color: var(--ink); background: var(--sheet); border: 1px solid var(--control-line); border-radius: 0; font: .82rem var(--mono); }
@@ -388,6 +389,8 @@ input[aria-invalid="true"] { border-color: var(--red); }
   .header-links a + a { border-top: 1px solid var(--line); }
   .hero { padding-block: 39px 40px; }
   .hero h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
+  .input-row { display: grid; gap: 8px; }
+  .input-row .button { margin: 0; justify-self: start; }
   .sheet-top, .sheet-bottom { padding-inline: 11px; }
   .sheet-lines th, .sheet-lines td { padding-inline: 5px; }
   .line-col { width: 44px; }
