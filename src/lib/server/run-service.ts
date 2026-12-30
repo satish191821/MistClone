@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { prepareRepository, UnsupportedRepositoryError } from "./github-repository";
 import { observeSandboxStep, provisionSandbox, startSandboxStep, stopSandbox } from "./sandbox-runner";
 import { advanceRun, toProgress, toReport, type RunState, type StateStore } from "./run-state";
+import { createRepairService } from "./repair-service";
 
 type Admission = { runKey: string } | { conflict: true } | { retryAfter: number; limit: "visitor" | "site" };
 const capabilityPattern = /^[A-Za-z0-9_-]{32,96}$/;
@@ -69,13 +70,15 @@ export async function readPublishedReport(slug: string) {
 
 export async function requestRunProgress(runKey: string) {
   if (!capabilityPattern.test(runKey)) return false;
+  const key = process.env.OPENAI_API_KEY;
   await advanceRun(runKey, store, {
-    prepare: prepareRepository,
+    prepare: (url, signal, classify) => prepareRepository(url, signal, fetch, classify),
     provision: provisionSandbox,
     start: startSandboxStep,
     observe: observeSandboxStep,
     stop: stopSandbox,
     isUnsupported: (error): error is UnsupportedRepositoryError => error instanceof UnsupportedRepositoryError,
+    ...(key && createRepairService(key)),
   });
   return true;
 }

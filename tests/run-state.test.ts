@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { RuntimeProfile } from "../src/lib/types";
 import { appendOutput, sanitizeText } from "../src/lib/server/run-evidence";
-import { advanceRun, toProgress, type Runner, type RunState, type StateStore } from "../src/lib/server/run-state";
+import { advanceRun, toProgress, toReport, type Runner, type RunState, type StateStore } from "../src/lib/server/run-state";
 
 const start = Date.parse("2026-12-29T00:00:00Z");
 const sha = "a".repeat(40);
@@ -46,6 +46,106 @@ function fixture() {
 }
 
 class SupportFixtureError extends Error {}
+
+describe("clean README replay", () => {
+  const diff = "frozen README edit";
+  const readmeEdit = { path: "README.md", original: "old", amended: "fixed" };
+  const usage = { model: "gpt-6.2-sol" as const, inputTokens: 100, outputTokens: 20, cachedInputTokens: 0, cacheWriteTokens: 0, costUsd: 0.0004 };
+
+  function repairFixture(verificationProfile: RuntimeProfile = profile) {
+    const base = fixture();
+    const diagnose = vi.fn(async () => ({
+      diagnosis: "The named script is missing.", certainty: "likely" as const, readmeDiff: diff, usage, usageIncomplete: false,
+    }));
+    const prepareVerification = vi.fn(async () => {
+      const prepared = await base.runner.prepare.getMockImplementation()!();
+      prepared.steps[1].command = "npm run check-setup";
+      return { ...prepared, readmeEdit };
+    });
+    Object.assign(base.runner, { diagnose, prepareVerification });
+    base.runner.provision.mockResolvedValueOnce({
+      location: { name: "baseline", sessionId: "session-1", expiresAt: new Date(start + 600_000).toISOString() }, profile,
+    }).mockResolvedValueOnce({
+      location: { name: "verification", sessionId: "session-2", expiresAt: new Date(start + 600_000).toISOString() },
+      profile: verificationProfile,
+    });
+    return { ...base, diagnose, prepareVerification };
+  }
+
+  const passed = { state: "PASSED" as const, exitCode: 0, httpStatus: null, truncated: false };
+  const lost = { state: "FAILED" as const, exitCode: 1, httpStatus: null, truncated: false };
+  async function failBaseline(test: ReturnType<typeof repairFixture>) {
+    const { tick, runner } = test;
+    runner.observe.mockResolvedValueOnce({ output: Buffer.from("baseline install\n"), result: passed })
+      .mockResolvedValueOnce({ output: Buffer.from("missing script\n"), result: lost });
+    for (let i = 0; i < 5; i++) await tick();
+  }
+
+  it("replays every step in order, separates logs by attempt, and publishes recorded cost only once", async () => {
+    const test = repairFixture();
+    const { tick, runner, state, diagnose, prepareVerification } = test;
+    await failBaseline(test);
+    expect(state().phase).toBe("DIAGNOSING");
+    expect(runner.stop).toHaveBeenCalledWith(expect.objectContaining({ sessionId: "session-1" }), expect.any(AbortSignal));
+    expect(toReport(state())).toBeNull();
+    await tick();
+    expect(state()).toMatchObject({ phase: "VERIFICATION", readmeDiff: diff, modelUsage: [usage] });
+    await tick();
+    expect(prepareVerification).toHaveBeenCalledWith(expect.objectContaining({ commitSha: sha, readmeDiff: diff }), expect.any(AbortSignal));
+    expect(runner.provision).toHaveBeenLastCalledWith(expect.any(String), expect.objectContaining({ sha, readmeEdit }), expect.any(AbortSignal), profile);
+    runner.observe.mockResolvedValueOnce({ output: Buffer.from("verification install\n"), result: passed })
+      .mockResolvedValueOnce({ output: Buffer.from("verification check\n"), result: passed });
+    for (let i = 0; i < 4; i++) await tick();
+    const report = toReport(state());
+    expect(report).toMatchObject({
+      verdict: "VERIFIED_FIX", certainty: "likely", readmeDiff: diff, modelUsage: [usage],
+      baseline: { status: "FAILED", commitSha: sha }, verification: { status: "PASSED", commitSha: sha },
+    });
+    expect(report?.output.filter(({ stepPosition }) => stepPosition === 1).map(({ attempt, text }) => [attempt, text])).toEqual([
+      ["BASELINE", "baseline install\n"], ["VERIFICATION", "verification install\n"],
+    ]);
+    expect(runner.start.mock.calls.slice(-2).map(call => call.slice(0, 2))).toEqual([
+      [expect.objectContaining({ sessionId: "session-2" }), expect.objectContaining({ position: 1 })],
+      [expect.objectContaining({ sessionId: "session-2" }), expect.objectContaining({ position: 2 })],
+    ]);
+    await tick();
+    expect(diagnose).toHaveBeenCalledOnce();
+  });
+
+  it("does not launch setup on a verification runtime that differs from the baseline", async () => {
+    const test = repairFixture({ ...profile, nodeVersion: "24.2.0" });
+    await failBaseline(test);
+    await test.tick();
+    await test.tick();
+    expect(toReport(test.state())).toMatchObject({ verdict: "UNVERIFIED", message: expect.stringContaining("runtime") });
+    expect(test.runner.start).toHaveBeenCalledTimes(2);
+    expect(test.runner.stop).toHaveBeenLastCalledWith(expect.objectContaining({ sessionId: "session-2" }), expect.any(AbortSignal));
+  });
+
+  it.each(["FAILED", "TIMED_OUT", "INCOMPLETE"] as const)("leaves a %s verification unverified", async (status) => {
+    const test = repairFixture();
+    await failBaseline(test);
+    await test.tick();
+    await test.tick();
+    await test.tick();
+    test.runner.observe.mockResolvedValueOnce({ output: Buffer.alloc(0), result: { ...lost, state: status } });
+    await test.tick();
+    expect(toReport(test.state())).toMatchObject({ verdict: "UNVERIFIED", verification: { status, steps: [{ status }, { status: "UNRUN" }] } });
+  });
+
+  it("keeps a lost model request unverified and never reissues it", async () => {
+    const test = repairFixture();
+    await failBaseline(test);
+    const save = test.store.save.getMockImplementation()!;
+    test.store.save.mockImplementationOnce(save).mockRejectedValueOnce(new Error("lost save"));
+    await expect(test.tick()).rejects.toThrow("lost save");
+    expect(test.state()).toMatchObject({ phase: "DIAGNOSING", diagnosisStarted: true, modelUsagePending: true });
+    await test.tick();
+    expect(toReport(test.state())).toMatchObject({ verdict: "UNVERIFIED", modelUsageIncomplete: true });
+    expect(test.diagnose).toHaveBeenCalledOnce();
+    expect(test.prepareVerification).not.toHaveBeenCalled();
+  });
+});
 
 describe("baseline orchestration with provider fakes", () => {
   it("runs each step in order, appends live output once and saves the baseline-only report", async () => {

@@ -5,11 +5,11 @@ Next.js on Vercel serves the UI and API, Supabase stores progress, and Vercel Sa
 ## From link to report
 
 1. Accept a public `https://github.com/owner/repo` URL. Validate the host and path, resolve the default branch to a full commit SHA and read the README and npm lockfile metadata at that SHA. Use only that revision for both attempts.
-2. Take the required commands in README order from fenced shell blocks in one linear Linux setup path. Keep each command’s README line span. `gpt-6-luna` classifies the blocks. Validate its selections against the pinned text and block ambiguous, interactive or credential-dependent flows. An empty plan or an unsupported required step ends the check as **Not supported here**.
+2. Take the required commands in README order from fenced shell blocks in one linear Linux setup path. Keep each command’s README line span. Use deterministic rules for recognized headings and supported shell. Ask `gpt-6-luna` once only if a structurally valid flow has shell fences under unrecognized headings. Luna can confirm the complete candidate flow. The parser retains every candidate command. An empty plan, unresolved ambiguity, unsupported shell, interactive flow or credential-dependent flow ends the check as **Not supported here**.
 3. Fetch the pinned snapshot through the server and stage it in a fresh Vercel Sandbox session for Run 1. Confine extraction to the checkout. The live page polls for progress and appends sanitized output. Run one step at a time in the shared workspace, preserving compound commands and documented working-directory changes. Mark a flow unsupported if its required shell state cannot be preserved. Stop at the first failure and mark later steps unrun. Exit zero passes an ordinary command. A passing baseline gets **Passed**.
-4. For a README failure, send `gpt-6.2-sol` the sanitized README and first failure evidence. Show the likely cause and uncertainty. When supported, validate and freeze one exact README-only diff. Require it to apply cleanly to the pinned README and preserve the required setup goals. Withhold the diff if it cannot be shared exactly or the required setup cannot be accounted for. A blocked network download is **Not supported here**. An uncertain cause stays uncertain.
+4. For a README failure, make one bounded `gpt-6.2-sol` request with the cleaned README, failed step and error, and script names from the pinned root `package.json`. Show the cause and certainty. Treat repository text and model output as untrusted. Freeze one exact README-only diff when the model is confident and the validator can account for the original setup. The validator accepts one correction to a missing npm check script with an unambiguous equivalent, or one missing prerequisite added immediately before the failed step. Any added script must already exist in the pinned `package.json`. Every other command remains in its original order, and an insertion keeps the failed command itself. Withhold the diff if the cause is uncertain, the exact patch cannot be shared, or any required step is removed, skipped, or weakened. A blocked network download is **Not supported here**.
 5. For Run 2, stage the same pinned commit in a second fresh sandbox with the identical runtime profile and apply the frozen diff. Extract the amended plan and replay from step one. Carry over zero files, caches or processes from Run 1. Publish **Verified fix** only when every required step in the full amended plan passes. Skipped, blocked, timed-out, incomplete or failed required steps leave the fix **Unverified**.
-6. Publish a read-only report with the pinned commit, runtime profile, both attempts in order, the first failure and error, the exact diff and the verdict. Show unavailable evidence and attempts explicitly. The report and its stored run output expire 30 days from creation. Five curated reports are permanent.
+6. Publish a read-only report with the pinned commit, runtime profile, both attempts in order, the first failure and error, the cause and certainty, the exact diff and the verdict. Save the input, cached input, cache write, and output token counts returned by OpenAI. Show the OpenAI cost calculated at standard rates and flag missing usage explicitly. The report and its stored run output expire 30 days from creation. Five curated reports are permanent.
 
 ## Pages
 
@@ -77,6 +77,16 @@ type Report = {
   baseline: Run | null
   verification: Run | null
   diagnosis: string | null
+  certainty?: 'likely' | 'uncertain' | null
+  modelUsage?: {
+    model: 'gpt-6-luna' | 'gpt-6.2-sol'
+    inputTokens: number
+    cachedInputTokens: number
+    cacheWriteTokens: number
+    outputTokens: number
+    costUsd: number
+  }[]
+  modelUsageIncomplete?: boolean
   readmeDiff: string | null
   output: OutputChunk[]
   verdict: 'PASSED' | 'VERIFIED_FIX' | 'UNVERIFIED' | 'NOT_SUPPORTED'
@@ -97,7 +107,7 @@ type RunProgress = {
 }
 ```
 
-Stage 3.4 uses deterministic selection for recognized setup headings and supported shell commands. Ambiguous workflows end as unsupported. It persists and displays the baseline evidence with diagnosis, diff and verification unavailable.
+Stage 3.5 routes both models through a server transport that takes an explicit API key. The request defaults to the server's `OPENAI_API_KEY`. The transport has no access to sandbox credentials or repository code execution. Persist each model request intent before dispatch so a lost reply cannot trigger a second paid call. Keep recorded usage for incomplete model replies.
 
 The report verdict summarizes the check. A baseline scope or network-policy block is `NOT_SUPPORTED`. An unevaluated or unsuccessful fix is `UNVERIFIED`. Keep specific timeout, cancellation, incomplete and blocked outcomes in the relevant `Run.status`, with the reason in the step or report message. If preparation ends before a run exists, the report message carries the reason.
 

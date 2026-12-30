@@ -21,7 +21,14 @@ type SetupStep = {
   readinessEndpoint: string | null;
 };
 
-type PreparedRepository = { sha: string; archive: Buffer; steps: SetupStep[] };
+export type PreparedRepository = {
+  sha: string;
+  archive: Buffer;
+  steps: SetupStep[];
+  allowUnlabeledSetup?: boolean;
+  readmeEdit?: { path: string; original: string; amended: string };
+};
+export type SetupClassifier = (readme: string) => Promise<boolean>;
 
 export function normalizePublicRepositoryUrl(input: string): string | null {
   const normalized = normalizeRepositoryUrl(input)?.toLowerCase();
@@ -70,7 +77,7 @@ const ignoredHeading = /^(?:usage examples?|(?:api|cli)(?: reference)?|(?:config
 const shellLanguage = /^(?:sh|bash|shell|zsh|shell-session|console|terminal)$/i;
 const outputLanguage = /^(?:output|log)$/i;
 
-function scanReadme(readme: string) {
+function scanReadme(readme: string, allowUnlabeledSetup: boolean) {
   const lines = readme.split(/\r\n?|\n/);
   if (lines.some(line => line.length > 8192)) throw new Error("The pinned README contains an overlong line.");
   const headings: { level: number; section: Section }[] = [];
@@ -114,13 +121,17 @@ function scanReadme(readme: string) {
     }
 
     const section = headings.at(-1)?.section ?? "unknown";
+    const applicable = section === "setup" || (allowUnlabeledSetup && section === "unknown");
     const opening = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(uncommented);
     const nested = /^(?:[ \t]{4,}|[ \t]*(?:>|[-+*][ \t]+|\d+[.)][ \t]+))[ \t]*(?:`{3,}|~{3,})/.test(uncommented);
-    if (section === "setup" && nested) throw new Error("An applicable README fence is nested in a list or quotation.");
+    if (nested && section === "unknown" && !allowUnlabeledSetup) {
+      throw new UnclearSetupError("The README contains a nested fence under an unrecognized heading.");
+    }
+    if (applicable && nested) throw new Error("An applicable README fence is nested in a list or quotation.");
     if (opening) {
       const [, marker, info] = opening;
       if (marker[0] === "`" && info.includes("`")) {
-        if (section === "setup") throw new Error("An applicable README fence has an invalid info string.");
+        if (applicable || section === "unknown") throw new Error("An applicable README fence has an invalid info string.");
         continue;
       }
       active = { marker, language: info.trim().split(/\s/, 1)[0], start: index + 1, section };
@@ -214,13 +225,15 @@ function analyzeCommand(tokens: string[], startingDirectory: string) {
   return { cwd: directories[0], install, readiness, commands };
 }
 
-function readSteps(readme: string): SetupStep[] {
-  const { fences, prose } = scanReadme(readme);
+class UnclearSetupError extends Error {}
+
+export function readSteps(readme: string, allowUnlabeledSetup = false): SetupStep[] {
+  const { fences, prose } = scanReadme(readme, allowUnlabeledSetup);
   const ambiguity = /\b(?:alternativ(?:e|ely|es)|choose|either|one of|or\s+(?:run|npm|yarn|pnpm|bun|use|install)|if\s+you\s+(?:prefer|use|are using))\b/i;
   const credentials = /\b(?:(?:api|access) key|access token|personal access token|credentials|password|sign in|log in)\b/i;
   const inlineRequiredCommand = /`(?:npm\s+(?:ci|install|i|run|start)\b|cd\s+[^`]+)[^`]*`/i;
   const unfencedCommand = /^\s*(?:\$\s+)?(?:npm|cd|npx|yarn|pnpm|bun)\s/;
-  if (prose.some(({ section, text }) => section === "setup" && (
+  if (prose.some(({ section, text }) => (section === "setup" || (allowUnlabeledSetup && section === "unknown")) && (
     ambiguity.test(text) || credentials.test(text) || inlineRequiredCommand.test(text) || unfencedCommand.test(text)
   ))) {
     throw new Error("README setup includes alternatives, credentials, or commands outside shell fences.");
@@ -234,7 +247,10 @@ function readSteps(readme: string): SetupStep[] {
     if (!fence.lines.some(line => line.trim()) || fence.section === "ignored" || outputLanguage.test(fence.language)) continue;
     const looksLikeShell = fence.lines.some(line => unfencedCommand.test(line));
     if (fence.section === "unknown" && !shellLanguage.test(fence.language) && !looksLikeShell) continue;
-    if (fence.section !== "setup" || !shellLanguage.test(fence.language)) {
+    if (fence.section === "unknown" && shellLanguage.test(fence.language) && !allowUnlabeledSetup) {
+      throw new UnclearSetupError("The README contains a shell fence under an unrecognized heading.");
+    }
+    if (!shellLanguage.test(fence.language) || (fence.section !== "setup" && !allowUnlabeledSetup)) {
       throw new Error("The README contains a fence whose role in the required setup is unclear.");
     }
 
@@ -279,7 +295,8 @@ function readSteps(readme: string): SetupStep[] {
   const final = steps.at(-1)!;
   if (final.kind === "HTTP_READINESS") {
     const previousEnd = steps.at(-2)?.readmeLines[1] ?? 0;
-    const candidates = prose.filter(({ line, section }) => section === "setup" && line > previousEnd)
+    const candidates = prose.filter(({ line, section }) =>
+      (section === "setup" || (allowUnlabeledSetup && section === "unknown")) && line > previousEnd)
       .flatMap(({ text }) => text.match(/http:\/\/[^\s`<>()\[\]"']+/g) ?? [])
       .map(endpoint => endpoint.replace(/[.,:]+$/, ""))
       .filter(endpoint => {
@@ -293,7 +310,9 @@ function readSteps(readme: string): SetupStep[] {
   return steps;
 }
 
-export async function prepareRepository(url: string, signal: AbortSignal, request = fetch): Promise<PreparedRepository> {
+export async function prepareRepository(
+  url: string, signal: AbortSignal, request = fetch, classify?: SetupClassifier,
+): Promise<PreparedRepository> {
   const repository = normalizePublicRepositoryUrl(url);
   if (!repository) throw new UnsupportedRepositoryError("Enter a public GitHub repository URL.");
   const path = new URL(repository).pathname;
@@ -361,13 +380,72 @@ export async function prepareRepository(url: string, signal: AbortSignal, reques
   const readme = await download(`${api}/readme?ref=${sha}`, "application/vnd.github.raw+json", readmeLimit,
     "The pinned README exceeds the supported size.", "The pinned commit has no README.", sha);
   let steps: SetupStep[];
+  let allowUnlabeledSetup = false;
   try {
-    steps = readSteps(new TextDecoder("utf-8", { fatal: true }).decode(readme));
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(readme);
+    try {
+      steps = readSteps(text);
+    } catch (error) {
+      if (!(error instanceof UnclearSetupError) || !classify) throw error;
+      // Validate every candidate and preserve all original safety checks before asking for classification.
+      steps = readSteps(text, true);
+      if (!await classify(text)) throw error;
+      allowUnlabeledSetup = true;
+    }
   } catch (error) {
     throw new UnsupportedRepositoryError(error instanceof TypeError ? "The pinned README must be UTF-8 text." : (error as Error).message, sha);
   }
 
   const archive = await download(`https://codeload.github.com${path}/tar.gz/${sha}`, "application/octet-stream", archiveLimit,
     "The pinned snapshot exceeds the supported download size.", undefined, sha);
-  return { sha, archive, steps };
+  return { sha, archive, steps, allowUnlabeledSetup };
+}
+
+export const rootReadmePath = /^readme(?:\.(?:md|markdown|txt))?$/i;
+
+async function pinnedFile(url: string, limit: number, signal: AbortSignal, request: typeof fetch, raw = false) {
+  const response = await request(url, {
+    redirect: "error", cache: "no-store", signal,
+    headers: { accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json" },
+  });
+  if (!response.ok) {
+    void response.body?.cancel().catch(() => undefined);
+    throw new Error("Pinned repository file unavailable.");
+  }
+  const bytes = await readBounded(response, limit, signal);
+  if (!bytes) throw new Error("Pinned repository file exceeds the supported size.");
+  return bytes;
+}
+
+function pinnedRepositoryPath(url: string, sha: string) {
+  const repository = normalizePublicRepositoryUrl(url);
+  if (!repository || !fullSha.test(sha)) throw new Error("Invalid pinned repository.");
+  return new URL(repository).pathname;
+}
+
+export async function fetchPinnedReadme(url: string, sha: string, signal: AbortSignal, request = fetch) {
+  const api = "https://api.github.com/repos" + pinnedRepositoryPath(url, sha);
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  const [readme, packageJson] = await Promise.all([
+    pinnedFile(`${api}/readme?ref=${sha}`, metadataLimit, signal, request),
+    pinnedFile(`${api}/contents/package.json?ref=${sha}`, metadataLimit, signal, request, true),
+  ]);
+  const file = object(JSON.parse(decoder.decode(readme)));
+  if (file?.type !== "file" || typeof file.path !== "string" || !rootReadmePath.test(file.path)
+      || file.encoding !== "base64" || typeof file.content !== "string") {
+    throw new Error("The pinned README is not a supported root file.");
+  }
+  const bytes = Buffer.from(file.content, "base64");
+  if (bytes.length > readmeLimit) throw new Error("The pinned README exceeds the supported size.");
+  const manifest = object(JSON.parse(decoder.decode(packageJson)));
+  if (!manifest) throw new Error("The pinned package.json is unavailable.");
+  const entries = Object.entries(object(manifest.scripts) ?? {});
+  if (entries.length > 256) throw new Error("The pinned package has too many scripts to diagnose.");
+  const scripts = Object.fromEntries(entries.filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  return { path: file.path, text: decoder.decode(bytes), scripts };
+}
+
+export async function fetchPinnedArchive(url: string, sha: string, signal: AbortSignal, request = fetch) {
+  const path = pinnedRepositoryPath(url, sha);
+  return pinnedFile(`https://codeload.github.com${path}/tar.gz/${sha}`, archiveLimit, signal, request);
 }

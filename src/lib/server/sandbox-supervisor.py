@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import pwd
+import re
 import selectors
 import shutil
 import signal
@@ -48,6 +49,18 @@ def stage():
             with target.open("xb") as destination, archive.extractfile(item) as source:
                 shutil.copyfileobj(source, destination)
             target.chmod(0o755 if item.mode & 0o111 else 0o644)
+    edit_file = CONTROL / "readme.json"
+    if edit_file.is_file():
+        edit = json.loads(edit_file.read_text(encoding="utf-8"))
+        if not re.fullmatch(r"readme(?:\.(?:md|markdown|txt))?", edit["path"], re.IGNORECASE | re.ASCII):
+            raise ValueError("Expected a supported root README")
+        readme = CHECKOUT / edit["path"]
+        original = edit["original"].encode("utf-8")
+        if not readme.is_file() or readme.is_symlink() or readme.stat().st_size != len(original):
+            raise ValueError("The staged README does not match the pinned source")
+        if readme.read_bytes() != original:
+            raise ValueError("The staged README does not match the pinned source")
+        readme.write_bytes(edit["amended"].encode("utf-8"))
     for path in CHECKOUT.rglob("*"):
         os.chown(path, account.pw_uid, account.pw_gid)
 

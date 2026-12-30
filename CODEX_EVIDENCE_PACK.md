@@ -35,7 +35,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Vercel Hosting and Vercel CLI | Publish the app and serve server routes | 3.3 Build | Codex created and linked the project. The participant approved device sign-in. | Hobby, free within plan limits. | Vercel builds on deployment and serves requests. |
 | Supabase and Supabase CLI | Store runs and reports, apply migrations | 3.3 Build | The participant signed in and confirmed the plan. Codex created the project and applied the Stage 3.4 migrations. | Free plan. | Supabase Cron sweeps expired records every minute. |
 | Vercel Sandbox | Run public README setup in disposable sessions | 3.4 Build | The participant chose the provider. Codex proved the runner and integrated it. | Hobby, free within included usage. | Live run requests advance the setup and the session has a fixed expiry. |
-| OpenAI API | Planned README classification and failure diagnosis | 1 Understand for selection. Application integration pending. | The participant personally added $5 credit. | Paid. | No application calls yet. |
+| OpenAI API | Classify unclear README setup and diagnose the first failure | 1 Understand for selection. 3.5 Build for integration and access probes. | The participant personally added $5 credit and approved two local access probes. | Paid by token usage. | One Luna call when step rules need classification and one Sol call after a qualifying baseline failure. The participant approved production configuration and live demo checks. |
 
 ## Lifecycle stages
 
@@ -220,3 +220,29 @@ This closeout snapshot includes MistClone chats started after 01:00 IST on 24 De
 - Git pushed the approved fixes. Context7 supplied the deployment command reference, the Vercel MCP confirmed the existing project, and the Vercel CLI built and aliased the production site. The built-in browser `mcp__cua_repl.js` discovered a production rendering error after submitting the passing demo.
 - The follow-up used `gpt-6.2-sol` medium without subagents. Context7 supplied the Next.js rendering options. Both dynamic page families now render on request. [Stage notes](docs/stages/03.md#stage-34-production-rendering-fix), [task ledger](docs/evidence/ledger.md#stage-34-production-rendering-fix).
 - All 87 tests, lint, typecheck, production build and Git whitespace checks passed. A local production server returned 200 for the saved examples and 404 for unknown run and report URLs. On production, the passing demo completed both steps. The broken demo passed install, reproduced the missing script and left its last step unrun. The browser retry had hit the hourly quota, so the broken demo completed through the public API from a disposable Vercel smoke-test client. [Passing demo report](https://mistclone.vercel.app/reports/ad36ddd3-4f5f-484f-b870-6483f65b644a), [broken demo report](https://mistclone.vercel.app/reports/f891c48a-0217-4ba2-b8e7-db0ca9ab96a8).
+
+### Stage 3.5 README fix and second run
+
+- **Participant request.** Diagnose the first failure once, propose an exact README-only edit, and replay from step one in a new sandbox with the same pinned commit and runtime. Report the cause, certainty, diff, both runs, and measured model usage. The participant approved one added prerequisite when its script is present in the pinned manifest, while retaining every original required step.
+- The broken demo and hosted schema were updated with approval. The code and PostgreSQL checks accepted an exact replacement and one added prerequisite, and rejected removed or skipped steps. The participant approved the production key, deployment and Stage 3.5 demo submissions. The diagnosis checklist stays open until the live broken demo verifies the fix. [Stage notes](docs/stages/03.md#stage-35-readme-fix-and-second-run), [ledger](docs/evidence/ledger.md#stage-35-readme-fix-and-second-run).
+
+| Codex role | Model | Effort | Tokens recorded |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | Medium at intake, then high | 10,241,640 |
+| General agent named builder | `gpt-6.2-sol` | High | 2,439,894 |
+| General agent named reviewer | `gpt-6.3-astra` | Medium | 1,081,043 |
+| Automatic approval review | `codex-auto-review` | Low | 287,984 |
+
+These are cumulative snapshots from local Codex logs before the evidence update. They include cached input and exclude the application API usage below.
+
+### Stage 3.5 OpenAI usage and cost
+
+Probe token counts came from the actual Responses API. USD amounts use standard rates for the returned uncached input and output tokens. The account invoice was outside the scope of the check. [GPT-6 Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6.2 Sol rates](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+
+| Check | Model | Calls | Input tokens | Cached input | Cache writes | Output tokens | Cost (USD) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local access probe | `gpt-6-luna` | 1 | 17 | 0 | 0 | 5 | $0.0000042 |
+| Local access probe | `gpt-6.2-sol` | 1 | 17 | 0 | 0 | 5 | $0.0000840 |
+| Probe total | | 2 | 34 | 0 | 0 | 10 | $0.0000882 |
+| Passing demo on Stage 3.5 | Pending | | | | | | Pending |
+| Broken demo on Stage 3.5 | Pending | | | | | | Pending |

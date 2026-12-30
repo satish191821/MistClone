@@ -38,12 +38,15 @@ async function runRoot(session: Session, cmd: string, args: string[], signal: Ab
 }
 
 export async function provisionSandbox(
-  name: string, prepared: Prepared, signal: AbortSignal,
+  name: string, prepared: Prepared, signal: AbortSignal, previousProfile?: RuntimeProfile,
 ): Promise<{ location: SandboxLocation; profile: RuntimeProfile }> {
+  if (previousProfile && !/@sha256:[a-f0-9]{64}$/.test(previousProfile.imageRevision)) {
+    throw new Error("The baseline image digest is unavailable.");
+  }
   const expiresAt = new Date(Date.now() + sandboxBudgetMs).toISOString();
   const sandbox = await Sandbox.create({
     name,
-    image: managedImage,
+    image: previousProfile?.imageRevision ?? managedImage,
     persistent: false,
     ports: [],
     resources: { vcpus: 1 },
@@ -63,16 +66,19 @@ export async function provisionSandbox(
   try {
     const supervisorSource = await readFile(join(process.cwd(), "src/lib/server/sandbox-supervisor.py"));
     const plan = Buffer.from(JSON.stringify(prepared.steps));
+    const edit = prepared.readmeEdit;
     await session.writeFiles([
       { path: "mistclone-supervisor.py", content: supervisorSource },
       { path: "mistclone-plan.json", content: plan },
       { path: "mistclone-source.tar.gz", content: prepared.archive },
+      ...(edit ? [{ path: "mistclone-readme.json", content: Buffer.from(JSON.stringify(edit)) }] : []),
     ], { signal });
     await runRoot(session, "install", ["-d", "-m", "0700", control], signal);
     for (const [file, destination] of [
       ["mistclone-supervisor.py", "supervisor.py"],
       ["mistclone-plan.json", "plan.json"],
       ["mistclone-source.tar.gz", "source.tar.gz"],
+      ...(edit ? [["mistclone-readme.json", "readme.json"]] : []),
     ]) {
       await runRoot(session, "install", ["-m", "0600", file, control + "/" + destination], signal);
     }
@@ -92,7 +98,7 @@ export async function provisionSandbox(
         imageRevision: sandbox.image ?? managedImage,
         nodeVersion: nodeVersion.replace(/^v/, ""),
         npmVersion,
-        vcpus: 1,
+        vcpus: sandbox.vcpus ?? 1,
         memoryMiB: sandbox.memory ?? 2048,
         limitsId: "v1-stage-3.4",
         networkPolicyId: "npm-registry-only-v1",

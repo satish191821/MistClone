@@ -26,8 +26,9 @@ export function sanitizeText(text: string) {
 
 export function appendOutput(
   existing: StoredOutput[], position: number, output: Buffer, terminal: boolean, truncated: boolean,
+  attempt: OutputChunk["attempt"] = "BASELINE",
 ): StoredOutput[] {
-  const previous = existing.findLast(({ stepPosition }) => stepPosition === position)?.sourceEnd ?? 0;
+  const previous = existing.findLast(chunk => chunk.attempt === attempt && chunk.stepPosition === position)?.sourceEnd ?? 0;
   const boundary = terminal && !truncated ? output.length : output.lastIndexOf(10) + 1;
   const end = terminal ? output.length : boundary;
   if (end <= previous) return existing;
@@ -39,7 +40,7 @@ export function appendOutput(
   const text = prefix.split("\n").slice(previousLines).join("\n") + suffix;
   return [...existing, {
     cursor: (existing.at(-1)?.cursor ?? 0) + 1,
-    attempt: "BASELINE",
+    attempt,
     stepPosition: position,
     text,
     sourceStart: previous,

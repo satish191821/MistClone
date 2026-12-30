@@ -44,6 +44,15 @@ export type OutputChunk = {
   text: string
 }
 
+export type ModelUsage = {
+  model: 'gpt-6-luna' | 'gpt-6.2-sol'
+  inputTokens: number
+  cachedInputTokens: number
+  cacheWriteTokens: number
+  outputTokens: number
+  costUsd: number
+}
+
 export type Report = {
   slug: string
   repositoryUrl: string
@@ -51,6 +60,9 @@ export type Report = {
   baseline: Run | null
   verification: Run | null
   diagnosis: string | null
+  certainty?: 'likely' | 'uncertain' | null
+  modelUsage?: ModelUsage[]
+  modelUsageIncomplete?: boolean
   readmeDiff: string | null
   output: OutputChunk[]
   verdict: 'PASSED' | 'VERIFIED_FIX' | 'UNVERIFIED' | 'NOT_SUPPORTED'

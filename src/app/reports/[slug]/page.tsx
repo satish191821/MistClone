@@ -18,6 +18,8 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
   }
   if (!report) notFound();
   const profile = report.baseline?.profile ?? report.verification?.profile;
+  const modelUsage = report.modelUsage ?? [];
+  const modelCost = modelUsage.reduce((total, usage) => total + usage.costUsd, 0);
 
   return (
     <div className="detail-page report-page">
@@ -36,11 +38,24 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
         {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample <span aria-hidden="true">→</span></Link>}
       </section>
       {profile && <Runtime profile={profile} />}
+      {!sample && (report.modelUsage || report.modelUsageIncomplete) && (
+        <section className="run-summary" aria-label="OpenAI usage">
+          <div>
+            <strong>{report.modelUsageIncomplete && !modelUsage.length
+              ? "OpenAI usage unavailable"
+              : `OpenAI cost ${modelCost === 0 ? "$0.00" : "$" + modelCost.toFixed(9).replace(/0+$/, "")}`}</strong>
+            {modelUsage.map((usage, index) => <p key={index}>{usage.model} · {usage.inputTokens.toLocaleString("en-US")} input tokens · {usage.outputTokens.toLocaleString("en-US")} output tokens</p>)}
+            {report.modelUsageIncomplete && modelUsage.length > 0 && <p>Usage was unavailable for another request. The shown cost covers recorded usage.</p>}
+            {modelUsage.length > 0 && <p>Calculated from reported tokens at OpenAI standard rates.</p>}
+          </div>
+        </section>
+      )}
       <div className="report-comparison">
         {report.baseline ? <Attempt run={report.baseline} output={report.output} /> : <p className="empty-attempt">Run 1 · Baseline unavailable</p>}
         <section className="patch-panel" aria-labelledby="diff-title">
           {report.readmeDiff && <p className="eyebrow"><span className="highlight-key" /> Proposed edit</p>}
           <h2 id="diff-title">README diff</h2>
+          {report.certainty && <p>Diagnosis certainty · {report.certainty === "likely" ? "Likely" : "Uncertain"}</p>}
           {report.diagnosis && <p>{report.diagnosis}</p>}
           {report.readmeDiff ? (
             <pre className="unified-diff" tabIndex={0} aria-label="Exact README diff"><code>{report.readmeDiff.split("\n").map((line, index, lines) => (

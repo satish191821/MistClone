@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  fetchPinnedArchive,
+  fetchPinnedReadme,
   normalizePublicRepositoryUrl,
   prepareRepository,
   UnsupportedRepositoryError,
@@ -141,6 +143,25 @@ describe("public repository intake", () => {
 });
 
 describe("ordered setup plan", () => {
+  it("only calls the classifier for an unclear valid flow and keeps every eligible shell command", async () => {
+    const classify = vi.fn(async () => true);
+    const readme = code("npm ci", "npm test");
+    const signal = AbortSignal.timeout(1000);
+    await prepareRepository(repository, signal, github(readme), classify);
+    expect(classify).not.toHaveBeenCalled();
+    const unlabeled = readme.replace("Quick Start", "First steps");
+    const result = await prepareRepository(repository, signal, github(unlabeled), classify);
+    expect(classify).toHaveBeenCalledExactlyOnceWith(unlabeled);
+    expect(result.allowUnlabeledSetup).toBe(true);
+    expect(result.steps.map(step => step.command)).toEqual(["npm ci", "npm test"]);
+  });
+
+  it("rejects required-looking nested setup before the fallback model can omit it", async () => {
+    const classify = vi.fn(async () => true);
+    const readme = code("npm ci").replace("Quick Start", "First steps") + "\n> ```bash\n> npm test\n> ```";
+    await expect(prepareRepository(repository, AbortSignal.timeout(1000), github(readme), classify)).rejects.toThrow("nested");
+    expect(classify).not.toHaveBeenCalled();
+  });
   it("keeps exact multiline shell commands, README spans and documented working directories", async () => {
     const readme = [
       "# Example",                    // 1
@@ -210,4 +231,23 @@ describe("ordered setup plan", () => {
     });
     expect(request).toHaveBeenCalledTimes(4);
   });
+});
+
+it("reloads only pinned README, package metadata and archive when planning verification", async () => {
+  const readme = code("npm ci", "npm run check-setup");
+  const request = github(readme, {
+    [`${api}/readme?ref=${sha}`]: () => Response.json({
+      type: "file", path: "README.md", encoding: "base64", content: Buffer.from(readme).toString("base64"),
+    }),
+    [`${api}/contents/package.json?ref=${sha}`]: () => Response.json({ scripts: { "check-setup": "node --check setup.js" } }),
+  });
+  const signal = AbortSignal.timeout(1000);
+  expect(await fetchPinnedReadme(repository, sha, signal, request)).toEqual({
+    path: "README.md", text: readme, scripts: { "check-setup": "node --check setup.js" },
+  });
+  expect(await fetchPinnedArchive(repository, sha, signal, request)).toEqual(archive);
+  expect(request.mock.calls.map(([url]) => url)).toEqual([
+    `${api}/readme?ref=${sha}`, `${api}/contents/package.json?ref=${sha}`,
+    `https://codeload.github.com/owner/project/tar.gz/${sha}`,
+  ]);
 });

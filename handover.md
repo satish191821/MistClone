@@ -31,7 +31,9 @@ Stage 3.3 linked the `mistclone` Vercel Hobby project, created the `mistclone` S
 
 Stage 3.4 selected Vercel Sandbox and lowered the site-wide limit to 15 checks per rolling day. Real Run 1, the redaction and evidence fixes, and the production rendering fix are live. Both demo reports show the expected outcomes. [Stage 3.4 notes](docs/stages/03.md#stage-34-real-run-1), [production checks](docs/stages/03.md#stage-34-production-rendering-fix), [passing demo](https://mistclone.vercel.app/reports/ad36ddd3-4f5f-484f-b870-6483f65b644a), [broken demo](https://mistclone.vercel.app/reports/f891c48a-0217-4ba2-b8e7-db0ca9ab96a8).
 
-Run `npm run dev` to exercise live baseline checks locally. Local and deployed server credentials stay private. Vercel authentication for the proof used the existing CLI session and did not pull environment files. The [design](docs/design.md) defines the workflow, API, data, quotas, and build order. Diagnosis and the clean verification replay are subsequent Build work. The clean run of MistClone's own README belongs to Stage 4.
+Stage 3.5 implements OpenAI diagnosis, an exact README replacement or prerequisite insertion, fresh replay with the baseline image digest and settings, and a shareable report with model usage. Both local model probes passed. The updated broken demo and Supabase migration are published. The participant approved the sensitive production key, deployment and both live demos. The diagnosis checklist stays open until the live broken demo verifies the fix. Stop for participant input if a live admission limit is reached. [Stage 3.5 notes](docs/stages/03.md#stage-35-readme-fix-and-second-run).
+
+Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 
