@@ -224,7 +224,7 @@ This closeout snapshot includes MistClone chats started after 01:00 IST on 24 De
 ### Stage 3.5 README fix and second run
 
 - **Participant request.** Diagnose the first failure once, propose an exact README-only edit, and replay from step one in a new sandbox with the same pinned commit and runtime. Report the cause, certainty, diff, both runs, and measured model usage. The participant approved one added prerequisite when its script is present in the pinned manifest, while retaining every original required step.
-- The broken demo and hosted schema were updated with approval. The code and PostgreSQL checks accepted an exact replacement and one added prerequisite, and rejected removed or skipped steps. The participant approved the production key, deployment and Stage 3.5 demo submissions. The diagnosis checklist stays open until the live broken demo verifies the fix. [Stage notes](docs/stages/03.md#stage-35-readme-fix-and-second-run), [ledger](docs/evidence/ledger.md#stage-35-readme-fix-and-second-run).
+- The broken demo and hosted schema were updated with approval. The code and PostgreSQL checks accepted an exact replacement and one added prerequisite, and rejected removed or skipped steps. The participant approved the production key, deployment and Stage 3.5 demo submissions. The live broken demo verified the fix and completed checklist items 3–5. [Stage notes](docs/stages/03.md#stage-35-readme-fix-and-second-run), [ledger](docs/evidence/ledger.md#stage-35-readme-fix-and-second-run).
 
 | Codex role | Model | Effort | Tokens recorded |
 | --- | --- | --- | ---: |
@@ -237,12 +237,19 @@ These are cumulative snapshots from local Codex logs before the evidence update.
 
 ### Stage 3.5 OpenAI usage and cost
 
-Probe token counts came from the actual Responses API. USD amounts use standard rates for the returned uncached input and output tokens. The account invoice was outside the scope of the check. [GPT-6 Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6.2 Sol rates](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+Probe token counts came from the Responses API. Production token counts came from MistClone's saved reports. USD amounts use standard rates for the recorded token usage. The account invoice was outside the scope of the check. [GPT-6 Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6.2 Sol rates](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
 
 | Check | Model | Calls | Input tokens | Cached input | Cache writes | Output tokens | Cost (USD) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Local access probe | `gpt-6-luna` | 1 | 17 | 0 | 0 | 5 | $0.0000042 |
 | Local access probe | `gpt-6.2-sol` | 1 | 17 | 0 | 0 | 5 | $0.0000840 |
 | Probe total | | 2 | 34 | 0 | 0 | 10 | $0.0000882 |
-| Passing demo on Stage 3.5 | Pending | | | | | | Pending |
-| Broken demo on Stage 3.5 | Pending | | | | | | Pending |
+| Initial passing demo submission, blocked by hourly limit | None | 0 | 0 | 0 | 0 | 0 | $0.00 |
+| [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf) | `gpt-6.2-sol` | 1 | 632 | 0 | 0 | 88 | $0.002144 |
+| [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d) | None | 0 | 0 | 0 | 0 | 0 | $0.00 |
+| **Total, all Stage 3.5 calls** | | **3** | **666** | **0** | **0** | **98** | **$0.0022322** |
+
+### Stage 3.5 production rollout
+
+- The participant approved the commit, push, sensitive Vercel key, production deployment and demo checks. The corrected agent record identifies the two prior general agents by launch name. The main chat used `gpt-6.2-sol` high and no further subagents. The available Codex log snapshot reached 20,537,760 cumulative tokens for the main chat, including the build turn.
+- Git pushed the approved build commit. The Vercel CLI received the approved key via Node's standard-input pipe, stored it as a sensitive Production variable, built an archive of the committed app files and aliased the Ready deployment. The built-in browser submitted the passing demo. The site reported the hourly visitor limit and supplied a retry time of 11:52 a.m. local time on 30 December 2026. The submission was rejected before any OpenAI call. After the reset, the browser ran the broken demo first, then the passing demo. The broken report showed Verified fix and matched commit and runtime across both runs. The passing report showed Passed with zero model calls. Codex checked both public report payloads for exact usage and cost, then checked off items 3–5. [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf), [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d). [Commit](https://github.com/satish191821/MistClone/commit/b9fae27), [stage notes](docs/stages/03.md#stage-35-production-rollout).
