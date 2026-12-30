@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sampleReports } from "../../../lib/sample-reports";
 import { LiveRun } from "./live-run";
@@ -12,22 +11,12 @@ export default async function RunPage({ params }: { params: Promise<{ runKey: st
   const { runKey } = await params;
   const report = sampleReports.find((sample) => sample.slug === runKey);
   if (report) {
-    return (
-      <div className="detail-page">
-        <Link className="back-link" href="/">← New check</Link>
-        <LiveRun report={report} />
-      </div>
-    );
+    return <LiveRun report={report} />;
   }
 
   const { readRunProgress } = await import("../../../lib/server/run-service");
   const initial = await readRunProgress(runKey);
   if (!initial) notFound();
 
-  return (
-    <div className="detail-page">
-      <Link className="back-link" href="/">← New check</Link>
-      <RealRun key={runKey} runKey={runKey} initial={initial} />
-    </div>
-  );
+  return <RealRun key={runKey} runKey={runKey} initial={initial} />;
 }

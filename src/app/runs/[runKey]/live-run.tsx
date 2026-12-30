@@ -2,46 +2,55 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CheckTimeline } from "../../check-timeline";
 import { playbackLength, sampleProgress } from "../../../lib/playback";
-import { repositoryName, verdictLabels } from "../../../lib/presentation";
+import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { Report } from "../../../lib/types";
+import { CheckWorkspace } from "./check-workspace";
 
 export function LiveRun({ report }: { report: Report }) {
-  const [completed, setCompleted] = useState(0);
+  const [frame, setFrame] = useState(0);
   const [cancelled, setCancelled] = useState(false);
-  const progress = sampleProgress(report, completed, cancelled);
+  const baselineSteps = playbackLength({ ...report, verification: null });
+  const hasDiagnosis = Boolean(report.diagnosis && report.verification);
+  const diagnosisFrame = hasDiagnosis && frame === baselineSteps + 1;
+  const completed = Math.max(0, frame - 1 - Number(hasDiagnosis && frame > baselineSteps + 1));
+  let progress = sampleProgress(report, completed, cancelled);
+  if (frame === 0 && !cancelled) {
+    progress = {
+      ...progress,
+      phase: "PREPARING",
+      baseline: progress.baseline && {
+        ...progress.baseline,
+        status: "QUEUED",
+        startedAt: null,
+        steps: progress.baseline.steps.map((step) => ({ ...step, status: "PENDING" })),
+      },
+      verification: null,
+      verdict: null,
+      reportUrl: null,
+    };
+  } else if (diagnosisFrame) {
+    progress = { ...progress, phase: "DIAGNOSING", verification: null, diagnosis: null, readmeDiff: null };
+  }
   const active = !cancelled && progress.phase !== "COMPLETE";
-  const total = playbackLength(report);
-  const status = cancelled ? "Cancelled" : active
-    ? progress.phase === "VERIFICATION" ? "Replaying the second try" : "Replaying the first try"
-    : verdictLabels[report.verdict];
 
   useEffect(() => {
     if (!active) return;
-    const timer = window.setTimeout(() => setCompleted(completed + 1), 1050);
+    const timer = window.setTimeout(() => setFrame((previous) => previous + 1), diagnosisFrame ? 2100 : 1500);
     return () => window.clearTimeout(timer);
-  }, [active, completed]);
+  }, [active, diagnosisFrame, frame]);
 
   return (
-    <>
-      <header className="detail-heading">
-        <p className="eyebrow">SAMPLE RUN · SAVED EVIDENCE</p>
-        <h1>{repositoryName(progress.repositoryUrl)}</h1>
-      </header>
-      <div className="run-summary">
-        <div>
-          <strong role="status">{status}</strong>
-          <p>{completed} of {total} sample steps replayed</p>
-        </div>
-        {active && <button className="button secondary" type="button" onClick={() => setCancelled(true)}>Cancel replay</button>}
-        {cancelled && <button className="button secondary" type="button" onClick={() => {
-          setCompleted(0);
-          setCancelled(false);
-        }}>Restart replay</button>}
-        {progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>View report <span aria-hidden="true">→</span></Link>}
-      </div>
-      <CheckTimeline evidence={progress} sample />
-    </>
+    <CheckWorkspace
+      progress={progress}
+      sample
+      stopped={cancelled}
+      finishedLabel={progress.phase === "COMPLETE" ? report.verdict === "VERIFIED_FIX" && recordedVerifiedFix(report) ? "Fixed and tested" : "Replay complete" : undefined}
+      action={active
+        ? <button className="button secondary" type="button" onClick={() => setCancelled(true)}>Stop check</button>
+        : cancelled
+          ? <button className="button secondary" type="button" onClick={() => { setFrame(0); setCancelled(false); }}>Restart replay</button>
+          : progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>See the result</Link>}
+    />
   );
 }

@@ -16,7 +16,7 @@ export function CopyReadmeLine({ line }: { line: string }) {
 
   return (
     <div className="readme-fix-actions">
-      <button type="button" className="button primary" onClick={copyLine}>Copy new line</button>
+      <button type="button" className="button primary" onClick={copyLine}>Copy line</button>
       <span className="readme-fix-feedback" role="status">{message}</span>
     </div>
   );

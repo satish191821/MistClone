@@ -2,19 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CheckTimeline } from "../../check-timeline";
-import { checkMessage, repositoryName, statusLabel, verdictLabels } from "../../../lib/presentation";
+import { CheckWorkspace } from "./check-workspace";
+import { checkMessage, statusLabel, verdictLabels } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 
 const pollInterval = 2000;
 
 function runStatus(progress: RunProgress) {
-  if (progress.phase === "PREPARING") return "Preparing check";
-  if (progress.phase === "BASELINE") return "First try running";
-  if (progress.phase === "DIAGNOSING") return "Reviewing the failure";
-  if (progress.phase === "VERIFICATION") return "Second try running";
   if (progress.verdict === "NOT_SUPPORTED") return verdictLabels.NOT_SUPPORTED;
+  if (progress.verdict === "VERIFIED_FIX") return "Fixed and tested";
   const attempt = progress.verification ?? progress.baseline;
   if (attempt && attempt.status !== "PASSED") return statusLabel(attempt.status);
   return progress.verdict ? verdictLabels[progress.verdict] : "Check complete";
@@ -107,28 +104,23 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
     );
   }
 
+  const verified = !active && progress.verdict === "VERIFIED_FIX" && !successEvidenceMissing;
+
   return (
-    <>
-      <header className="detail-heading">
-        <p className="eyebrow">SETUP CHECK</p>
-        <h1>{repositoryName(progress.repositoryUrl)}</h1>
-      </header>
-      <section className="run-summary" aria-label="Run status">
-        <div>
-          <strong role="status">{runStatus(progress)}</strong>
-          {successEvidenceMissing ? <p>Some setup evidence is unavailable. Open the report to see what was saved.</p>
-            : progress.message && <p>{checkMessage(progress.message)}</p>}
-          {!active && progress.verdict === "UNVERIFIED" && <p>We couldn’t prove a fix. Open the report to see what happened and what to try next.</p>}
-          {!active && progress.verdict === "NOT_SUPPORTED" && <p><Link href="/support">See which setups MistClone can check.</Link></p>}
-          {active && <p>Keep this page open so MistClone can start each step.</p>}
-          {active && reconnecting && <p role="status">MistClone lost contact with the check. Keep this page open while it tries to reconnect.</p>}
-          {active && cancelState === "requested" && <p role="status">Cancellation requested.</p>}
-          {active && cancelState === "failed" && <p role="alert">MistClone couldn’t confirm the check stopped. Select Cancel check again to retry.</p>}
-        </div>
-        {active && <button className="button secondary" type="button" onClick={cancel} disabled={cancelState === "pending" || cancelState === "requested"}>{cancelState === "pending" ? "Requesting cancellation…" : "Cancel check"}</button>}
-        {progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>View report <span aria-hidden="true">→</span></Link>}
-      </section>
-      <CheckTimeline evidence={progress} showResultReason={false} />
-    </>
+    <CheckWorkspace
+      progress={progress}
+      finishedLabel={!active ? successEvidenceMissing ? "Check complete" : runStatus(progress) : undefined}
+      action={active
+        ? <button className="button secondary" type="button" onClick={cancel} disabled={cancelState === "pending" || cancelState === "requested"}>{cancelState === "pending" ? "Stopping…" : "Stop check"}</button>
+        : progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>See the result</Link>}
+      notice={<>
+        {successEvidenceMissing ? <p className="check-banner">Some setup evidence is unavailable. Open the report to see what was saved.</p>
+          : !verified && progress.message && <p className="check-banner">{checkMessage(progress.message)}</p>}
+        {!active && progress.verdict === "NOT_SUPPORTED" && <p className="check-banner"><Link href="/support">See which setups MistClone can check.</Link></p>}
+        {active && reconnecting && <p className="check-banner" role="status">Reconnecting. Keep this page open while MistClone tries again.</p>}
+        {active && cancelState === "requested" && <p className="check-banner" role="status">Cancellation requested.</p>}
+        {active && cancelState === "failed" && <p className="check-banner" role="alert">MistClone couldn’t confirm the check stopped. Select Stop check again to retry.</p>}
+      </>}
+    />
   );
 }

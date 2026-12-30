@@ -1,9 +1,13 @@
 import Link from "next/link";
-import { checkMessage } from "../../../lib/presentation";
+import { attemptLabel, durationLabel, lineRange, setupLog } from "../../../lib/check-display";
+import { sampleElapsedMs } from "../../../lib/playback";
+import { checkMessage, repositoryName } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { Report, Run, Step } from "../../../lib/types";
 import { CommandText } from "../../command-text";
-import { VerdictMark } from "../../evidence";
+import { CheckTimeline } from "../../check-timeline";
+import { SetupLog } from "../../setup-log";
+import { SetupProof } from "../../setup-proof";
 import { VerifiedFix } from "./verified-fix";
 
 function firstProblem(run: Run | null) {
@@ -49,9 +53,9 @@ function FixNotProved({ report }: { report: Report }) {
       )}
       <p>
         <strong>What to try next.</strong>{" "}
-        {problem ? <>Review the second try in the <a href="#check-timeline-title">timeline</a> and address that problem before changing the README.</>
+        {problem ? <>Review the second try under <strong>Technical details</strong> and address that problem before changing the README.</>
           : report.baseline?.status === "FAILED"
-            ? <>Review the first try in the <a href="#check-timeline-title">timeline</a> before changing the README.</>
+            ? <>Review the first try under <strong>Technical details</strong> before changing the README.</>
             : <>Review the recorded reason, then <Link href="/">start a new check</Link> to try the setup again.</>}
       </p>
     </>
@@ -68,47 +72,89 @@ export function ReportSummary({ report, sample }: { report: Report; sample: bool
   const showReportReason = message && message !== checkMessage(firstFailure?.message)
     && (verdict !== "UNVERIFIED" || message !== checkMessage(firstProblem(verification)?.message));
 
+  const name = repositoryName(report.repositoryUrl);
+  const title = checkedFix ? "Fixed and tested." : firstTryPassed ? "Works as written."
+    : verified || verdict === "PASSED" ? "Evidence unavailable." : verdict === "NOT_SUPPORTED" ? "Setup not supported." : "Couldn’t prove a fix.";
+  const emphasis = title.slice(title.lastIndexOf(" ") + 1);
+  const elapsedMs = sample ? sampleElapsedMs(report) : report.elapsedMs;
+  const entries = setupLog(report);
+  const usage = report.modelUsage ?? [];
+  const cost = usage.reduce((sum, entry) => sum + entry.costUsd, 0);
+  const costLabel = usage.length || (report.modelUsage && !report.modelUsageIncomplete)
+    ? `$${cost === 0 ? "0.00" : Number(cost.toPrecision(3)).toString()}${report.modelUsageIncomplete ? " (partial)" : ""}`
+    : report.modelUsageIncomplete ? "Incomplete" : "Unavailable";
+
   return (
-    <section className="report-summary" aria-labelledby="report-summary-title">
-      <div className="report-summary-heading">
-        <h2 id="report-summary-title">Setup summary</h2>
-        <VerdictMark verdict={verdict} />
+    <article className="setup-page report-page" aria-labelledby="result-title">
+      <header className="result-heading">
+        <p className="result-repository">{name}{sample && " · Sample report"}</p>
+        <h1 id="result-title">{title.slice(0, -emphasis.length)}<span>{emphasis}</span></h1>
+        <div className="result-intro">
+          {checkedFix && firstFailure ? (
+            <>
+              <p>The setup broke on <strong>README line {lineRange(firstFailure.readmeLines)}</strong>. {checkMessage(firstFailure.message)}</p>
+              <p>We {checkedFix.kind === "insert" ? "added one line" : "changed that line"} and ran everything again from the start. <strong>It works now.</strong></p>
+            </>
+          ) : firstTryPassed ? (
+            <>
+              <p>The README setup worked as written. Every required step passed in a clean environment. No README change was needed.</p>
+              {baseline.steps.some((step) => step.kind === "HTTP_READINESS" && step.httpStatus === 404) && (
+                <p>The server responded with HTTP 404. This check counts responses below 500 as a pass.</p>
+              )}
+            </>
+          ) : (
+            <>
+              {(verified || verdict === "PASSED") && <p>Some evidence is unavailable. Open Technical details to see what was saved.</p>}
+              {verdict === "NOT_SUPPORTED" && <p>MistClone could not check this README setup.</p>}
+              {verdict === "UNVERIFIED" && !firstFailure && <p>The setup check did not finish. We could not prove a fix.</p>}
+              {firstFailure && verdict !== "PASSED" ? <p><strong>First try.</strong> <StepProblem step={firstFailure} /></p>
+                : baseline && verdict !== "PASSED" && <p>No README failure was recorded.</p>}
+              {verdict !== "VERIFIED_FIX" && verdict !== "PASSED" && showReportReason && <p>{message}</p>}
+              {verdict === "UNVERIFIED" && <FixNotProved report={report} />}
+              {verdict === "NOT_SUPPORTED" && <p>Review the <Link href="/support">setup MistClone can check</Link>.</p>}
+            </>
+          )}
+        </div>
+      </header>
+      <div className="result-grid">
+        <div className="result-evidence">
+          {checkedFix && <VerifiedFix edit={checkedFix} repositoryUrl={report.repositoryUrl} sample={sample} />}
+          {!!(baseline?.steps.length || verification?.steps.length) && (
+            <section className="setup-card result-proof" aria-labelledby="result-proof-title">
+              <header className="setup-panel-heading">
+                <h2 id="result-proof-title">The proof</h2>
+                <span>{checkedFix ? "Same version, two separate sandboxes" : verification ? "First and second try" : "First try"}</span>
+              </header>
+              <SetupProof baseline={baseline} verification={verification} />
+            </section>
+          )}
+          <details className="setup-disclosure"><summary>Full log</summary><SetupLog entries={entries} /></details>
+          <details className="setup-disclosure" id="result-technical-details">
+            <summary>Technical details</summary>
+            <CheckTimeline evidence={{ ...report, elapsedMs }} sample={sample} showResultReason={false} />
+          </details>
+        </div>
+        <aside className="result-aside" aria-label="Result at a glance">
+          <dl className="setup-card result-totals">
+            <div><dt>First try</dt><dd>{attemptLabel(baseline)}</dd></div>
+            <div><dt>Second try</dt><dd>{attemptLabel(verification)}</dd></div>
+            <div><dt>Time</dt><dd>{durationLabel(elapsedMs)}</dd></div>
+            <div><dt>AI cost</dt><dd>{costLabel}</dd></div>
+          </dl>
+          <section className="setup-card" aria-labelledby="report-share-title">
+            <header className="setup-panel-heading"><h2 id="report-share-title">When you share it</h2></header>
+            <div className="report-share">
+              <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>
+              <p className="report-share-title">{title.slice(0, -1)}</p>
+              <p>{name.split("/").at(-1)}</p>
+              {checkedFix && <p>README line {checkedFix.line} {checkedFix.kind === "insert" ? "added" : "changed"}</p>}
+              {(checkedFix || firstTryPassed) && <p>{attemptLabel(checkedFix ? verification : baseline)}</p>}
+            </div>
+          </section>
+          <Link className="button secondary" href="/">Check another README</Link>
+          {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample</Link>}
+        </aside>
       </div>
-      <div className="report-summary-details">
-        {verdict === "PASSED" && (
-          <>
-            <p className="report-summary-lead">{firstTryPassed ? "The README setup worked as written." : "The saved result is a pass, but the full first try is unavailable."}</p>
-            {firstTryPassed && <p>Every required setup step passed on the first try in a clean environment. No README change was needed.</p>}
-            {baseline?.steps.some((step) => step.kind === "HTTP_READINESS" && step.status === "PASSED" && step.httpStatus === 404) && (
-              <p>The server responded with HTTP 404. This check counts responses below 500 as a pass.</p>
-            )}
-          </>
-        )}
-        {verdict !== "PASSED" && (
-          <>
-            <p className="report-summary-lead">
-              {checkedFix ? "The README setup failed as written. It passed with one README change."
-                : verified ? "The saved result is a verified fix. Some evidence is unavailable."
-                  : verdict === "NOT_SUPPORTED" ? "MistClone could not check this README setup."
-                    : firstFailure?.status === "FAILED" ? "The README setup did not pass. We could not prove a fix."
-                      : "The setup check did not finish. We could not prove a fix."}
-            </p>
-            {firstFailure ? <p><strong>First try.</strong> <StepProblem step={firstFailure} /></p>
-              : baseline && <p><strong>First try.</strong> No README failure was recorded.</p>}
-            {!verified && showReportReason && <p>{message}</p>}
-            {checkedFix && (
-              <p><strong>Second try.</strong> We applied the exact README change to the same version and ran the setup again from the start in a fresh environment with the same settings. Every required step passed.</p>
-            )}
-            {verified && !checkedFix && <p>The saved evidence does not show the exact change and a complete passing second try on the same version and settings. Review the <a href="#check-timeline-title">timeline</a> for the available evidence.</p>}
-            {verdict === "UNVERIFIED" && <FixNotProved report={report} />}
-            {verdict === "NOT_SUPPORTED" && (
-              <p><strong>What to try next.</strong> Review the <Link href="/support">setup MistClone can check</Link>. There is no verified README change for this report.</p>
-            )}
-          </>
-        )}
-      </div>
-      {checkedFix && <VerifiedFix edit={checkedFix} repositoryUrl={report.repositoryUrl} sample={sample} />}
-      {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample <span aria-hidden="true">→</span></Link>}
-    </section>
+    </article>
   );
 }

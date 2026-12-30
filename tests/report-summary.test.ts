@@ -17,25 +17,27 @@ function renderSummary(report: Report, sample = false) {
   return renderToStaticMarkup(createElement(ReportSummary, { report, sample }));
 }
 
-describe("saved report setup summary", () => {
-  it("shows the failure location and all three instructions before the sample timeline", async () => {
+describe("saved report", () => {
+  it("leads with the verified outcome and keeps the proof and fix instructions above collapsed logs and details", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
-    expect(html).toContain("The README setup failed as written. It passed with one README change.");
-    expect(html).toContain("failed on README line 11");
-    expect(html).toContain("The project has no compile script.");
-    expect(html).toContain("Every required step passed.");
-    expect(html).toMatch(/How to apply the fix[\s\S]*Copy the new line[\s\S]*Open the README on GitHub[\s\S]*Replace the old line and save[\s\S]*id="check-timeline-title"/);
-    expect(html).toContain("Real reports link to the README on GitHub.");
+    expect(html).toMatch(/<h1 id="result-title">Fixed and <span>tested\.<\/span><\/h1>/);
+    expect(html).toContain("The setup broke on <strong>README line 11</strong>");
+    expect(html).toContain("Missing script: compile");
+    expect(html).toContain("ran everything again from the start");
+    expect(html).toMatch(/Change this one line.*?Copy the new line.*?Open README\.md and replace line 11.*?original line matches.*?The proof.*?Same version, two separate sandboxes/);
+    expect(html).toMatch(/The proof.*?aria-label="First try failed".*?aria-label="Second try passed".*?<details class="setup-disclosure"><summary>Full log<\/summary>/);
+    expect(html).toContain('<details class="setup-disclosure" id="result-technical-details"><summary>Technical details</summary>');
+    expect(html).toContain("Replay sample");
     expect(html).not.toContain("github.com/sample-labs/verified-setup");
-    expect(html).not.toContain("Edit README on GitHub");
+    expect(html).not.toContain("Open on GitHub");
   });
 
   it("links the real verified report to the current README and copies the added line", () => {
     const html = renderSummary({ ...verified, repositoryUrl: "https://github.com/owner/repository" });
     expect(html).toContain('href="https://github.com/owner/repository#readme" target="_blank" rel="noopener noreferrer"');
-    expect(html).toContain("GitHub shows the current README.");
-    expect(html).toContain("Copy new line");
-    expect(html.match(/class="readme-fix-line"><code>(.*?)<\/code>/)?.[1].replace(/<[^>]*>/g, "")).toBe("npm run build");
+    expect(html).toContain(">Copy line</button>");
+    expect(html).toContain('<code class="readme-fix-line">npm run build</code>');
+    expect(html).toContain('<span aria-label="Remove">−</span><code>npm run compile</code>');
   });
 
   it.each([
@@ -59,17 +61,18 @@ describe("saved report setup summary", () => {
       },
       readmeDiff: "--- a/README.md\n+++ b/README.md\n" + hunk,
     });
-    expect(html).toContain("Insert the new line and save.");
-    expect(html).toContain("Add the copied line directly above");
-    expect(html).toContain("at line 11 of <code>README.md</code>. Keep the existing line.");
-    expect(html.match(/class="readme-fix-line"><code>(.*?)<\/code>/)?.[1].replace(/<[^>]*>/g, "")).toBe("npm run generate-client");
-    expect(html).not.toContain("Replace the old line");
+    expect(html).toContain("Add this one line");
+    expect(html).toContain("insert it above line 11");
+    expect(html).toContain("Check for <code>npm run build</code>, keep that line, then save.");
+    expect(html).toContain('<code class="readme-fix-line">npm run generate-client</code>');
+    expect(html).not.toContain('aria-label="Remove"');
+    expect(html).toMatch(/class="proof-added"><td>11<\/td>.*?generate-client<\/code>.*?aria-label="Second try passed".*?11 → 12/);
   });
 
-  it("points to the timeline when the saved patch cannot be reconciled with the failure", () => {
+  it("points to technical details when the saved patch cannot be reconciled with the failure", () => {
     const html = renderSummary({ ...verified, readmeDiff: verified.readmeDiff?.replace("-10,3 +10,3", "-11,3 +11,3") ?? null });
     expect(html).toContain("Some evidence is unavailable.");
-    expect(html).not.toContain("Copy new line");
+    expect(html).not.toContain(">Copy line</button>");
   });
 
   it("discloses missing or incomplete second-try evidence without showing the correction", () => {
@@ -80,7 +83,7 @@ describe("saved report setup summary", () => {
       const html = renderSummary({ ...verified, verification });
       expect(html).toContain("Some evidence is unavailable.");
       expect(html).not.toContain("Every required step passed.");
-      expect(html).not.toContain("Copy new line");
+      expect(html).not.toContain(">Copy line</button>");
     }
   });
 
@@ -96,8 +99,8 @@ describe("saved report setup summary", () => {
     expect(readPublishedReport).toHaveBeenCalledWith(slug);
     expect(html).toContain("Some evidence is unavailable.");
     expect(html).not.toContain("Every required step passed");
-    expect(html).not.toContain("Copy new line");
-    expect(html).not.toContain("Open README on GitHub");
+    expect(html).not.toContain(">Copy line</button>");
+    expect(html).not.toContain("Open on GitHub");
   });
 
   it("requires a recorded baseline failure, matching profiles and the exact change", () => {
@@ -115,7 +118,7 @@ describe("saved report setup summary", () => {
       const html = renderSummary({ ...verified, ...evidence });
       expect(html).toContain("Some evidence is unavailable.");
       expect(html).not.toContain("Every required step passed.");
-      expect(html).not.toContain("Copy new line");
+      expect(html).not.toContain(">Copy line</button>");
     }
   });
 
@@ -129,22 +132,22 @@ describe("saved report setup summary", () => {
   it("qualifies a saved pass with missing readiness evidence", () => {
     const healthy = sampleReports.find(({ slug }) => slug === "readiness-404")!;
     const html = renderSummary({ ...healthy, baseline: null });
-    expect(html).toContain("The saved result is a pass, but the full first try is unavailable.");
+    expect(html).toContain("Some evidence is unavailable.");
     expect(html).not.toContain("The README setup worked as written.");
-    expect(html).not.toContain("HTTP 404");
+    expect(html.slice(0, html.indexOf("</header>"))).not.toContain("HTTP 404");
   });
 
   it("says why a proposed change remains unverified and what to try next", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "unverified-setup")!);
-    expect(html).toContain("We could not prove a fix.");
+    expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("The build still has a TypeScript error.");
     expect(html).toContain("Review the second try");
-    expect(html).not.toContain("Open README on GitHub");
+    expect(html).not.toContain("Open on GitHub");
   });
 
   it("identifies an unavailable fix and shows the failure span", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "no-http-response")!);
-    expect(html).toContain("We could not prove a fix.");
+    expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("failed on README lines 12–16");
     expect(html).toContain("A tested README change is unavailable.");
     expect(html).toContain("Review the first try");
