@@ -47,6 +47,8 @@ Stage 3.10 removes leading blank lines from displayed logs. The home form links 
 
 Stage 3.11 adds six named check stages with log jumps and summaries from saved evidence. The bundled broken demo is labeled “Replay of a real check,” and the log displays times in the visitor's time zone. [Stage 3.11 notes](docs/stages/03.md#stage-311-check-progress-and-local-time).
 
+Stage 3.12 turns those stages into a walkthrough. The evidence pane follows live progress until the visitor picks a step. Back, Next and arrow keys navigate the stages, and the log scrolls to the end when the run finishes. [Stage 3.12 notes](docs/stages/03.md#stage-312-check-walkthrough).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

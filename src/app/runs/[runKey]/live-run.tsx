@@ -10,6 +10,7 @@ import { CheckWorkspace } from "./check-workspace";
 export function LiveRun({ report, realReplay }: { report: Report; realReplay: boolean }) {
   const [frame, setFrame] = useState(0);
   const [cancelled, setCancelled] = useState(false);
+  const [replay, setReplay] = useState(0);
   const baselineSteps = playbackLength({ ...report, verification: null });
   const hasDiagnosis = Boolean(report.diagnosis && report.verification);
   const diagnosisFrame = hasDiagnosis && frame === baselineSteps + 2;
@@ -38,6 +39,7 @@ export function LiveRun({ report, realReplay }: { report: Report; realReplay: bo
 
   return (
     <CheckWorkspace
+      key={replay}
       progress={progress}
       sample
       realReplay={realReplay}
@@ -46,7 +48,7 @@ export function LiveRun({ report, realReplay }: { report: Report; realReplay: bo
       action={active
         ? <button className="button secondary" type="button" onClick={() => setCancelled(true)}>Stop check</button>
         : cancelled
-          ? <button className="button secondary" type="button" onClick={() => { setFrame(0); setCancelled(false); }}>Restart replay</button>
+          ? <button className="button secondary" type="button" onClick={() => { setFrame(0); setCancelled(false); setReplay((version) => version + 1); }}>Restart replay</button>
           : progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>See the result</Link>}
     />
   );

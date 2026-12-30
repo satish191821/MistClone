@@ -21,11 +21,18 @@ function TerminalText({ text }: { text: string }) {
   });
 }
 
-export function SetupLog({ entries, live = false, active = false }: { entries: LogEntry[]; live?: boolean; active?: boolean }) {
+export function SetupLog({ entries, live = false, active = false, autoFollow = true, stageId }: {
+  entries: LogEntry[];
+  live?: boolean;
+  active?: boolean;
+  autoFollow?: boolean;
+  stageId?: string;
+}) {
   const [feedback, setFeedback] = useState("");
   const [clock, setClock] = useState<Intl.DateTimeFormat>();
   const viewport = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
+  const previousView = useRef<{ active: boolean; autoFollow: boolean; stageId?: string } | null>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -38,8 +45,13 @@ export function SetupLog({ entries, live = false, active = false }: { entries: L
 
   useEffect(() => {
     const panel = viewport.current;
-    if (live && panel && follow.current) panel.scrollTop = panel.scrollHeight;
-  }, [entries, live]);
+    const previous = previousView.current;
+    previousView.current = { active, autoFollow, stageId };
+    if (!live || !panel) return;
+    const finished = !active && (previous === null || previous.active);
+    const resume = !previous?.autoFollow || previous.stageId !== stageId;
+    if (finished || (active && autoFollow && (resume || follow.current))) panel.scrollTop = panel.scrollHeight;
+  }, [entries, live, active, autoFollow, stageId]);
 
   async function copy() {
     const text = entries.map((entry) => [logClockTime(entry.time, clock), entry.text].filter(Boolean).join("  ")).join("\n");

@@ -37,12 +37,39 @@ function RecordedTime({ value }: { value: string | null | undefined }) {
   return <time dateTime={iso}>{iso.replace("T", " ").replace("Z", " UTC")}</time>;
 }
 
-function TechnicalDetails({ children }: { children: ReactNode }) {
+export function TechnicalDetails({ children }: { children: ReactNode }) {
   return <details className="timeline-details"><summary>Technical details</summary>{children}</details>;
 }
 
 function tryLabel(run: Run) {
   return run.attempt === "BASELINE" ? "First try" : "Second try";
+}
+
+export function RunTechnicalFacts({ run }: { run: Run }) {
+  return (
+    <>
+      <div className="timeline-facts">
+        {run.startedAt && <span>Started <RecordedTime value={run.startedAt} /></span>}
+        {run.finishedAt ? <span>Finished <RecordedTime value={run.finishedAt} /></span>
+          : run.status === "RUNNING" && <span>Still running</span>}
+      </div>
+      <Runtime profile={run.profile} />
+    </>
+  );
+}
+
+export function StepTechnicalFacts({ step }: { step: Step }) {
+  return (
+    <div className="timeline-facts">
+      {step.startedAt && <span>{step.status === "STARTING" ? "Launch requested" : "Started"} <RecordedTime value={step.startedAt} /></span>}
+      {step.status === "STARTING" && <span>Waiting for launch confirmation</span>}
+      {step.finishedAt && <span>Finished <RecordedTime value={step.finishedAt} /></span>}
+      {step.exitCode !== null && <span>Exit code {step.exitCode}</span>}
+      {step.httpStatus !== null && <span>HTTP {step.httpStatus}</span>}
+      {step.readinessEndpoint && <code>{step.readinessEndpoint}</code>}
+      {step.outputTruncated && <span>Output truncated</span>}
+    </div>
+  );
 }
 
 function readmeLines(step: Step) {
@@ -100,21 +127,7 @@ function StepEntry({ step, run, output, sampleReplay, fixVerified }: { step: Ste
       {message && <p className="timeline-message">{message}</p>}
       {hasTechnicalDetails && (
         <TechnicalDetails>
-          <div className="timeline-facts">
-            {step.status === "STARTING" ? (
-              <>
-                <span>Launch requested <RecordedTime value={step.startedAt} /></span>
-                <span>Waiting for launch confirmation</span>
-              </>
-            ) : step.status !== "UNRUN" && (
-              <>
-                <span>Started <RecordedTime value={step.startedAt} /></span>
-                {!stillRunning && <span>Finished <RecordedTime value={step.finishedAt} /></span>}
-              </>
-            )}
-            {step.exitCode !== null && <span>Exit code {step.exitCode}</span>}
-            {step.readinessEndpoint && <code>{step.readinessEndpoint}</code>}
-          </div>
+          <StepTechnicalFacts step={step} />
           {originalMessage && <p className="timeline-message"><strong>Recorded message.</strong> {originalMessage}</p>}
           {(log || step.outputTruncated) && <p className="timeline-message">Terminal output{step.outputTruncated ? " (truncated)" : ""}</p>}
           {log && <pre className="terminal-output" tabIndex={0} aria-label={`Terminal output for step ${step.position}`}>{log}</pre>}
@@ -136,11 +149,7 @@ function AttemptEntries({ run, output, sampleReplay, fixVerified = false }: { ru
           tone={run.status === "RUNNING" ? "running" : undefined}>
           <div className="timeline-facts"><span>{statusLabel(run.status)}</span></div>
           <TechnicalDetails>
-            <div className="timeline-facts">
-              <span>Started <RecordedTime value={run.startedAt} /></span>
-              {run.status !== "RUNNING" || run.finishedAt ? <span>Finished <RecordedTime value={run.finishedAt} /></span> : <span>Still running</span>}
-            </div>
-            <Runtime profile={run.profile} />
+            <RunTechnicalFacts run={run} />
           </TechnicalDetails>
         </Entry>
       )}
@@ -167,7 +176,7 @@ function elapsedLabel(milliseconds: number | null | undefined) {
   return minutes ? `${minutes}m ${seconds % 60}s` : `${seconds}s`;
 }
 
-function CheckTotals({ evidence, sample, originalMessage }: { evidence: Evidence; sample: boolean; originalMessage: string | null }) {
+export function CheckTotals({ evidence, sample, originalMessage }: { evidence: Evidence; sample: boolean; originalMessage: string | null }) {
   const usage = evidence.modelUsage ?? [];
   const sum = usage.reduce((total, entry) => total + entry.costUsd, 0);
   const cost = sum === 0 ? "$0.00" : `$${sum.toFixed(9).replace(/0+$/, "")}`;

@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { checkHeading, checkStages, durationLabel, lineRange, setupLog } from "../../../lib/check-display";
-import { checkMessage, repositoryName } from "../../../lib/presentation";
+import { checkHeading, checkStages, durationLabel, failureReason, firstFailure, lineRange, setupLog } from "../../../lib/check-display";
+import { repositoryName } from "../../../lib/presentation";
 import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 import { SetupLog } from "../../setup-log";
-import { SetupProof } from "../../setup-proof";
+import { CheckStepEvidence } from "./check-step-evidence";
 import "./check-workspace.css";
 
-function jumpToLog(id: string) {
+function jumpToLog(id: string, focus = false) {
   const target = document.getElementById(`log-${id}`);
-  if (target) {
-    target.scrollIntoView({ block: "nearest" });
-    target.focus({ preventScroll: true });
+  const panel = target?.closest(".setup-log-output");
+  if (target && panel) {
+    panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8;
+    if (focus) target.focus({ preventScroll: true });
   }
 }
 
@@ -28,6 +29,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
 }) {
   const { baseline, verification, phase, createdAt } = progress;
   const [liveElapsed, setLiveElapsed] = useState<number | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   useEffect(() => {
     if (sample || stopped || phase === "COMPLETE" || !createdAt) return;
     const startedAt = Date.parse(createdAt);
@@ -36,60 +38,92 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
   }, [createdAt, phase, sample, stopped]);
   const active = !stopped && phase !== "COMPLETE";
   const elapsed = phase === "COMPLETE" ? progress.elapsedMs : liveElapsed;
-  const steps = baseline?.steps ?? [];
-  const failed = steps.find(({ position }) => position === baseline?.firstFailurePosition);
-  const verified = phase === "COMPLETE" && progress.verdict === "VERIFIED_FIX" && recordedVerifiedFix(progress);
-  const planStart = steps[0]?.readmeLines[0];
-  const planEnd = steps.at(-1)?.readmeLines[1];
+  const failureRun = firstFailure(verification) ? verification : baseline;
+  const failed = firstFailure(failureRun);
+  const verified = phase === "COMPLETE" && progress.verdict === "VERIFIED_FIX" ? recordedVerifiedFix(progress) : null;
   const title = finishedLabel ?? checkHeading(progress, stopped);
+  const repository = repositoryName(progress.repositoryUrl);
+  const replayLabel = realReplay ? "Replay of a real check" : sample ? "Sample replay" : active ? "Keep this page open while the check runs" : null;
+  const elapsedLabel = elapsed != null && Number.isFinite(elapsed) && elapsed >= 0 ? durationLabel(elapsed) : null;
   const stages = checkStages(progress, stopped);
-  const current = stages.find(({ status }) => status === "Running")
+  const automatic = stages.find(({ status }) => status === "Running")
     ?? stages.find(({ id, status }) => id === "report" && status === "Done")
-    ?? stages.findLast(({ status }) => status === "Failed");
+    ?? stages.findLast(({ status }) => status === "Failed")
+    ?? stages[0];
+  const available = stages.filter(({ status }) => status !== "Waiting");
+  const manual = available.find(({ id }) => id === picked);
+  const current = manual ?? automatic;
+  const currentIndex = available.indexOf(current);
+  const previous = available[currentIndex - 1]?.id;
+  const next = available[currentIndex + 1]?.id;
   const entries = setupLog(progress, stages);
+
+  function pickStage(id: string) {
+    setPicked(id);
+    jumpToLog(id);
+  }
+
+  useEffect(() => {
+    function onArrow(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      const step = event.key === "ArrowLeft" ? previous : event.key === "ArrowRight" ? next : undefined;
+      if (!step) return;
+      event.preventDefault();
+      pickStage(step);
+    }
+    window.addEventListener("keydown", onArrow);
+    return () => window.removeEventListener("keydown", onArrow);
+  }, [previous, next]);
 
   return (
     <div className="setup-page check-workspace">
       <header className="check-heading">
         <div>
-          <p>{repositoryName(progress.repositoryUrl)}{realReplay ? " · Replay of a real check" : sample ? " · Sample replay" : active && " · Keep this page open while the check runs"}{elapsed != null && Number.isFinite(elapsed) && elapsed >= 0 && ` · ${durationLabel(elapsed)}`}</p>
+          <p className="check-repository">
+            <span className="check-repository-name" title={repository}>{repository}</span>
+            {replayLabel && <span>{replayLabel}</span>}
+            {elapsedLabel && <span>{elapsedLabel}</span>}
+          </p>
           <h1><span role="status">{title}</span></h1>
         </div>
         {action}
       </header>
       <nav aria-label="Check steps">
         <ol className="check-track" role="list">
-          {stages.map(({ id, name, status }) => (
+          {stages.map(({ id, name, status }, index) => (
             <li key={id}>
-              <button type="button" data-status={status} aria-current={current?.id === id ? "step" : undefined}
-                disabled={status === "Waiting"} onClick={() => jumpToLog(id)}>
+              {index > 0 && <span className="check-track-arrow" aria-hidden="true">→</span>}
+              <button type="button" data-status={status} aria-current={current.id === id ? "step" : undefined}
+                disabled={status === "Waiting"} onClick={() => pickStage(id)}>
                 <strong>{name}</strong><span>{status}</span>
               </button>
             </li>
           ))}
         </ol>
-        {current && <p className="check-stage-detail" role="status">{current.detail}</p>}
       </nav>
       {notice}
-      {verified ? (
-        <p className="check-banner check-banner-pass"><strong>Fix tested.</strong> One {verified.kind === "insert" ? "added" : "changed"} line, and all {verification?.steps.length} steps passed from the start.</p>
-      ) : failed?.status === "FAILED" && (
+      {failed && failureRun && (!verified || current.id === "sandbox-1" || current.id === "ai-fix") && (
         <p className="check-banner check-banner-fail">
-          <strong>Problem found on README line {lineRange(failed.readmeLines)}.</strong>{" "}
-          {checkMessage(failed.message)}
+          <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed.</strong>{" "}
+          {failureReason(failed, failureRun, progress.output)}
         </p>
       )}
       <div className="check-panels setup-card">
         <section className="check-plan" aria-labelledby="setup-plan-title">
           <header className="setup-panel-heading">
-            <h2 id="setup-plan-title">{verified ? verified.file : sample ? "README.md" : "README"}</h2>
-            {planStart !== undefined && <span>{planStart === planEnd ? `Line ${planStart}` : `Lines ${planStart} to ${planEnd}`}</span>}
+            <h2 id="setup-plan-title" aria-live="polite">{current.name}</h2>
+            <div className="check-walk-controls">
+              <button type="button" aria-keyshortcuts="ArrowLeft" disabled={!previous} onClick={() => previous && pickStage(previous)}>Back</button>
+              <button type="button" aria-keyshortcuts="ArrowRight" disabled={!next} onClick={() => next && pickStage(next)}>Next</button>
+              {active && manual && <button type="button" onClick={() => setPicked(null)}>Follow check</button>}
+            </div>
           </header>
-          <SetupProof baseline={baseline} verification={verification} waiting={active} onStep={jumpToLog} />
-          {phase === "DIAGNOSING" && <p className="setup-empty">Looking for a fix{failed ? ` for line ${lineRange(failed.readmeLines)}` : ""}…</p>}
-          {verified && <p className="check-proof-label">✓ Verified fix</p>}
+          <CheckStepEvidence key={current.id} stage={current} progress={progress} sample={sample} active={active}
+            verified={verified} onLog={(id) => jumpToLog(id, true)} />
         </section>
-        <SetupLog entries={entries} live active={active} />
+        <SetupLog entries={entries} live active={active} autoFollow={!manual} stageId={current.id} />
       </div>
     </div>
   );

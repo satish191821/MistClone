@@ -1,5 +1,5 @@
 import type { Run, Step } from "../lib/types";
-import { lineRange, stepText } from "../lib/check-display";
+import { lineRange, stepSeconds, stepText } from "../lib/check-display";
 import { statusLabel } from "../lib/presentation";
 import { CommandText } from "./command-text";
 
@@ -49,18 +49,22 @@ function Mark({ step, attempt, onStep }: {
     : <span className={className} role="img" aria-label={label}>{marks[step.status]}</span>;
 }
 
-export function SetupProof({ baseline, verification, waiting = false, onStep }: {
+export function SetupProof({ baseline, verification, waiting = false, onStep, view = "compare" }: {
   baseline: Run | null;
   verification: Run | null;
   waiting?: boolean;
   onStep?: (id: string) => void;
+  view?: "compare" | "plan" | "attempt";
 }) {
   const rows = proofRows(baseline?.steps ?? [], verification?.steps ?? []);
   if (!rows.length) return <p className="setup-empty">{waiting ? "Waiting for README setup steps." : "No README setup steps were recorded."}</p>;
 
   return (
     <table className="setup-proof" aria-label="README setup steps">
-      <thead><tr><th scope="col">Line</th><th scope="col">Setup step</th><th scope="col">1st try</th>{verification && <th scope="col">2nd try</th>}</tr></thead>
+      <thead><tr><th scope="col">Line</th><th scope="col">Setup step</th>
+        {view === "compare" && <><th scope="col">1st try</th>{verification && <th scope="col">2nd try</th>}</>}
+        {view === "attempt" && <><th scope="col">Result</th><th scope="col">Seconds</th></>}
+      </tr></thead>
       <tbody>
         {rows.map(({ first, second, replaced }) => {
           const step = (first ?? second)!;
@@ -68,14 +72,15 @@ export function SetupProof({ baseline, verification, waiting = false, onStep }: 
           const replayLine = second && lineRange(second.readmeLines);
           const location = originalLine && replayLine && originalLine !== replayLine
             ? <span title="First try → second try">{originalLine} → {replayLine}</span> : originalLine ?? replayLine;
-          const tone = first?.status === "FAILED" ? "proof-failed" : !first ? "proof-added" : "";
+          const tone = view === "plan" ? "" : first?.status === "FAILED" ? "proof-failed" : !first ? "proof-added" : "";
           const className = replaced ? `${tone} proof-removed`.trim() : tone;
           return (
             <tr className={className} key={`${first?.position ?? ""}:${second?.position ?? ""}`}>
               <td>{location}</td>
               <th scope="row"><code><CommandText command={stepText(step)} /></code></th>
-              <td><Mark step={first} attempt="BASELINE" onStep={onStep} /></td>
-              {verification && <td><Mark step={second} attempt="VERIFICATION" onStep={onStep} /></td>}
+              {view !== "plan" && <td><Mark step={first} attempt={baseline?.attempt ?? "BASELINE"} onStep={onStep} /></td>}
+              {view === "compare" && verification && <td><Mark step={second} attempt="VERIFICATION" onStep={onStep} /></td>}
+              {view === "attempt" && <td>{stepSeconds(step) ?? "–"}</td>}
             </tr>
           );
         })}

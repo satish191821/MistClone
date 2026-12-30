@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { logClockTime, SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
+import { CheckStepEvidence } from "../src/app/runs/[runKey]/check-step-evidence";
 import { checkStages, setupLog } from "../src/lib/check-display";
 import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
@@ -11,6 +12,37 @@ import { sampleReports } from "../src/lib/sample-reports";
 const example = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
 describe("check and result evidence", () => {
+  it("shows the recorded failure, diagnosis, edit, and usage in the AI walkthrough", () => {
+    const progress = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
+    const html = renderToStaticMarkup(createElement(CheckStepEvidence, {
+      stage: checkStages(progress)[3], progress, sample: true, active: false, verified: null, onLog: () => {},
+    }));
+    expect(html).toContain("Error on README line 9");
+    expect(html).toContain("npm could not find the verify-setup script.");
+    expect(html).toContain(brokenReadmeReport.diagnosis);
+    expect(html).toContain("Changed line 9 in README.md");
+    expect(html).toContain("<ins><code>npm run check-setup</code></ins>");
+    expect(html).toContain("632 input + 88 output tokens, est. $0.002144");
+    expect(html).toContain('<details class="timeline-details"><summary>Technical details</summary>');
+    expect(html).not.toContain("<table");
+  });
+
+  it("shows the chosen sandbox's own commands, elapsed seconds, and closed technical evidence", () => {
+    const progress = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
+    const markup = (index: number) => renderToStaticMarkup(createElement(CheckStepEvidence, {
+      stage: checkStages(progress)[index], progress, sample: true, active: false, verified: null, onLog: () => {},
+    }));
+    const original = markup(2);
+    expect(original).toContain("Seconds");
+    expect(original).toContain("<td>7.38</td>");
+    expect(original).toContain('aria-label="First try failed"');
+    expect(original).toContain('aria-label="First try not reached"');
+    expect(original).toContain('<details class="timeline-details"><summary>Technical details</summary>');
+    expect(original).toContain("Exit code 1");
+    expect(original).not.toContain("check-setup");
+    expect(markup(4)).toContain('aria-label="Second try passed"');
+    expect(markup(4)).toContain("check-setup");
+  });
   it("routes saved replay facts to their stages without filling in missing evidence", () => {
     const progress = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
     const stages = checkStages(progress);

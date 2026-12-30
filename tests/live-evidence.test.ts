@@ -4,9 +4,11 @@ import { describe, expect, it, vi } from "vitest";
 import { GET as getReport } from "../src/app/api/reports/[slug]/route";
 import ReportPage, { dynamic as reportRendering } from "../src/app/reports/[slug]/page";
 import { CheckWorkspace } from "../src/app/runs/[runKey]/check-workspace";
+import { CheckStepEvidence } from "../src/app/runs/[runKey]/check-step-evidence";
 import RunPage, { dynamic as runRendering } from "../src/app/runs/[runKey]/page";
 import { RealRun } from "../src/app/runs/[runKey]/real-run";
 import { brokenReadmeReport } from "../src/lib/broken-readme-report";
+import { checkStages } from "../src/lib/check-display";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
 import type { Report, RunProgress } from "../src/lib/types";
@@ -93,7 +95,10 @@ describe("live run evidence", () => {
     expect(html).toContain("owner/new-project");
     expect(liveStatus(html)).toBe("First try");
     expect(html).toContain("Stop check");
-    expect(html).toMatch(/class="check-panels setup-card"><section .*?>.*?>README<\/h2>.*?<\/section><section .*?>.*?>Live log<\/h2>/);
+    expect(html).toMatch(/class="check-panels setup-card"><section .*?>.*?>Sandbox 1<\/h2>.*?<\/section><section .*?>.*?>Live log<\/h2>/);
+    expect(html.match(/class="check-track-arrow"/g)).toHaveLength(5);
+    expect(html).toContain('aria-keyshortcuts="ArrowLeft">Back');
+    expect(html).toContain('aria-keyshortcuts="ArrowRight" disabled="">Next');
     expect(html).toContain('role="log" aria-labelledby="setup-log-title"');
     expect(html).not.toContain("See the result");
   });
@@ -191,7 +196,7 @@ describe("live run evidence", () => {
   });
 
   it("distinguishes later commands from the first failure and preserves skipped steps", () => {
-    const html = liveMarkup({
+    const progress: RunProgress = {
       ...baseProgress,
       phase: "COMPLETE",
       verdict: "UNVERIFIED",
@@ -202,10 +207,14 @@ describe("live run evidence", () => {
           { ...baseline.steps[2], position: 4, status: "SKIPPED", message: null },
         ],
       },
-    });
-    expect(html).toContain("Problem found on README line 11.");
-    expect(html).toContain('aria-label="First try not reached"');
-    expect(html).toContain('aria-label="First try skipped"');
+    };
+    const html = liveMarkup(progress);
+    const attempt = renderToStaticMarkup(createElement(CheckStepEvidence, {
+      stage: checkStages(progress)[2], progress, sample: false, active: false, verified: null, onLog: () => {},
+    }));
+    expect(html).toContain('<strong>README line 11 failed.</strong> npm could not find the compile script.');
+    expect(attempt).toContain('aria-label="First try not reached"');
+    expect(attempt).toContain('aria-label="First try skipped"');
     expect(html).toContain("Failed on README line 11");
     expect(html).not.toContain('id="log-BASELINE-3"');
     expect(html).not.toContain('id="log-BASELINE-4"');
@@ -221,7 +230,7 @@ describe("live run evidence", () => {
     expect(cancelled).toContain("Check stopped");
     expect(cancelled).toContain('id="log-BASELINE-1-output"');
     expect(cancelled).not.toContain('id="log-BASELINE-2"');
-    expect(cancelled).not.toContain("Problem found on README line");
+    expect(cancelled).not.toContain("check-banner-fail");
   });
 
   it("shows diagnosis progress and marks the fix verified only after the second try", () => {
@@ -239,7 +248,7 @@ describe("live run evidence", () => {
     expect(replay).not.toContain("Fix tested.");
     const finished = liveMarkup({ ...sampleProgress(example, playbackLength(example)), reportUrl });
     expect(finished).toContain("Fix tested.");
-    expect(finished).toContain("all 3 steps passed from the start");
+    expect(finished).toContain("All 3 steps passed from the start");
   });
 
   it.each(["PASSED", "VERIFIED_FIX"] as const)("does not endorse a recorded %s verdict when its evidence is incomplete", (verdict) => {

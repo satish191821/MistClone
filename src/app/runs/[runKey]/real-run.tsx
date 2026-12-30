@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CheckWorkspace } from "./check-workspace";
 import { checkMessage, statusLabel, verdictLabels } from "../../../lib/presentation";
+import { firstFailure } from "../../../lib/check-display";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 
@@ -110,6 +111,8 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
   }
 
   const verified = !active && progress.verdict === "VERIFIED_FIX" && !successEvidenceMissing;
+  const failure = firstFailure(progress.verification) ?? firstFailure(progress.baseline);
+  const showNotice = !verified && progress.message && progress.message !== failure?.message;
 
   return (
     <CheckWorkspace
@@ -120,7 +123,7 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
         : progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>See the result</Link>}
       notice={<>
         {successEvidenceMissing ? <p className="check-banner">Some setup evidence is unavailable. Open the report to see what was saved.</p>
-          : !verified && progress.message && <p className="check-banner">{checkMessage(progress.message)}</p>}
+          : showNotice && <p className="check-banner">{checkMessage(progress.message)}</p>}
         {!active && progress.verdict === "NOT_SUPPORTED" && <p className="check-banner"><Link href="/support">See which setups MistClone can check.</Link></p>}
         {active && reconnecting && <p className="check-banner" role="status">Reconnecting. Keep this page open while MistClone tries again.</p>}
         {active && cancelState === "requested" && <p className="check-banner" role="status">Cancellation requested.</p>}

@@ -8,7 +8,7 @@ export type ReadmeEdit = {
   added: string;
 };
 
-function readmeEdit(diff: string, failure: Step): ReadmeEdit | null {
+export function proposedReadmeEdit(diff: string, failure: Step): ReadmeEdit | null {
   if (!failure.command || failure.readmeLines[0] !== failure.readmeLines[1]) return null;
 
   const lines = diff.split("\n");
@@ -75,7 +75,7 @@ export function recordedVerifiedFix({ commitSha, baseline, verification, readmeD
   if (failure?.status !== "FAILED" || baseline.steps.slice(0, failureIndex).some((step) => step.status !== "PASSED")
       || baseline.steps.slice(failureIndex + 1).some((step) => step.status !== "UNRUN")) return null;
 
-  const edit = readmeEdit(readmeDiff, failure);
+  const edit = proposedReadmeEdit(readmeDiff, failure);
   if (!edit) return null;
 
   const insertion = edit.kind === "insert";

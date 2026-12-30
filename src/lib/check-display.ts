@@ -50,13 +50,34 @@ export type LogEntry = {
 };
 
 type StageStatus = "Done" | "Running" | "Failed" | "Waiting" | "Not needed";
-type CheckStage = {
+export type CheckStage = {
   id: string;
   name: string;
   status: StageStatus;
   detail: string;
   time?: string | null;
 };
+
+export function firstFailure(run: Run | null) {
+  return run?.steps.find((step) => step.position === run.firstFailurePosition && step.status === "FAILED");
+}
+
+export function failureReason(step: Step, run: Run, output: RunProgress["output"]) {
+  const error = output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position)
+    .map(({ text }) => text).join("");
+  const script = /^(?:npm error|npm ERR!) Missing script: "([\w:-]+)"\s*$/im.exec(error)?.[1]
+    ?? /^Missing script: ([\w:-]+)$/.exec(step.message ?? "")?.[1];
+  return script ? `npm could not find the ${script} script.` : step.message
+    ?? (step.exitCode !== null ? `The command exited with code ${step.exitCode}.` : "No cause was recorded.");
+}
+
+export function stepSeconds(step: Step) {
+  if (!step.startedAt || !step.finishedAt) return null;
+  const elapsed = Date.parse(step.finishedAt) - Date.parse(step.startedAt);
+  if (!Number.isFinite(elapsed) || elapsed < 0) return null;
+  if (elapsed > 0 && elapsed < 10) return "<0.01";
+  return String(Number((elapsed / 1000).toFixed(2)));
+}
 
 function modelDetail(progress: RunProgress, model: "gpt-6-luna" | "gpt-6.2-sol") {
   const usage = progress.modelUsage?.find((entry) => entry.model === model);
