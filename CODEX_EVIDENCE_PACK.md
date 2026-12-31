@@ -46,7 +46,7 @@ We use these eight stage names and will rename them if the official list differs
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
-| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-323-build-release-and-production-checks) |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence) |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
@@ -417,3 +417,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 - The participant approved the merge and release and requested two fresh production checks without agents. PR 3 was merged as `bea4fdb` and tagged `v0.3-build`. The direct GitHub-source Vercel deployment returned `git_info_fail`. The linked local CLI deployment of clean `main` succeeded. The built-in browser checked the home, replay and a report in both themes. [Stage notes](docs/stages/04.md#stage-323-build-release-and-production-checks), [production](https://mistclone.vercel.app).
 - The new server-ready check passed with HTTP 200 and no AI calls. The new missing-build check earned **Verified fix** after adding `npm run build` and passing all three steps in a fresh sandbox at the same commit and runtime profile. The two submissions used 946 AI tokens and an estimated $0.002596. [Passing report](https://mistclone.vercel.app/reports/5b4fbe78-6210-466b-9ce0-e40886d5cf6a), [verified report](https://mistclone.vercel.app/reports/213c36e8-a8aa-4b5f-8f2a-cb182280ac94).
 - Codex JSONL recorded `gpt-6.2-sol` medium and 5,162,833 cumulative tokens at the precommit snapshot. Codex dollar cost is unknown. [Task ledger](docs/evidence/ledger.md#stage-323-build-release-and-production-checks).
+
+### Stage 4 report reproduction and install evidence
+
+- The participant requested copyable setup instructions for passed checks, a pinned lockfile summary on real reports and saved examples, and check-state tab titles. The report uses the saved passing attempt, saved plain-text output, and observed HTTP status. GitHub MCP supplied all five archived lockfiles at their recorded commits. Context7 supplied npm lockfile field definitions. [Stage notes](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence).
+- The browser verified the updated reports and replay titles locally. The final checks passed with 286 Vitest tests, four Python tests, lint, typecheck, build, and Git whitespace checks. The clean Vercel Sandbox check remains pending because the branch has no root README. The precommit Codex log snapshot recorded 4,646,833 total tokens for `gpt-6.2-sol` medium. No agents participated. [Task ledger](docs/evidence/ledger.md#stage-4-report-reproduction-and-install-evidence).

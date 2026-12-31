@@ -17,6 +17,10 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
   if (!sample) {
     const { readPublishedReport } = await import("../../../lib/server/run-service");
     report = await readPublishedReport(slug) ?? undefined;
+    if (report?.commitSha && report.installSummary === undefined) {
+      const { fetchPinnedInstallSummary } = await import("../../../lib/server/github-repository");
+      report = { ...report, installSummary: await fetchPinnedInstallSummary(report.repositoryUrl, report.commitSha) };
+    }
   }
   if (!report) notFound();
 

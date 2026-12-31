@@ -1,4 +1,5 @@
 import { normalizeRepositoryUrl } from "../presentation";
+import { summarizeLockfile } from "../install-summary";
 
 const metadataLimit = 512 * 1024;
 const readmeLimit = 128 * 1024;
@@ -460,4 +461,15 @@ export async function fetchPinnedReadme(url: string, sha: string, signal: AbortS
 export async function fetchPinnedArchive(url: string, sha: string, signal: AbortSignal, request = fetch) {
   const path = pinnedRepositoryPath(url, sha);
   return pinnedFile(`https://codeload.github.com${path}/tar.gz/${sha}`, archiveLimit, signal, request);
+}
+
+export async function fetchPinnedInstallSummary(url: string, sha: string, request = fetch) {
+  try {
+    const api = "https://api.github.com/repos" + pinnedRepositoryPath(url, sha);
+    const bytes = await pinnedFile(api + "/contents/package-lock.json?ref=" + sha,
+      2 * 1024 * 1024, AbortSignal.timeout(3000), request, true);
+    return summarizeLockfile(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
+  } catch {
+    return null;
+  }
 }

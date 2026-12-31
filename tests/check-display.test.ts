@@ -177,7 +177,7 @@ describe("check and result evidence", () => {
     expect(log.some(({ text }) => text === "$ npm ci")).toBe(false);
   });
 
-  it("colors command tokens and indents output with a cursor only on the live running command", () => {
+  it("colors command tokens, leaves saved output as plain text and shows a cursor only on the running command", () => {
     const baseline = example.baseline!;
     const step = { ...baseline.steps[0], command: "npm run check -- --check", status: "RUNNING" as const, finishedAt: null };
     const entries = setupLog({
@@ -188,8 +188,7 @@ describe("check and result evidence", () => {
     const html = renderToStaticMarkup(createElement(SetupLog, { entries, live: true, active: true }));
     expect(html).toContain('<span class="setup-log-prompt">$</span> <span class="setup-log-program">npm</span>');
     expect(html).toContain('<span class="setup-log-option">--check</span><span class="setup-log-cursor" aria-hidden="true">');
-    expect(html).toMatch(/data-tone="output".*<span class="setup-log-program">node<\/span> <span class="setup-log-option">--check<\/span>/);
-    expect(html).toContain("plain npm output");
+    expect(html).toMatch(/data-tone="output"[^>]*><pre>&gt; node --check setup.test.js\nplain npm output<\/pre>/);
     expect(renderToStaticMarkup(createElement(SetupLog, { entries }))).not.toContain("setup-log-cursor");
     expect(renderToStaticMarkup(createElement(SetupLog, { entries, live: true }))).not.toContain("setup-log-cursor");
     expect(setupLog(example).some(({ running }) => running)).toBe(false);

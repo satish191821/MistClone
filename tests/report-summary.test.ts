@@ -9,10 +9,12 @@ import { findRealReport } from "../src/lib/real-reports";
 import type { Report } from "../src/lib/types";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
-const { readPublishedReport } = vi.hoisted(() => ({
+const { readPublishedReport, fetchPinnedInstallSummary } = vi.hoisted(() => ({
   readPublishedReport: vi.fn<(slug: string) => Promise<Report | null>>(),
+  fetchPinnedInstallSummary: vi.fn().mockResolvedValue(null),
 }));
 vi.mock("../src/lib/server/run-service", () => ({ readPublishedReport }));
+vi.mock("../src/lib/server/github-repository", () => ({ fetchPinnedInstallSummary }));
 
 function renderSummary(report: Report, sample = false) {
   return renderToStaticMarkup(createElement(ReportSummary, { report, sample }));
@@ -36,9 +38,42 @@ describe("saved report", () => {
     expect(html).toContain("npm run build");
     expect(html).toContain("<dt>Proof</dt>");
     expect(html).toContain("Every required step passed from step one");
+    expect(html.replaceAll("\n", " ")).toMatch(/Run it yourself.*?Copy all.*?git clone.*?git checkout --detach a9890803f1744896ec2211f78583790cda73b9ae.*?npm ci.*?You should see.*?npm run build.*?npm test.*?What gets installed/);
+    expect(html).toContain("This is not a virus scan.");
     const header = html.slice(0, html.indexOf('<dl class="result-intro">'));
     expect(header).toContain(`class="button primary" href="/runs/${slug}">Play again</a>`);
     expect(header).toContain(`class="button secondary" href="/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}">Run again</a>`);
+  });
+
+  it("shows saved server evidence and escapes command output in both views", () => {
+    const report = findRealReport("b1745b8a-24b0-48a2-8341-c45391645829")!;
+    const html = renderSummary({
+      ...report,
+      output: [{ cursor: 1, attempt: "BASELINE", stepPosition: 2, text: "<img src=x onerror=alert(1)>\n" }],
+    });
+    const endpoint = report.baseline!.steps[1].readinessEndpoint;
+    expect(html).toContain("<code>" + endpoint + "</code> answered HTTP 200.");
+    expect(html.match(/<pre[^>]*>&lt;img src=x onerror=alert\(1\)&gt;<\/pre>/g)).toHaveLength(3);
+    expect(html).not.toContain("<img src=x");
+  });
+
+  it("shows archived lockfile metadata even when there are no passing instructions", async () => {
+    const slug = "2f45f21a-5305-4e2f-961f-121c7102adfc";
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug }) }));
+    expect(html).not.toContain("Run it yourself");
+    expect(html).toContain("<dt>Packages in the lockfile</dt><dd>0</dd>");
+  });
+
+  it("uses the pinned lockfile summary for a published report", async () => {
+    const report = { ...verified, slug: "published-check" };
+    readPublishedReport.mockResolvedValueOnce(report);
+    fetchPinnedInstallSummary.mockResolvedValueOnce({
+      packageCount: 9, installScriptCount: 2, outsideRegistryCount: 1, unknownSourceCount: 3,
+    });
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
+    expect(fetchPinnedInstallSummary).toHaveBeenLastCalledWith(report.repositoryUrl, report.commitSha);
+    expect(html).toContain("<dt>Packages with install scripts</dt><dd>2</dd>");
+    expect(html).toContain("Could not tell where 3 packages come from.");
   });
   it("leads with the verified outcome and keeps the proof and fix instructions above collapsed logs and details", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));

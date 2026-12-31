@@ -1,3 +1,5 @@
+import type { InstallSummary } from "./install-summary";
+
 export type Step = {
   position: number
   readmeLines: [number, number]
@@ -63,6 +65,7 @@ type CheckEvidence = {
 }
 
 export type Report = CheckEvidence & {
+  installSummary?: InstallSummary | null
   slug: string
   repositoryUrl: string
   commitSha: string | null

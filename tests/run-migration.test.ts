@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 const migration = readFileSync(
   new URL("../supabase/migrations/20261229000100_run_one.sql", import.meta.url),
   "utf8",
-);
+).replaceAll("\r\n", "\n");
 
 describe("Run 1 migration access contract", () => {
   it("creates private tables and keeps function grants confined to the server role", () => {

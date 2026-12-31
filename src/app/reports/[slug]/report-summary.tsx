@@ -3,12 +3,14 @@ import { attemptLabel, durationLabel, firstStepError, lineRange, setupLog } from
 import { sampleElapsedMs } from "../../../lib/playback";
 import { checkMessage, repositoryName } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
+import { reproducibleSetup } from "../../../lib/reproduce-setup";
 import type { Report, Run, Step } from "../../../lib/types";
 import { CommandText } from "../../command-text";
 import { CheckTimeline } from "../../check-timeline";
 import { SetupLog } from "../../setup-log";
 import { SetupProof } from "../../setup-proof";
 import { VerifiedFix } from "./verified-fix";
+import { InstalledPackages, SetupInstructions } from "./setup-instructions";
 
 function firstProblem(run: Run | null) {
   return run?.steps.find((step) => step.position === run.firstFailurePosition)
@@ -56,6 +58,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
     : verified || verdict === "PASSED" ? "Evidence unavailable." : verdict === "NOT_SUPPORTED" ? "Setup not supported." : "Couldn’t prove a fix.";
   const emphasis = title.slice(title.lastIndexOf(" ") + 1);
   const elapsedMs = sample ? sampleElapsedMs(report) : report.elapsedMs;
+  const setup = sample ? null : reproducibleSetup(report);
   const entries = setupLog(report);
   const usage = report.modelUsage ?? [];
   const cost = usage.reduce((sum, entry) => sum + entry.costUsd, 0);
@@ -134,6 +137,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
               <SetupProof baseline={baseline} verification={verification} />
             </section>
           )}
+          {setup && <SetupInstructions setup={setup} elapsedMs={elapsedMs} />}
+          {!sample && report.commitSha && <InstalledPackages summary={report.installSummary} />}
           <details className="setup-disclosure"><summary>Full log</summary><SetupLog entries={entries} /></details>
           <details className="setup-disclosure" id="result-technical-details">
             <summary>Technical details</summary>

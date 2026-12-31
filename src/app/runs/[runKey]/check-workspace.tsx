@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { checkHeading, checkStages, durationLabel, failureReason, firstFailure, firstStepError, lineRange, setupLog, stepText } from "../../../lib/check-display";
 import { repositoryName } from "../../../lib/presentation";
 import { recordedVerifiedFix } from "../../../lib/report-evidence";
+import { checkTabLabel } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
 import { SetupLog } from "../../setup-log";
 import { CommandText } from "../../command-text";
@@ -33,6 +34,14 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
   const { baseline, verification, phase, createdAt } = progress;
   const [liveElapsed, setLiveElapsed] = useState<number | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const tabTitle = checkTabLabel(progress, stopped) + " · MistClone";
+  useEffect(() => {
+    const previous = document.title;
+    document.title = tabTitle;
+    return () => {
+      if (document.title === tabTitle) document.title = previous;
+    };
+  }, [tabTitle]);
   useEffect(() => {
     if (sample || stopped || phase === "COMPLETE" || !createdAt) return;
     const startedAt = Date.parse(createdAt);
