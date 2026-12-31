@@ -470,14 +470,9 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .brand-loader-mark { display: grid; align-content: center; gap: 3px; width: 31px; height: 31px; padding: 6px 7px; border: 1px solid var(--marker-ink); background: var(--yellow); }
 .brand-loader-mark span { display: block; height: 2px; background: var(--marker-ink); transform-origin: left center; }
 .brand-loader-mark span:last-child { width: 62%; }
-.brand-loader[data-phase="2"] .brand-loader-mark span:last-child { width: 8px; transform: rotate(45deg) translate(1px, -3px); }
-.brand-loader[data-phase="2"] .brand-loader-mark::after { position: absolute; width: 16px; height: 2px; background: var(--marker-ink); content: ""; transform: translate(8px, 12px) rotate(-48deg); transform-origin: left center; }
-.brand-loader-mark { position: relative; }
-.brand-loader-mark span:nth-child(1) { opacity: .35; }
-.brand-loader-mark span:nth-child(2) { opacity: .35; }
 .brand-loader[data-phase="1"] .brand-loader-mark span:nth-child(-n+2), .brand-loader[data-phase="2"] .brand-loader-mark span { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .brand-loader[data-animated="true"] .brand-loader-mark span { animation: brand-loader-in .35s ease-out both; }
+  .brand-loader[data-animated="true"] .brand-loader-mark span { animation: brand-loader-in .6s ease-in-out infinite alternate; }
   .brand-loader[data-animated="true"] .brand-loader-mark span:nth-child(2) { animation-delay: .2s; }
   .brand-loader[data-animated="true"] .brand-loader-mark span:nth-child(3) { animation-delay: .4s; }
 }

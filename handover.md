@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-The latest home style update sets hero top padding to 36px (24px on phones) and colors `npm` blue in the top `.marked-readme`. See [stage notes](docs/stages/06.md#home-hero-spacing-and-readme-command-color) and [ledger](docs/evidence/ledger.md#home-hero-spacing-and-readme-command-color).
+The logo loader keeps three horizontal lines with a shorter final line and animates them from left to right with staggered repeating alternate motion. See [stage notes](docs/stages/06.md#logo-loader-line-animation) and [ledger](docs/evidence/ledger.md#logo-loader-line-animation).
 
 The previous Stage 6.4 visual work restored the tagged home, check, and result colors, the Copy line button, and the first failure details while keeping the new logo loader, dark live log, and result layout. `npm test` passed all 331 tests. This task rewrote the public README and retained the existing `npm` and `run` preview colors. See [Stage 6.4 notes](docs/stages/06.md#stage-64-readme-rewrite) and [task ledger](docs/evidence/ledger.md#stage-64-readme-rewrite). The branch is `stage/06-document`; no deployment was made.
 

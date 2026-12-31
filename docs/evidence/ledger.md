@@ -328,3 +328,7 @@ Main model: GPT-6. Reasoning effort: runtime default. No agents. Matched documen
 ## Home hero spacing and README command color
 
 Main model: GPT-6. Reasoning effort: runtime default. No agents. Set hero top padding to 36px desktop and 24px on phones; set `npm` blue in the top `.marked-readme`. `npm test` passed 331 tests in 17 files; `git diff --check` passed. [Stage notes](../stages/06.md#home-hero-spacing-and-readme-command-color).
+
+## Logo loader line animation
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Restored the loader's three-line logo mark, removed tick and dim styles, and changed the staggered animation to `.6s ease-in-out infinite alternate`. `npm test` passed all 331 tests in 17 files; `git diff --check` passed. [Stage notes](../stages/06.md#logo-loader-line-animation).
