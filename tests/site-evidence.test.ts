@@ -18,6 +18,11 @@ describe("marked README", () => {
     const html = renderToStaticMarkup(createElement(MarkedReadme, { report: verified }));
     expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run compile.*baseline-mark.*Failed/);
     expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run build.*replay-mark.*Passed/);
+    expect(html).toContain('<span class="broken-command"><span class="setup-log-program">npm</span> run compile</span>');
+    expect(html).toContain('<mark><span aria-hidden="true">+ </span><span class="setup-log-program">npm</span> run build</mark>');
+    expect(html).toContain('class="margin-mark passed');
+    expect(html).toContain('class="margin-mark failed');
+    expect(html).toContain('class="margin-mark passed fixed');
     expect(html).toContain("Verified fix");
     expect(html).toContain("Second try");
     expect(html).toContain(`href="/reports/${verified.slug}"`);

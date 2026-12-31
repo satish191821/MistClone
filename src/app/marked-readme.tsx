@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { repositoryName, statusLabel } from "../lib/presentation";
 import type { Report, Step } from "../lib/types";
-import { Command } from "./command-text";
+import { CommandText } from "./command-text";
 import { VerdictMark } from "./evidence";
 import { ExampleReportLink } from "./example-report-link";
 
@@ -90,7 +90,7 @@ export function MarkedReadme({ report }: { report: Report }) {
               <tr className="sheet-section"><td /><td><span aria-hidden="true">## </span>{headings[index]}</td><td /><td /></tr>
               <tr className={`sheet-outcome-row sheet-baseline-check ${failure ? "sheet-failure" : ""}`}>
                 <th scope="row">{line === endLine ? line : `${line}–${endLine}`}</th>
-                <td className="sheet-command">{step.command && <Command command={step.command} />}</td>
+                <td className="sheet-command"><code><span className={failure ? "broken-command" : undefined}><CommandText command={step.command} /></span></code></td>
                 <td><Mark step={step} className="baseline-mark" /></td>
                 {!revised && <td>{replay && <Mark step={replay} className="replay-mark" />}</td>}
                 {revised && <td />}
@@ -98,7 +98,7 @@ export function MarkedReadme({ report }: { report: Report }) {
               {revised && (
                 <tr className="sheet-revision">
                   <th scope="row">{replay.readmeLines[0]}</th>
-                  <td><Command command={replay.command!} change="added" /></td>
+                  <td><code><mark><span aria-hidden="true">+ </span><CommandText command={replay.command} /></mark></code></td>
                   <td />
                   <td><Mark step={replay} className="replay-mark" fixed /></td>
                 </tr>

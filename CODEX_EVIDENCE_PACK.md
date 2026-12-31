@@ -79,6 +79,7 @@ We use these eight stage names and will rename them if the official list differs
 - Restored the remaining tagged home, check, and result colors from `v0.4-test`, made the Copy line button visible in dark mode, and showed the saved first failure error and diagnosis under README line 9. Kept the new logo loader, dark live log, and result layout.
 - Main model and effort are unknown in available local task metadata. No agents. The in-app browser checked production home and report plus local home, report, and check pages in dark mode. Production was not deployed.
 - `npm test` passed all 331 tests in 17 files after updating stale markup assertions without weakening checks. Lint, typecheck, and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-64-visual-restoration-follow-up), [ledger](docs/evidence/ledger.md#stage-64-visual-restoration-follow-up).
+- The home README mark follow-up restored the tagged red failed line, yellow revision line, and green, red, and yellow status fills. `npm test` passed all 331 tests in 17 files, including new markup assertions. No deployment. [Stage notes](docs/stages/06.md#stage-64-home-readme-mark-colors), [ledger](docs/evidence/ledger.md#stage-64-home-readme-mark-colors).
 
 ### Stage 5 security review
 

@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 6.4 restores remaining home, check, and result colors from `v0.4-test`, makes the Copy line button visible in dark mode, and shows the real first error and reason under README line 9. The new logo loader, dark live log, and result layout remain. `npm test` passed all 331 tests; lint, typecheck, and whitespace checks passed. See [Stage 6.4 notes](docs/stages/06.md#stage-64-visual-restoration-follow-up) and [task ledger](docs/evidence/ledger.md#stage-64-visual-restoration-follow-up). The branch is `stage/06-document`; no deployment was made.
+Stage 6.4 restores remaining home, check, and result colors from `v0.4-test`, makes the Copy line button visible in dark mode, and shows the real first error and reason under README line 9. The latest follow-up restores the home README’s green Passed tag, red Failed tag, yellow fixed line, and red underline from the same tag. The new logo loader, dark live log, and result layout remain. `npm test` passed all 331 tests. See [Stage 6.4 notes](docs/stages/06.md#stage-64-home-readme-mark-colors) and [task ledger](docs/evidence/ledger.md#stage-64-home-readme-mark-colors). The branch is `stage/06-document`; no deployment was made.
 
 Stage 5 reviewed the untrusted repository, sandbox, database, and public report boundaries and fixed readiness evidence, README redaction, and root npm install validation. [Stage 5 findings and checks](docs/stages/05.md#stage-5-security-review).
 

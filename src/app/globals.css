@@ -233,13 +233,13 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .sheet-command { color: var(--ink); }
 .margin-mark { display: inline-flex; align-items: baseline; gap: .25em; width: fit-content; padding: 3px 6px; border: 1px solid transparent; white-space: nowrap; font-size: .83em; font-weight: 700; line-height: 1.3; }
 .margin-mark.failed, .sheet-diagnosis td:last-child { color: var(--red); }
-.margin-mark:is(.passed, .failed, .fixed) { border-color: var(--terminal-line); background: var(--terminal-bg); }
-.margin-mark.passed { color: var(--terminal-pass); }
-.margin-mark.failed { color: var(--terminal-fail); }
-.margin-mark.fixed { color: var(--terminal-change); }
+.margin-mark.passed { border-color: light-dark(#216249, var(--green)); background: light-dark(#216249, var(--green-wash)); color: light-dark(#fff, var(--green)); }
+.margin-mark.failed { border-color: light-dark(#a22f32, var(--red)); background: light-dark(#a22f32, var(--red-wash)); color: light-dark(#fff, var(--red)); }
+.margin-mark.fixed { border-color: light-dark(#73580a, var(--yellow-ink)); background: light-dark(#f9e650, var(--yellow-wash)); color: light-dark(#382d07, var(--yellow-ink)); }
 .margin-mark.unrun { color: var(--muted); white-space: normal; }
 .broken-command { background: var(--red-wash); box-shadow: 0 2px var(--red); }
 .sheet-diagnosis td { padding-block: 0 8px; font-size: .87em; }
+.sheet-revision mark { padding: 1px 4px; background: var(--yellow-wash); color: var(--ink); }
 .sheet-bottom { justify-content: space-between; flex-wrap: wrap; min-height: 67px; border-top: 1px solid var(--line); }
 .sheet-bottom a { font-size: .87rem; font-weight: 720; }
 .stamp { display: inline-block; width: fit-content; padding: 5px 8px; border: 2px solid currentColor; font: .83rem/1.1 var(--mono); text-transform: uppercase; letter-spacing: .045em; transform: rotate(-4deg); }
