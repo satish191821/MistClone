@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/06-document` |
+| Current branch | `stage/07-ship` |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -24,6 +24,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 **Selected stack:** Next.js and TypeScript on Vercel, Vercel Sandbox for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
+
+Stage 6 is merged and tagged `v0.6-document`. Stage 7 production is live from `a2e499e`; the server-ready demo passed and missing-build demo is verified. The stage evidence and report links are in [Stage 07](docs/stages/07.md). `stage/07-ship` is preparing the Stage 7 PR.
 
 The latest Stage 6 task adds a full-screen submission loader and the yellow three-line browser tab icon. See [stage notes](docs/stages/06.md#submission-overlay-and-browser-tab-icon) and [ledger](docs/evidence/ledger.md#submission-overlay-and-browser-tab-icon). No deployment was requested.
 
