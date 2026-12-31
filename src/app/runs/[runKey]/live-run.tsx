@@ -30,6 +30,11 @@ export function LiveRun({ report, realReplay }: { report: Report; realReplay: bo
     progress = { ...progress, phase: "DIAGNOSING", verification: null, diagnosis: null, diagnosisModel: null, diagnosisStarted: false, readmeDiff: null, modelUsage: undefined };
   }
   const active = !cancelled && progress.phase !== "COMPLETE";
+  function playAgain() {
+    setFrame(0);
+    setCancelled(false);
+    setReplay((version) => version + 1);
+  }
 
   useEffect(() => {
     if (!active) return;
@@ -48,8 +53,8 @@ export function LiveRun({ report, realReplay }: { report: Report; realReplay: bo
       action={active
         ? <button className="button secondary" type="button" onClick={() => setCancelled(true)}>Stop check</button>
         : cancelled
-          ? <button className="button secondary" type="button" onClick={() => { setFrame(0); setCancelled(false); setReplay((version) => version + 1); }}>Restart replay</button>
-          : progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>See the result</Link>}
+          ? <button className="button secondary" type="button" onClick={playAgain}>Play again</button>
+          : <><button className="button secondary" type="button" onClick={playAgain}>Play again</button>{progress.reportUrl && <Link className="button primary" href={progress.reportUrl}>See the result</Link>}</>}
     />
   );
 }

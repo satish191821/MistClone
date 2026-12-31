@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brokenReadmeReport } from "../lib/broken-readme-report";
+import { findRealReport } from "../lib/real-reports";
 import { verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
 import { HomeReadmePreview } from "./home-readme-preview";
@@ -7,7 +7,7 @@ import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
 const realReports: { slug: string; title: string; verdict: "VERIFIED_FIX" | "PASSED" }[] = [
-  { slug: brokenReadmeReport.slug, title: "README fix verified", verdict: "VERIFIED_FIX" },
+  { slug: "a0d1cb45-20ef-47f5-bf10-71739addcdc5", title: "README fix verified", verdict: "VERIFIED_FIX" },
   { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed", verdict: "PASSED" },
 ];
 
@@ -25,7 +25,10 @@ const unsupported = [
   "Private repos, or setups that need passwords or keys.",
 ];
 
-export default function Home() {
+const replayReport = findRealReport("a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ repositoryUrl?: string | string[] }> }) {
+  const repositoryUrl = (await searchParams).repositoryUrl;
   const preview = sampleReports.find(({ slug }) => slug === "verified-setup")!;
   const fixedCommand = preview.verification!.steps.find(({ position }) => position === preview.baseline!.firstFailurePosition)!.command;
   const workflow = [
@@ -43,7 +46,7 @@ export default function Home() {
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
           <p className="hero-copy">Paste a GitHub link. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
-        <SubmitForm replaySlug={brokenReadmeReport.slug} />
+        <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} />
         <MarkedReadme report={preview} />
       </section>
 

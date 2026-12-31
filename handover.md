@@ -59,6 +59,8 @@ Stage 3.15 restores blue underlined text links, fixes report action hover contra
 
 Stage 3.16 strengthens the light-mode home README labels and stamp, softens and shortens its replay, gives the five real examples clear cards above quieter practice reports, matches the home result tags, adds contextual Back links, and places “© 2026 Satish” beside GitHub in the footer. Both themes and a narrow layout were checked locally. [Stage 3.16 notes](docs/stages/03.md#stage-316-readme-examples-and-inner-page-navigation), [ledger](docs/evidence/ledger.md#stage-316-readme-examples-and-inner-page-navigation). No deployment was made.
 
+Stage 3.17 makes inner-page navigation go to Home or All examples, adds replay and real-check retry actions, and uses the archived missing-build report for “Try a broken README.” The result now explains the README, failure, edit and clean proof in plain language. [Stage 3.17 notes](docs/stages/03.md#stage-317-navigation-replay-and-report-story), [ledger](docs/evidence/ledger.md#stage-317-navigation-replay-and-report-story). No deployment was made.
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

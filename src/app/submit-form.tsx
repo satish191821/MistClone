@@ -19,7 +19,7 @@ function retryTime(header: string | null) {
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function SubmitForm({ replaySlug }: { replaySlug: string }) {
+export function SubmitForm({ replaySlug, initialRepositoryUrl = "" }: { replaySlug: string; initialRepositoryUrl?: string }) {
   const router = useRouter();
   const [invalidUrl, setInvalidUrl] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,6 +74,7 @@ export function SubmitForm({ replaySlug }: { replaySlug: string }) {
           spellCheck={false}
           id="repository-url"
           name="repositoryUrl"
+          defaultValue={initialRepositoryUrl}
           type="url"
           placeholder="https://github.com/owner/repo"
           aria-invalid={invalidUrl}

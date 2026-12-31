@@ -42,6 +42,13 @@ function liveStatus(html: string) {
 }
 
 describe("live run evidence", () => {
+  it("replays the archived missing-build example from its saved report", async () => {
+    const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
+    const html = renderToStaticMarkup(await RunPage({ params: Promise.resolve({ runKey: slug }) }));
+    expect(html).toContain("mistclone-demo-missing-build");
+    expect(html).toContain("Replay of a real check");
+    expect(html).toContain("Stop check");
+  });
   it("replays the real broken demo and serves its original result without storage", async () => {
     const slug = brokenReadmeReport.slug;
     readRunProgress.mockClear();
@@ -97,8 +104,8 @@ describe("live run evidence", () => {
     expect(html).toContain("Stop check");
     expect(html).toMatch(/class="check-panels setup-card"><section .*?>.*?>Sandbox 1<\/h2>.*?<\/section><section .*?>.*?>Live log<\/h2>/);
     expect(html.match(/class="check-track-arrow"/g)).toHaveLength(5);
-    expect(html).toContain('aria-keyshortcuts="ArrowLeft">Back');
-    expect(html).toContain('aria-keyshortcuts="ArrowRight" disabled="">Next');
+    expect(html).toContain('aria-keyshortcuts="ArrowLeft">Previous step');
+    expect(html).toContain('aria-keyshortcuts="ArrowRight" disabled="">Next step');
     expect(html).toContain('role="log" aria-labelledby="setup-log-title"');
     expect(html).not.toContain("See the result");
   });

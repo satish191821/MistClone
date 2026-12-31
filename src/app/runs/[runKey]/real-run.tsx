@@ -120,7 +120,7 @@ export function RealRun({ runKey, initial }: { runKey: string; initial: RunProgr
       finishedLabel={!active ? successEvidenceMissing ? "Check complete" : runStatus(progress) : undefined}
       action={active
         ? <button className="button secondary" type="button" onClick={cancel} disabled={cancelState === "pending" || cancelState === "requested"}>{cancelState === "pending" ? "Stopping…" : "Stop check"}</button>
-        : progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>See the result</Link>}
+        : <>{progress.reportUrl && <Link className="button primary" href={progress.reportUrl} prefetch={false}>See the result</Link>}<Link className="button secondary" href={`/?repositoryUrl=${encodeURIComponent(progress.repositoryUrl)}`}>Run again</Link></>}
       notice={<>
         {successEvidenceMissing ? <p className="check-banner">Some setup evidence is unavailable. Open the report to see what was saved.</p>
           : showNotice && <p className="check-banner">{checkMessage(progress.message)}</p>}

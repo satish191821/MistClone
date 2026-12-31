@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { findRealReport, savedReplaySlug } from "../../../lib/real-reports";
+import { findRealReport } from "../../../lib/real-reports";
 import { sampleReports } from "../../../lib/sample-reports";
 import { ReportSummary } from "./report-summary";
 import "./report-summary.css";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function ReportPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const archived = findRealReport(slug);
-  if (archived) return <ReportSummary report={archived} sample={false} replay={archived.slug === savedReplaySlug} />;
+  if (archived) return <ReportSummary report={archived} sample={false} replay />;
   const sample = sampleReports.find((report) => report.slug === slug);
   let report = sample;
   if (!sample) {

@@ -10,6 +10,7 @@
 }
 body:has(.check-workspace) .site-footer { display: none; }
 .check-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.check-heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .check-heading > div { min-width: 0; }
 .check-heading p { font-size: .83rem; color: var(--muted); }
 .check-heading h1 { margin-block-start: 2px; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.2; letter-spacing: -.035em; }

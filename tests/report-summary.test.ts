@@ -5,6 +5,7 @@ import ReportPage from "../src/app/reports/[slug]/page";
 import { ReportSummary } from "../src/app/reports/[slug]/report-summary";
 import { checkMessage } from "../src/lib/presentation";
 import { sampleReports } from "../src/lib/sample-reports";
+import { findRealReport } from "../src/lib/real-reports";
 import type { Report } from "../src/lib/types";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
@@ -18,16 +19,34 @@ function renderSummary(report: Report, sample = false) {
 }
 
 describe("saved report", () => {
+  it("tells the missing-build story from the permanent report and offers both retry paths", async () => {
+    const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
+    const report = findRealReport(slug)!;
+    const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug }) }));
+    expect(report.baseline?.steps.map((step) => step.command)).toEqual(["npm ci", "npm test"]);
+    expect(html).toContain("What the README said.");
+    expect(html).toContain("What broke.");
+    expect(html).toContain("dist/message.js");
+    expect(html).toContain("What we changed.");
+    expect(html).toContain("npm run build");
+    expect(html).toContain("How we proved it.");
+    expect(html).toContain("every required step passed from step one");
+    expect(html).toContain(`href="/runs/${slug}">Play again</a>`);
+    expect(html).toContain(`href="/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}">Run again</a>`);
+  });
   it("leads with the verified outcome and keeps the proof and fix instructions above collapsed logs and details", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
     expect(html).toMatch(/<h1 id="result-title">Fixed and <span>tested\.<\/span><\/h1>/);
-    expect(html).toContain("The setup broke on <strong>README line 11</strong>");
+    expect(html).toContain("What the README said.");
+    expect(html).toContain("What broke.");
+    expect(html).toContain("What we changed.");
+    expect(html).toContain("How we proved it.");
     expect(html).toContain("Missing script: compile");
-    expect(html).toContain("ran everything again from the start");
+    expect(html).toContain("every required step passed from step one");
     expect(html).toMatch(/Change this one line.*?Copy the new line.*?Open README\.md and replace line 11.*?original line matches.*?The proof.*?Same version, two separate sandboxes/);
     expect(html).toMatch(/The proof.*?aria-label="First try failed".*?aria-label="Second try passed".*?<details class="setup-disclosure"><summary>Full log<\/summary>/);
     expect(html).toContain('<details class="setup-disclosure" id="result-technical-details"><summary>Technical details</summary>');
-    expect(html).toContain("Replay sample");
+    expect(html).toContain("Play again");
     expect(html).not.toContain("github.com/sample-labs/verified-setup");
     expect(html).not.toContain("Open on GitHub");
   });
@@ -43,7 +62,7 @@ describe("saved report", () => {
       },
     });
     expect(html).toContain("The README names a compile script that is absent from the package scripts.");
-    expect(html).toContain("We changed that line and ran everything again from the start. <strong>It works now.</strong>");
+    expect(html).toContain("We replaced the line with");
     expect(html).not.toMatch(/before trying again|Fix that failure/);
   });
 

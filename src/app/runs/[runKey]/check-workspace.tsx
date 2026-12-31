@@ -88,7 +88,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
           </p>
           <h1><span role="status">{title}</span></h1>
         </div>
-        {action}
+        {action && <div className="check-heading-actions">{action}</div>}
       </header>
       <nav aria-label="Check steps">
         <ol className="check-track" role="list">
@@ -117,8 +117,8 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
           <header className="setup-panel-heading">
             <h2 id="setup-plan-title" aria-live="polite">{current.name}</h2>
             <div className="check-walk-controls">
-              <button type="button" aria-keyshortcuts="ArrowLeft" disabled={!previous} onClick={() => previous && pickStage(previous)}>Back</button>
-              <button type="button" aria-keyshortcuts="ArrowRight" disabled={!next} onClick={() => next && pickStage(next)}>Next</button>
+              <button type="button" aria-keyshortcuts="ArrowLeft" disabled={!previous} onClick={() => previous && pickStage(previous)}>Previous step</button>
+              <button type="button" aria-keyshortcuts="ArrowRight" disabled={!next} onClick={() => next && pickStage(next)}>Next step</button>
               {active && manual && <button type="button" onClick={() => setPicked(null)}>Follow check</button>}
             </div>
           </header>

@@ -14,11 +14,11 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePat
 afterEach(() => vi.unstubAllGlobals());
 
 describe("home", () => {
-  it("keeps the hero intact and presents the five requested lower sections in order", () => {
-    const html = renderToStaticMarkup(createElement(Home));
+  it("keeps the hero intact and presents the five requested lower sections in order", async () => {
+    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
     const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];
     expect(form).toContain('id="repository-url"');
-    expect(form).toContain('No link ready? <a href="/runs/0456c325-e17f-4fa5-b89f-b5f13827afcf">Try a broken README</a>');
+    expect(form).toContain('No link ready? <a href="/runs/a0d1cb45-20ef-47f5-bf10-71739addcdc5">Try a broken README</a>');
     expect(form).toContain("Replays a real check without using your check limit.");
     expect(form).toContain("Check README");
     expect(form).toContain("https://github.com/owner/repo");
@@ -50,15 +50,20 @@ describe("home", () => {
     expect(html).toContain("npx mistclone");
   });
 
-  it("lists the two real reports first and labels every fixture report as a sample", () => {
-    const html = renderToStaticMarkup(createElement(Home));
-    const realVerified = html.indexOf('href="/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf"');
+  it("lists the two real reports first and labels every fixture report as a sample", async () => {
+    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
+    const realVerified = html.indexOf('href="/reports/a0d1cb45-20ef-47f5-bf10-71739addcdc5"');
     const realPassed = html.indexOf('href="/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d"');
     const firstSample = html.indexOf('href="/reports/healthy-setup"');
     expect(realVerified).toBeGreaterThan(-1);
     expect(realVerified).toBeLessThan(realPassed);
     expect(realPassed).toBeLessThan(firstSample);
     expect(html.match(/Sample · /g)).toHaveLength(sampleReports.length);
+  });
+
+  it("fills the repository link when starting another real check", async () => {
+    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ repositoryUrl: "https://github.com/owner/repo" }) }));
+    expect(html).toContain('name="repositoryUrl" value="https://github.com/owner/repo"');
   });
 
   it("points each menu item to its home section", () => {

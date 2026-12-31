@@ -83,6 +83,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
   const costLabel = usage.length || (report.modelUsage && !report.modelUsageIncomplete)
     ? `$${cost === 0 ? "0.00" : Number(cost.toPrecision(3)).toString()}${report.modelUsageIncomplete ? " (partial)" : ""}`
     : report.modelUsageIncomplete ? "Incomplete" : "Unavailable";
+  const readmeSteps = baseline?.steps.filter((step) => step.command).map((step) => step.command!) ?? [];
+  const missingBuild = report.slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5" && checkedFix?.added === "npm run build";
 
   return (
     <article className="setup-page report-page" aria-labelledby="result-title">
@@ -92,8 +94,10 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
         <div className="result-intro">
           {checkedFix && firstFailure ? (
             <>
-              <p>The setup broke on <strong>README line {lineRange(firstFailure.readmeLines)}</strong>. {report.diagnosis || firstFailure.message}</p>
-              <p>We {checkedFix.kind === "insert" ? "added one line" : "changed that line"} and ran everything again from the start. <strong>It works now.</strong></p>
+              <p><strong>What the README said.</strong> Run {readmeSteps.map((step, index) => <span key={`${index}-${step}`}>{index > 0 ? index === readmeSteps.length - 1 ? " and " : ", " : ""}<code><CommandText command={step} /></code></span>)}.</p>
+              <p><strong>What broke.</strong> <code><CommandText command={firstFailure.command!} /></code> failed on README line {lineRange(firstFailure.readmeLines)}. {missingBuild ? "The README left out the build step, so the test could not find dist/message.js." : report.diagnosis || firstFailure.message}</p>
+              <p><strong>What we changed.</strong> We {checkedFix.kind === "insert" ? "added" : "replaced the line with"} <code><CommandText command={checkedFix.added} /></code> in the README.</p>
+              <p><strong>How we proved it.</strong> We applied that exact README change to the same version, started a second clean sandbox with the same settings, and every required step passed from step one.</p>
             </>
           ) : firstTryPassed ? (
             <>
@@ -151,9 +155,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
               {(checkedFix || firstTryPassed) && <p>{attemptLabel(checkedFix ? verification : baseline)}</p>}
             </div>
           </section>
-          <Link className="button secondary" href="/">Check another README</Link>
-          {sample && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay sample</Link>}
-          {replay && <Link className="button secondary" href={`/runs/${report.slug}`}>Replay this check</Link>}
+          {!sample && <Link className="button secondary" href={`/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}`}>Run again</Link>}
+          {(sample || replay) && <Link className="button secondary" href={`/runs/${report.slug}`}>Play again</Link>}
         </aside>
       </div>
     </article>
