@@ -93,7 +93,7 @@ describe("sample report pages", () => {
   it("renders the archived code bug as unverified without a README diff", async () => {
     const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
-    expect(html).toContain('<pre class="result-output">SyntaxError: Unexpected token');
+    expect(html).toContain("SyntaxError: Unexpected token");
     expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
     expect(html).toContain("Fix the syntax error in the project code");
     expect(html).not.toContain("<dt>Time</dt>");

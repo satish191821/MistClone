@@ -57,10 +57,10 @@
 .proof-mark { display: inline-grid; place-items: center; width: 29px; height: 29px; font-size: 1.12rem; line-height: 1; font-weight: 800; color: var(--muted); }
 button.proof-mark { padding: 0; border: 0; background: transparent; }
 button.proof-mark:hover { outline: 1px solid currentColor; }
-.setup-proof .proof-mark { border-radius: 4px; background: var(--terminal-bg); color: var(--terminal-output); }
-.setup-proof .mark-passed { color: var(--terminal-pass); }
-.setup-proof :is(.mark-running, .mark-starting) { color: var(--terminal-program); }
-.setup-proof :is(.mark-failed, .mark-blocked, .mark-timed_out, .mark-incomplete) { color: var(--terminal-fail); }
+.setup-proof .proof-mark { border-radius: 0; background: transparent; color: var(--muted); }
+.setup-proof .mark-passed { color: var(--green); }
+.setup-proof :is(.mark-running, .mark-starting) { color: var(--blue); }
+.setup-proof :is(.mark-failed, .mark-blocked, .mark-timed_out, .mark-incomplete) { color: var(--red); }
 
 .setup-log {
   color-scheme: dark;

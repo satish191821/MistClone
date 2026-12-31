@@ -12,6 +12,11 @@
   line-height: 1.06;
   letter-spacing: -.045em;
 }
+.result-heading h1 > span { background: linear-gradient(transparent 69%, var(--yellow) 69% 95%, transparent 95%); }
+.result-heading h1[data-result="failed"] > span { color: var(--ink); }
+.report-page a:hover { background: transparent; }
+.report-page .button { border-color: currentColor; background: transparent; }
+.report-page .button:hover { background: transparent; color: var(--blue); }
 .result-heading h1[data-result="passed"] span { color: var(--green); }
 .result-heading h1[data-result="failed"] span { color: var(--red); }
 .result-heading > p:last-child { max-width: 64ch; }
@@ -19,13 +24,8 @@
 .result-section h2 { font-size: 1.24rem; line-height: 1.25; }
 .result-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .result-meta .commit-line { margin: 0; }
-.result-commands {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--terminal-bg);
-  color: var(--terminal-ink);
-}
+.report-page .terminal-command { font-size: .9em; }
+.report-page .terminal-output { padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); }
 .result-evidence-box {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -37,6 +37,7 @@
   border-block-end: 1px solid var(--line);
   font-size: .9rem;
 }
+.result-http-evidence { padding: 7px 13px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 .result-commands li { display: grid; gap: 3px; padding: 8px 11px; }
 .result-commands li + li { border-block-start: 1px solid var(--terminal-line); }
 .result-command-heading {
@@ -57,6 +58,7 @@
 }
 .result-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 .report-page .button { justify-self: start; min-height: 44px; }
+.report-page .button.secondary, .report-page .button.secondary:hover { background: transparent; }
 #report-log .setup-log { border-radius: 0; }
 #report-log .setup-log-output { max-height: 440px; }
 .result-retry-error p { color: var(--muted); font-size: .84rem; }

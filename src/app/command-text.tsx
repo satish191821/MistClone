@@ -12,7 +12,7 @@ export function Command({ command, change }: { command: string; change?: "added"
   return (
     <code className="terminal-command" data-change={change}>
       {change && <span className="terminal-change" aria-hidden="true">{change === "added" ? "+ " : "− "}</span>}
-      <span className="setup-log-prompt" aria-hidden="true">$ </span><CommandText command={command} />
+      <CommandText command={command} />
     </code>
   );
 }

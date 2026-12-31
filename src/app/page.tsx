@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Command } from "./command-text";
 import { findRealReport, starterRepositories } from "../lib/real-reports";
 import { repositoryName, verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
@@ -31,7 +30,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
   const workflow = [
     { label: "Run", tone: "running", sentence: "We follow the README in order, inside a new sandbox.", code: "npm ci", mark: "✓", markTone: "proved" },
     { label: "Find", tone: "broken", sentence: "We stop at the first command that fails and keep its exact error.", code: "npm run verify-setup", mark: "×", markTone: "broken" },
-    { label: "Fix", tone: "fix", sentence: "We suggest one exact README change, and say when the cause isn’t clear.", removed: "npm run verify-setup", added: "npm run check-setup" },
+    { label: "Fix", tone: "fix", sentence: "We suggest one exact README change, and say when the cause isn’t clear.", removed: "- npm run verify-setup", added: "+ npm run check-setup" },
     { label: "Prove", tone: "proved", sentence: "We start again from step one in a second sandbox, and every step has to pass.", code: "npm run check-setup", mark: "✓", markTone: "proved", status: "Verified fix" },
   ];
 
@@ -50,7 +49,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
       <section id="how-it-works" className="home-section home-short" aria-labelledby="home-workflow">
         <div className="home-section-heading"><h2 id="home-workflow">One check, two clean runs. <span>Nothing carries over between them.</span></h2><Link className="home-link" href="/how-it-works">See the full process <span aria-hidden="true">→</span></Link></div>
         <ol className="home-workflow home-short-workflow">
-          {workflow.map(({ label, tone, sentence, code, mark, markTone, status, removed, added }) => <li key={label} className={`tone-${tone}`}><strong>{label}</strong><p>{sentence}</p><div className="home-workflow-commands">{removed && added ? <><Command command={removed} change="removed" /><Command command={added} change="added" /></> : <>{code && <Command command={code} />}{mark && <span className={`status ${markTone === "proved" ? "passed" : "failed"}`} aria-label={markTone === "proved" ? "Passed" : "Failed"}>{mark}{status && ` ${status}`}</span>}</>}</div></li>)}
+          {workflow.map(({ label, tone, sentence, code, mark, markTone, status, removed, added }) => <li key={label} className={`tone-${tone}`}><strong>{label}</strong><p>{sentence}</p><code>{removed && added ? <><span className="tone-broken">{removed}</span><br /><span className="tone-proved">{added}</span></> : <>{mark && <span className={`workflow-mark tone-${markTone}`}>{mark} </span>}{code}{status && <span className="tone-proved"> · {status}</span>}</>}</code></li>)}
         </ol>
       </section>
 
@@ -103,7 +102,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             <span className="home-coming-status">Not available yet</span>
             <h3>Checks from your terminal</h3>
             <p>The same check without opening the website.</p>
-            <div className="home-command"><Command command="npx mistclone" /></div>
+            <div className="home-command"><span aria-hidden="true">$</span> <code><span className="setup-log-program">npx</span> mistclone</code></div>
           </article>
         </div>
       </section>

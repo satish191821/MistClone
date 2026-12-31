@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 6.2 clarifies sandbox resource limits, shows selected README commands, unifies panel boxes, and adds the brand loader. The current branch is `stage/06-document`; see [Stage 6.2 notes](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states) and [task ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
+Stage 6.3 restores the home, How it works, and Examples presentation from `v0.4-test` and returns report proof to the normal-background table with yellow changed rows, red failed rows, and a yellow headline marker. The live log remains dark. See [Stage 6.3 notes](docs/stages/06.md#stage-63-visual-restoration) and [task ledger](docs/evidence/ledger.md#stage-63-visual-restoration). The branch is `stage/06-document`; no deployment was made.
 
 Stage 5 reviewed the untrusted repository, sandbox, database, and public report boundaries and fixed readiness evidence, README redaction, and root npm install validation. [Stage 5 findings and checks](docs/stages/05.md#stage-5-security-review).
 

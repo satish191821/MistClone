@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { firstStepError, lineRange, setupLog, stepText } from "../../../lib/check-display";
+import { firstStepError, lineRange, setupLog } from "../../../lib/check-display";
 import { sampleElapsedMs } from "../../../lib/playback";
 import { checkMessage, repositoryName, statusLabel } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
@@ -9,6 +9,7 @@ import { Command } from "../../command-text";
 import { CheckTimeline } from "../../check-timeline";
 import { PinnedCommit } from "../../evidence";
 import { SetupSelection } from "../../setup-selection";
+import { SetupProof } from "../../setup-proof";
 import { ReportLog } from "./report-log";
 import { VerifiedFix } from "./verified-fix";
 import { CopyReadmeLine } from "./copy-readme-line";
@@ -23,8 +24,6 @@ function stepLocation(step: Step) {
   return `README ${step.readmeLines[0] === step.readmeLines[1] ? "line" : "lines"} ${lineRange(step.readmeLines)}`;
 }
 
-const failedStatuses = ["FAILED", "BLOCKED", "TIMED_OUT", "INCOMPLETE"];
-
 export function ReportSummary({ report, sample, replay = false }: { report: Report; sample: boolean; replay?: boolean }) {
   const { baseline, verification, verdict } = report;
   const checkedFix = verdict === "VERIFIED_FIX" ? recordedVerifiedFix(report) : null;
@@ -36,6 +35,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
     : firstTryPassed ? report.setupSelection ? "Selected commands passed" : "Setup passed"
       : missingEvidence ? "Evidence unavailable" : unsupported ? "Setup not supported" : "Setup not fixed";
   const resultTone = checkedFix || firstTryPassed ? "passed" : unsupported || missingEvidence ? "neutral" : "failed";
+  const emphasisStart = title.lastIndexOf(" ") + 1;
   const evidenceRun = checkedFix ? verification : baseline;
   const entries = setupLog(report);
   const output = new Map(entries.filter(({ tone }) => tone === "output").map(({ id, text }) => [id, text]));
@@ -59,7 +59,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
       <header className="result-heading">
         <p className="result-repository">{repositoryName(report.repositoryUrl)}{sample && " · Sample report"}</p>
         <h1 id="result-title" data-result={resultTone}>
-          {resultTone !== "neutral" && <span aria-hidden="true">{resultTone === "passed" ? "✓" : "×"}</span>}{title}
+          {title.slice(0, emphasisStart)}<span>{title.slice(emphasisStart)}</span>
         </h1>
         {checkedFix && <p>The README change passed from step one in a fresh sandbox at the same commit, with the same settings.</p>}
         {installOnly && <p>App server testing was skipped because the README gives no supported address.</p>}
@@ -73,32 +73,14 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           {report.commitSha && <PinnedCommit sha={report.commitSha} label="Version" />}
         </div>
         {checkedFix && firstFailure && <p className="result-first-failure">First try failed at {stepLocation(firstFailure)}. The steps below are from the fresh run.</p>}
-        {evidenceRun && evidenceRun.steps.length > 0 && (
-          <div className="result-evidence-box">
-            <h3 className="result-evidence-title">{evidenceRun.attempt === "VERIFICATION" ? "Second clean run" : "First try"}</h3>
-            <ol className="result-commands">
-            {evidenceRun.steps.map((step) => {
-              const saved = output.get(`${evidenceRun.attempt}-${step.position}-output`);
-              const line = (step.status === "FAILED" ? firstStepError(saved) : undefined) ?? setupOutput(saved)
-                ?? saved?.split(/\r\n?|\n/).find((item) => item.trim())?.trim();
-              const passed = step.status === "PASSED";
-              const failed = failedStatuses.includes(step.status);
-              const changed = checkedFix && step.command === checkedFix.added && step.readmeLines[0] === checkedFix.line;
-              return (
-                <li key={step.position}>
-                  <div className="result-command-heading">
-                    <span className={`status ${step.status.toLowerCase()}`} role="img" aria-label={statusLabel(step.status)} title={statusLabel(step.status)}>{passed ? "✓" : failed ? "×" : "–"}</span>
-                    {step.command ? <Command command={step.command} change={changed ? "added" : undefined} /> : <span>{stepText(step)}</span>}
-                    <span className="result-command-line">{stepLocation(step)}</span>
-                  </div>
-                  {step.httpStatus != null ? <p className="result-output">{step.readinessEndpoint} answered HTTP {step.httpStatus}.</p>
-                    : line ? <pre className="result-output">{line}</pre>
-                      : <p className="result-output">{step.message ?? (passed || failed ? "No output saved." : statusLabel(step.status))}</p>}
-                </li>
-              );
-            })}
-            </ol>
-          </div>
+        {!!(baseline?.steps.length || verification?.steps.length) && (
+          <section className="result-evidence-box" aria-labelledby="result-proof-table-title">
+            <h3 className="result-evidence-title" id="result-proof-table-title">The proof</h3>
+            <SetupProof baseline={baseline} verification={verification} />
+            {[baseline, verification].flatMap((run) => run?.steps ?? []).filter((step) => step.kind === "HTTP_READINESS" && step.httpStatus != null).map((step) => (
+              <p className="result-http-evidence" key={`${step.position}-${step.httpStatus}`}>{step.readinessEndpoint} answered HTTP {step.httpStatus}.</p>
+            ))}
+          </section>
         )}
         <ReportLog entries={entries} retry={retry} />
       </section>

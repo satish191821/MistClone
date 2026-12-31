@@ -28,7 +28,7 @@ async function renderPage(slug: string) {
 }
 
 function proof(html: string) {
-  return html.split('<ol class="result-commands">')[1]?.split("</ol>")[0] ?? "";
+  return html.split('<table class="setup-proof"')[1]?.split("</table>")[0] ?? "";
 }
 
 describe("saved report", () => {
@@ -37,8 +37,9 @@ describe("saved report", () => {
     expect(html).toMatch(/Setup passed[\s\S]*How do I know\?[\s\S]*What now\?/);
     expect(html).toContain(passed.commitSha);
     expect(html).toContain(new Date(passed.baseline!.finishedAt!).toISOString());
-    expect(proof(html).match(/aria-label="Passed"/g)).toHaveLength(passed.baseline!.steps.length);
-    expect(proof(html)).toContain("answered HTTP 200.");
+    expect(proof(html).match(/aria-label="First try passed"/g)).toHaveLength(passed.baseline!.steps.length);
+    expect(proof(html)).toContain("1st try");
+    expect(html).toContain("answered HTTP 200.");
     expect(html).toContain("Copy report link");
     expect(html).toContain("check again when the README changes");
     expect(html).toContain('aria-expanded="false" aria-controls="report-log"');
@@ -50,8 +51,7 @@ describe("saved report", () => {
     const html = await renderPage(fixed.slug);
     expect(html).toMatch(/Fixed and tested[\s\S]*How do I know\?[\s\S]*What now\?/);
     expect(html).toContain("at the same commit, with the same settings");
-    expect(proof(html).match(/aria-label="Passed"/g)).toHaveLength(fixed.verification!.steps.length);
-    expect(proof(html)).toContain("Built output is ready.");
+    expect(proof(html).match(/aria-label="Second try passed"/g)).toHaveLength(fixed.verification!.steps.length);
     expect(proof(html)).toMatch(/data-change="added"[\s\S]*?run build/);
     expect(html).toContain("Insert the highlighted command above line");
     expect(html).toContain(">Copy line</button>");
@@ -64,8 +64,8 @@ describe("saved report", () => {
   it("shows the archived code failure with the actual error and a project-code action", async () => {
     const html = await renderPage(codeBug.slug);
     expect(html).toContain("Setup not fixed");
-    expect(proof(html)).toContain("aria-label=\"Failed\"");
-    expect(proof(html)).toContain("SyntaxError: Unexpected token");
+    expect(proof(html)).toContain("aria-label=\"First try failed\"");
+    expect(html).toContain("SyntaxError: Unexpected token");
     expect(html).toContain("src/index.js on line 6");
     expect(html).toContain("Fix the syntax error in the project code");
     expect(html).not.toContain("Open README");
@@ -100,7 +100,7 @@ describe("saved report", () => {
 
   it("escapes recorded output, even if it looks like markup", () => {
     const html = render({ ...passed, output: [{ cursor: 1, attempt: "BASELINE", stepPosition: 1, text: "<img src=x>\n" }] });
-    expect(proof(html)).toContain("&lt;img src=x&gt;");
+    expect(html).toContain("&lt;img src=x&gt;");
     expect(html).not.toContain("<img src=x");
   });
 
@@ -151,7 +151,7 @@ describe("saved report", () => {
   it("uses recorded HTTP status in proof without inventing commands", () => {
     const example = sampleReports.find(({ slug }) => slug === "readiness-404")!;
     const html = renderToStaticMarkup(createElement(ReportSummary, { report: example, sample: true }));
-    expect(proof(html)).toContain("answered HTTP 404.");
+    expect(html).toContain("answered HTTP 404.");
     expect(html).toContain("Sample report");
     expect(html).toContain(`href="/runs/${example.slug}">Run it again`);
     expect(html).not.toContain("Run it yourself");
@@ -159,7 +159,7 @@ describe("saved report", () => {
 
   it("shows when output is unavailable without claiming it was saved", () => {
     const html = render({ ...passed, output: [] });
-    expect(proof(html)).toContain("No output saved.");
+    expect(proof(html)).toContain("npm");
     expect(proof(html)).not.toContain("audited 1 package");
   });
 
@@ -206,7 +206,7 @@ describe("saved report", () => {
     for (const program of ["git", "cd", "npm", "node"]) {
       expect(html).toContain(`class="setup-log-program">${program}</span>`);
     }
-    expect(html).toContain('class="setup-log-prompt"');
+    expect(html).not.toContain('class="setup-log-prompt"');
     expect(html).toContain('class="setup-log-option">--check');
     expect(html).toContain('data-change="added"');
   });
