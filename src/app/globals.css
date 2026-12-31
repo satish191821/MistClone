@@ -132,7 +132,7 @@ pre, figure, h1, h2, p { margin: 0; }
 .footer-brand, .footer-links { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .footer-brand a, .footer-links a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); text-decoration: none; }
 .footer-brand a:hover, .footer-links a:hover { color: var(--ink); background: transparent; }
-.footer-brand .brand-icon { width: 19px; height: 19px; padding: 3px; gap: 2px; }
+.footer-brand .brand-icon { width: 26px; height: 26px; padding: 3px; gap: 2px; }
 .footer-links { gap: clamp(10px, 2vw, 21px); }
 .footer-links a:last-child { justify-content: center; min-width: 24px; }
 .back-to-top {
@@ -216,7 +216,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 }
 .sheet-top, .sheet-bottom { display: flex; align-items: center; gap: 10px; padding: 14px 17px; }
 .sheet-top strong { display: block; font-weight: 780; line-height: 1.2; }
-.file-icon { width: 24px; height: 29px; display: grid; place-items: center; border: 1px solid var(--control-line); font: 1.18rem/1 var(--mono); }
+.file-icon { width: 24px; height: 29px; display: grid; place-items: center; border: 1px solid var(--ink); color: var(--ink); font: 800 1.18rem/1 var(--mono); }
 .sheet-repo, .sheet-label { color: var(--muted); font: .69rem/1.4 var(--mono); overflow-wrap: anywhere; }
 .sheet-label { margin-inline-start: auto; text-align: right; text-transform: uppercase; }
 .sheet-lines { width: 100%; table-layout: fixed; border-collapse: collapse; font: clamp(.71rem, 1.05vw, .88rem)/1.45 var(--mono); }

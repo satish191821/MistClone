@@ -102,6 +102,14 @@ The challenge names these eight stages.
 
 - Home starter buttons start the selected check and show its name in a logo loader. Result disclosure arrows, divider, and bottom padding reflect open state; verified reports show the green VERIFIED FIX stamp beside the headline. GPT-6 with runtime default effort; no agents. `npm test` passed 333 tests in 17 files; lint and `git diff --check` passed. [Stage notes](docs/stages/06.md#home-starter-checks-and-report-disclosures) and [ledger](docs/evidence/ledger.md#home-starter-checks-and-report-disclosures).
 
+### Runtime evidence and icon visibility
+
+- Exit 134 now needs the JavaScript heap error text for an out-of-memory outcome; exit 143 no longer maps to memory. Fixed secondary report hover contrast and enlarged theme, file, and footer icons. GPT-6 with runtime default effort; no agents. The first test run exposed an incorrect expectation about diagnosis timing; focused outcome assertions replaced it without weakening coverage. Final `npm test` passed 336 tests in 17 files; lint and whitespace checks passed. [Stage notes](docs/stages/06.md#exit-134-evidence-hover-contrast-and-icons) and [ledger](docs/evidence/ledger.md#exit-134-evidence-hover-contrast-and-icons).
+
+### Exit 134 evidence, hover contrast, and icons
+
+- Added tests that distinguish 134 with the JavaScript heap error, 134 without it, and 143. Improved report secondary hover contrast and made theme, file, and footer icons easier to see. GPT-6 with runtime default effort; no agents. [Stage notes](docs/stages/06.md#exit-134-evidence-hover-contrast-and-icons) and [ledger](docs/evidence/ledger.md#exit-134-evidence-hover-contrast-and-icons).
+
 ### Stage 5 security review
 
 - The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).

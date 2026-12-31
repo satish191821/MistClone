@@ -142,16 +142,16 @@ describe("clean README replay", () => {
     expect(prepareVerification).not.toHaveBeenCalled();
   });
 
-  it.each([137, 143, -9])("treats a killed process (%i) as an environment limit without diagnosis", async (exitCode) => {
-    const { runner, state, tick } = fixture();
-    const diagnose = vi.fn();
-    Object.assign(runner, { diagnose });
-    await tick();
-    runner.observe.mockResolvedValueOnce({ output: Buffer.from("build killed"), result: { state: "FAILED", exitCode, httpStatus: null, truncated: false } });
-    await tick();
-    await tick();
-    expect(diagnose).not.toHaveBeenCalled();
-    expect(toReport(state())).toMatchObject({ verdict: "UNVERIFIED", message: "Our computer ran out of memory. This doesn't mean your README is wrong." });
+  it.each([
+    [137, "build killed", true],
+    [-9, "build killed", true],
+    [134, "FATAL ERROR: JavaScript heap out of memory", true],
+    [134, "build killed", false],
+    [143, "build killed", false],
+  ] as const)("classifies exit code %i as out of memory only with matching evidence", (exitCode, output, outOfMemory) => {
+    const result = setupOutcome({ kind: "COMMAND" } as never, { state: "FAILED", exitCode, httpStatus: null, truncated: false }, output);
+    expect(result.status).toBe(outOfMemory ? "INCOMPLETE" : "FAILED");
+    expect(result.message?.includes("ran out of memory")).toBe(outOfMemory);
   });
 
   it.each(["COMMAND", "HTTP_READINESS"] as const)("explains the %s time limit without blaming the README", (kind) => {

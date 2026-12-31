@@ -61,6 +61,7 @@
 .result-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 .report-page .button { justify-self: start; min-height: 44px; }
 .report-page .button.secondary, .report-page .button.secondary:hover { background: transparent; }
+.report-page .button.secondary:hover { color: var(--ink); background: var(--mist); }
 #report-log .setup-log { border-radius: 0; }
 #report-log .setup-log-output { max-height: 440px; }
 .result-retry-error p { color: var(--muted); font-size: .84rem; }

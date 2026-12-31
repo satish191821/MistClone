@@ -49,7 +49,7 @@ export function appendOutput(
 }
 
 export function setupOutcome(step: Step, result: StepEvidence, output: string): Pick<Step, "status" | "message"> {
-  if (result.state === "FAILED" && (result.exitCode === 137 || result.exitCode === 143 || result.exitCode === -9)) return {
+  if (result.state === "FAILED" && (result.exitCode === 137 || result.exitCode === -9 || (result.exitCode === 134 && output.includes("JavaScript heap out of memory")))) return {
     status: "INCOMPLETE",
     message: "Our computer ran out of memory. This doesn't mean your README is wrong.",
   };

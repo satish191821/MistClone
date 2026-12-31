@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -12,6 +13,14 @@ import { realReports } from "../src/lib/real-reports";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+
+it("keeps the navigation, file, and footer brand icons easy to see", () => {
+  const navigation = readFileSync(new URL("../src/app/site-navigation.tsx", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  expect(navigation.match(/width="22" height="22"[^>]*strokeWidth="2\.2"/g)).toHaveLength(2);
+  expect(styles).toContain(".file-icon { width: 24px; height: 29px; display: grid; place-items: center; border: 1px solid var(--ink); color: var(--ink); font: 800 1.18rem/1 var(--mono); }");
+  expect(styles).toContain(".footer-brand .brand-icon { width: 26px; height: 26px;");
+});
 
 describe("marked README", () => {
   it("keeps the original and corrected command at the same README line with their respective marks", () => {

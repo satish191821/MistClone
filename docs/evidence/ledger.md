@@ -336,3 +336,11 @@ Main model: GPT-6. Reasoning effort: runtime default. No agents. Restored the lo
 ## Home starter checks and report disclosures
 
 Main model: GPT-6. Reasoning effort: runtime default. No agents. Starter buttons now immediately submit and show a named loader. Report disclosures show open-state arrows, line, and bottom padding without a closed-state strip. The verified report headline alone receives the green VERIFIED FIX stamp. `npm test` passed 333 tests in 17 files; lint and `git diff --check` passed. [Stage notes](../stages/06.md#home-starter-checks-and-report-disclosures).
+
+## Runtime evidence and icon visibility
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Exit 134 is classified as memory only with the JavaScript heap error text; 143 is not. Fixed secondary report hover contrast and enlarged sun/moon, file, and footer icons. Checks pending. [Stage notes](../stages/06.md#runtime-evidence-and-icon-visibility).
+
+## Exit 134 evidence, hover contrast, and icons
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Added exit 134 with/without heap output and exit 143 cases. Fixed report secondary hover colors and updated theme, file, and footer icon visibility. The first test run exposed an incorrect expectation about diagnosis timing; direct outcome assertions replaced it without weakening coverage. Final `npm test` passed 336 tests in 17 files; lint and `git diff --check` passed. [Stage notes](../stages/06.md#exit-134-evidence-hover-contrast-and-icons).
