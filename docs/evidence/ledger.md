@@ -316,3 +316,7 @@ Find the evidence commit with `git log -1 --format=%H --grep="^test: record Buil
 ## Stage 6.2 timeout wording follow-up
 
 [Readiness timeout wording and regression check](../stages/06.md#stage-62-timeout-wording-follow-up).
+
+## Stage 6.4 README rewrite
+
+Main model and effort are unknown in available task metadata. No agents. Rewrote README with current support limits, survey results, repeatable check instructions, and all eight stage statuses. Preserved the existing home README preview colors. `npm test` passed all 331 tests in 17 files; `git diff --check` passed. No deployment. [Stage notes](../stages/06.md#stage-64-readme-rewrite).

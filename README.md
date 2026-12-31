@@ -1,22 +1,44 @@
-# MistClone
+Test your README before your users do.
 
-MistClone checks whether a public GitHub repository’s README setup works. It pins the commit, runs the documented commands in a fresh Vercel Sandbox, and shows the first failure in a shareable report. When the evidence supports a README edit, MistClone shows the exact diff and reruns the full amended setup in a second clean sandbox at the same commit. The report shows **Verified fix** only if every required step passes.
+[Open MistClone](https://mistclone.vercel.app) · [Watch a real check](https://mistclone.vercel.app/runs/a0d1cb45-20ef-47f5-bf10-71739addcdc5)
 
-[Open MistClone](https://mistclone.vercel.app) · [See example reports](https://mistclone.vercel.app/examples)
+## What it does
 
-## Supported repositories
+1. **Run** the README setup at a pinned commit in a fresh sandbox.
+2. **Find** the first failed step and show its output.
+3. **Fix** the README with an exact proposed diff when the evidence supports one.
+4. **Prove** the change by running the full setup from step one in a second clean sandbox. MistClone marks it verified only if every required step passes.
 
-MistClone supports public GitHub repositories with a root `package.json`, a root `package-lock.json` or `npm-shrinkwrap.json`, and an ordered Linux npm setup in README code blocks. If the setup is unclear, AI can select the relevant commands before admission. The check and report show the selected and omitted lines. A passing result covers the selected commands. Checks run without credentials or interactive input, with outbound access limited to the npm registry.
+## Who it is for
 
-An unsupported result explains what blocked the check and lets you try another repository.
+- Maintainers checking a project before a release.
+- Students checking a repo before a recruiter opens it.
+- Hackathon teams checking a project before judging.
 
-## Testing and local development
+## Limits
 
-Run `npm run dev` and open [the local site](http://127.0.0.1:3000). Use `npm run lint` and `npm run typecheck` to check source changes.
+| Limit | Current support |
+| --- | --- |
+| Repositories | Public GitHub repositories for Node.js, with a root `package.json` and `package-lock.json` or `npm-shrinkwrap.json`. |
+| Setup | One ordered Linux npm setup in README code blocks. Commands that need credentials, interactive input, or an external database are not supported. |
+| README size | Up to 128 KiB; each line can be up to 8,192 characters. |
+| Pinned project archive | Up to 16 MiB. |
+| Check rate | 5 checks per network each hour; 30 checks across the site each day. |
+| Network access | Sandbox setup commands can reach the npm registry. |
+
+## 100 real projects
+
+The pre-check accepted 48 of 100 pinned public projects: 31 with setup steps and 17 with install steps only. It did not accept the other 52. **Accepted means the pre-check admitted a project; it does not mean its setup passed.** The survey did not run repository commands. [Read the results and method](docs/evidence/repository-precheck-100.md).
+
+## Check it yourself
+
+1. Open [MistClone](https://mistclone.vercel.app).
+2. Submit a public GitHub repository URL that meets the limits above.
+3. Open the report and review the pinned commit, step output, and result. If MistClone proposes a README diff, the report shows whether the full second run passed.
 
 ## Setup
 
-From the repository root, use Node.js 24 and npm.
+Use Node.js 24 from the repository root:
 
 ```bash
 npm ci
@@ -24,19 +46,6 @@ npm test
 npm run build
 ```
 
-## Read a report
+## How it was built
 
-**How do I know?** shows the date, pinned commit, and recorded status and output for each step. For a verified fix, the top section lists the steps from the second, clean run. Open **Full log** for the original failure and both attempts, and **Technical details** for the exact README diff and runtime profile. **What now?** gives the next action for the result you got.
-
-## Optional real checks
-
-The setup above and the saved examples work without service credentials. To submit live repository checks from your own MistClone instance, configure these server-side settings.
-
-| Setting | Purpose |
-| --- | --- |
-| `SUPABASE_URL` | Supabase project URL. Apply the migrations in [supabase/migrations](supabase/migrations/) to your project before enabling submissions. |
-| `SUPABASE_SECRET_KEY` | Supabase server secret for admission, run storage, and reports. |
-| `VERCEL_OIDC_TOKEN` | Authorizes Vercel Sandbox to start a new session per attempt. Vercel supplies the token on its platform. For local development, link your Vercel project and pull a development token. [Vercel Sandbox authentication](https://vercel.com/docs/sandbox/concepts/authentication). |
-| `OPENAI_API_KEY` | Enables README command selection during pre-check and diagnosis of failed runs. |
-
-Keep secrets in an ignored local configuration file such as `.env.local` or in your hosting provider’s server-side settings. Keep them out of the repository and the sandbox. For a local check, start `npm run dev` and open [http://127.0.0.1:3000](http://127.0.0.1:3000).
+MistClone was built with Codex in eight stages. Stages 1–3 are done. Stages 4–6 are not done yet; their checklists still have open work. Stages 7–8 are planned and not done yet. See the [stage notes](docs/stages/) and the [task ledger](docs/evidence/ledger.md).
