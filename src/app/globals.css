@@ -476,6 +476,10 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .detail-page > .button { margin-top: 15px; }
 
 .brand-loader { display: inline-flex; align-items: center; gap: 10px; }
+.submission-overlay { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--mist) 85%, transparent); }
+.submission-overlay .brand-loader { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: min(100%, 34rem); color: var(--ink); font-size: 1.2rem; font-weight: 700; line-height: 1.35; text-align: center; }
+.submission-overlay .brand-loader-mark { width: 96px; height: 96px; gap: 9px; padding: 17px 19px; border-width: 2px; }
+.submission-overlay .brand-loader-mark span { height: 5px; }
 .brand-loader-mark { display: grid; align-content: center; gap: 3px; width: 31px; height: 31px; padding: 6px 7px; border: 1px solid var(--marker-ink); background: var(--yellow); }
 .brand-loader-mark span { display: block; height: 2px; background: var(--marker-ink); transform-origin: left center; }
 .brand-loader-mark span:last-child { width: 62%; }

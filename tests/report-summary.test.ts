@@ -232,10 +232,23 @@ describe("saved report", () => {
     expect(html).toContain('data-change="added"');
   });
 
-  it("starts a selected home sample immediately and shows its named loader", () => {
+  it("covers a pending submission with the shared full-screen loader and clears it on errors", () => {
     const source = readFileSync(new URL("../src/app/submit-form.tsx", import.meta.url), "utf8");
-    expect(source).toMatch(/setRepositoryUrl\(url\);\s*void submit\(undefined, url, label\);/);
-    expect(source).toContain("Starting ${startingSample}…");
+    const styles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+    expect(source).toMatch(/setRepositoryUrl\(url\);\s*void submit\(undefined, url\);/);
+    expect(source).toContain('className="submission-overlay" role="status" aria-live="polite"');
+    expect(source).toContain('label={slow ? "Still working, this one takes longer" : "Reading the README…"}');
+    expect(source).not.toContain("starter-loading");
+    expect(source).toContain("setSubmitting(false);");
+    expect(styles).toContain(".submission-overlay { position: fixed; inset: 0; z-index: 10000;");
+    expect(styles).toContain("var(--mist) 85%, transparent");
+    expect(styles).toContain("width: 96px; height: 96px;");
+    expect(styles).toContain("font-size: 1.2rem;");
+  });
+
+  it("uses the requested browser tab icon", () => {
+    const icon = readFileSync(new URL("../src/app/icon.svg", import.meta.url), "utf8");
+    expect(icon).toBe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f9e650"/><path d="M7 10h18M7 16h18M7 22h11" stroke="#191c20" stroke-width="3"/></svg>\n');
   });
 
   it("shows disclosure arrows only with open dividers", () => {

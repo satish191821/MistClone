@@ -25,6 +25,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
+The latest Stage 6 task adds a full-screen submission loader and the yellow three-line browser tab icon. See [stage notes](docs/stages/06.md#submission-overlay-and-browser-tab-icon) and [ledger](docs/evidence/ledger.md#submission-overlay-and-browser-tab-icon). No deployment was requested.
+
 The current Stage 6 task updates the stamp animation, check outcome card, and verified result headline at phone widths. See [stage notes](docs/stages/06.md#stamp-and-check-outcome-motion) and [ledger](docs/evidence/ledger.md#stamp-and-check-outcome-motion). No deployment was requested.
 
 Out-of-memory classification now requires heap evidence for exit 134 and excludes 143. Report secondary button hover uses ink on mist. Theme, file, and footer icons are more visible. See [stage notes](docs/stages/06.md#exit-134-evidence-hover-contrast-and-icons) and [ledger](docs/evidence/ledger.md#exit-134-evidence-hover-contrast-and-icons).

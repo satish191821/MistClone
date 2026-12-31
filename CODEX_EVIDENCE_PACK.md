@@ -106,6 +106,10 @@ The challenge names these eight stages.
 
 - Exit 134 now needs the JavaScript heap error text for an out-of-memory outcome; exit 143 no longer maps to memory. Fixed secondary report hover contrast and enlarged theme, file, and footer icons. GPT-6 with runtime default effort; no agents. The first test run exposed an incorrect expectation about diagnosis timing; focused outcome assertions replaced it without weakening coverage. Final `npm test` passed 336 tests in 17 files; lint and whitespace checks passed. [Stage notes](docs/stages/06.md#exit-134-evidence-hover-contrast-and-icons) and [ledger](docs/evidence/ledger.md#exit-134-evidence-hover-contrast-and-icons).
 
+### Submission overlay and browser tab icon
+
+- Replaced the in-button and example loaders with a fixed 85% theme-color overlay, centered 96px BrandLoader, and the requested immediate and eight-second messages. Added the specified `src/app/icon.svg`. GPT-6 with runtime default effort; no agents. The single `npm test` passed 340 tests in 17 files; lint and `git diff --check` passed. [Stage notes](docs/stages/06.md#submission-overlay-and-browser-tab-icon) and [ledger](docs/evidence/ledger.md#submission-overlay-and-browser-tab-icon).
+
 ### Stamp and check outcome motion
 
 - Updated the shared paper stamp animation, retained both home delays, started the How it works stamp when it enters view, and delayed the report stamp by `.4s`. Restyled the check outcome as a raised sheet with a filled icon and short entrance. Kept “Fixed and tested” together on phones and moved its stamp below. New motion is disabled for reduced-motion preferences. GPT-6 with runtime default effort; no agents. The single `npm test` passed 339 tests in 17 files; lint and `git diff --check` passed. [Stage notes](docs/stages/06.md#stamp-and-check-outcome-motion) and [ledger](docs/evidence/ledger.md#stamp-and-check-outcome-motion).
