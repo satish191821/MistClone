@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import ExamplesPage from "../src/app/examples/page";
 import HowItWorksPage from "../src/app/how-it-works/page";
 import { MarkedReadme } from "../src/app/marked-readme";
@@ -11,6 +11,7 @@ import { sampleReports } from "../src/lib/sample-reports";
 import { realReports } from "../src/lib/real-reports";
 
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe("marked README", () => {
   it("keeps the original and corrected command at the same README line with their respective marks", () => {
@@ -92,9 +93,9 @@ describe("sample report pages", () => {
   it("renders the archived code bug as unverified without a README diff", async () => {
     const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
-    expect(html).toContain("What went wrong.");
+    expect(html).toContain("<dt>What broke</dt><dd><code>SyntaxError: Unexpected token");
     expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
-    expect(html).toContain("Fix the code issue described above, then run the check again.");
+    expect(html).toContain("No verified README change is available.");
     expect(html).not.toContain("<dt>Time</dt>");
     expect(html).not.toContain("fix the problem before trying again");
     expect(html).toContain("No README diff available.");

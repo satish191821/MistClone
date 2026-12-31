@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { repositoryName, statusLabel } from "../lib/presentation";
 import type { Report, Step } from "../lib/types";
 import { CommandText } from "./command-text";
 import { VerdictMark } from "./evidence";
+import { ExampleReportLink } from "./example-report-link";
 
 function Mark({ step, className, fixed = false }: { step: Step; className: string; fixed?: boolean }) {
   const symbols: Partial<Record<Step["status"], string>> = { PASSED: "✓", FAILED: "×", UNRUN: "–" };
@@ -110,7 +110,7 @@ export function MarkedReadme({ report }: { report: Report }) {
       </table>
       <div className="sheet-bottom">
         <VerdictMark verdict={report.verdict} />
-        <Link href={`/reports/${report.slug}`}>Inspect report <span aria-hidden="true">→</span></Link>
+        <ExampleReportLink slug={report.slug}>Inspect report <span aria-hidden="true">→</span></ExampleReportLink>
       </div>
     </figure>
   );

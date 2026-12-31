@@ -5,7 +5,7 @@ import { logClockTime, SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
 import { CheckStepEvidence } from "../src/app/runs/[runKey]/check-step-evidence";
 import { CheckWorkspace } from "../src/app/runs/[runKey]/check-workspace";
-import { checkStages, failureReason, setupLog } from "../src/lib/check-display";
+import { checkStages, failureReason, firstStepError, setupLog } from "../src/lib/check-display";
 import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
@@ -21,9 +21,11 @@ describe("check and result evidence", () => {
     const progress = sampleProgress(report, playbackLength(report));
     const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
     if (report.verdict === "VERIFIED_FIX") {
-      expect(html).not.toContain("check-banner-fail");
+      expect(html).toContain('class="check-outcome tone-proved"');
     } else {
-      expect(html).toContain("class=\"check-banner check-banner-fail\"");
+      expect(html).toContain('class="check-outcome tone-broken"');
+      expect(html).toContain("<pre>SyntaxError: Unexpected token");
+      expect(html.indexOf("check-outcome")).toBeLessThan(html.indexOf('aria-label="Check steps"'));
       expect(html).toContain(report.diagnosis!);
     }
   });
@@ -36,11 +38,19 @@ describe("check and result evidence", () => {
       .toBe("This command failed. Looking for the reason.");
   });
 
-  it("hides a verified failure banner in the completed report view", () => {
+  it("shows the proved edit in the same box after the check completes", () => {
     const report = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
     const progress = sampleProgress(report, playbackLength(report));
     expect(progress.verdict).toBe("VERIFIED_FIX");
-    expect(renderToStaticMarkup(createElement(CheckWorkspace, { progress }))).not.toContain("check-banner-fail");
+    const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
+    expect(html).not.toContain('class="check-outcome tone-broken"');
+    expect(html).toMatch(/Added <code>.*?build<\/code> before README line .*?Every required step passed in a fresh sandbox/);
+  });
+
+  it("selects the first diagnostic line without echo, progress, or npm metadata", () => {
+    expect(firstStepError("> npm test\r\nnpm error code 1\r\n  SyntaxError: Unexpected token\r\nError: later"))
+      .toBe("SyntaxError: Unexpected token");
+    expect(firstStepError("added 3 packages\nProcess exited with code 1.")).toBeUndefined();
   });
 
   it("uses short waiting copy while diagnosis is in progress", () => {

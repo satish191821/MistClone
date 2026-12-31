@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { checkHeading, checkStages, durationLabel, failureReason, firstFailure, lineRange, setupLog } from "../../../lib/check-display";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { checkHeading, checkStages, durationLabel, failureReason, firstFailure, firstStepError, lineRange, setupLog, stepText } from "../../../lib/check-display";
 import { repositoryName } from "../../../lib/presentation";
 import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 import { SetupLog } from "../../setup-log";
+import { CommandText } from "../../command-text";
 import { CheckStepEvidence } from "./check-step-evidence";
 import "./check-workspace.css";
 
@@ -18,11 +19,13 @@ function jumpToLog(id: string, focus = false) {
   }
 }
 
-export function CheckWorkspace({ progress, sample = false, realReplay = false, stopped = false, finishedLabel, action, notice }: {
+export function CheckWorkspace({ progress, sample = false, realReplay = false, stopped = false, paused = false, onInspect, finishedLabel, action, notice }: {
   progress: RunProgress;
   sample?: boolean;
   realReplay?: boolean;
   stopped?: boolean;
+  paused?: boolean;
+  onInspect?: () => void;
   finishedLabel?: string;
   action?: ReactNode;
   notice?: ReactNode;
@@ -36,7 +39,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
     const timer = window.setInterval(() => setLiveElapsed(Date.now() - startedAt), 1000);
     return () => window.clearInterval(timer);
   }, [createdAt, phase, sample, stopped]);
-  const active = !stopped && phase !== "COMPLETE";
+  const active = !stopped && !paused && phase !== "COMPLETE";
   const elapsed = phase === "COMPLETE" ? progress.elapsedMs : liveElapsed;
   const failureRun = firstFailure(verification) ? verification : baseline;
   const failed = firstFailure(failureRun);
@@ -57,11 +60,18 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
   const previous = available[currentIndex - 1]?.id;
   const next = available[currentIndex + 1]?.id;
   const entries = setupLog(progress, stages);
+  const error = failed && failureRun
+    ? firstStepError(entries.find(({ id }) => id === `${failureRun.attempt}-${failed.position}-output`)?.text)
+    : undefined;
+  const reason = failed && failureRun
+    ? failureReason(failed, failureRun, progress.output, failureRun === baseline ? progress.diagnosis : null, phase === "DIAGNOSING")
+    : null;
 
-  function pickStage(id: string) {
+  const pickStage = useCallback((id: string) => {
+    onInspect?.();
     setPicked(id);
     jumpToLog(id);
-  }
+  }, [onInspect]);
 
   useEffect(() => {
     function onArrow(event: KeyboardEvent) {
@@ -75,7 +85,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
     }
     window.addEventListener("keydown", onArrow);
     return () => window.removeEventListener("keydown", onArrow);
-  }, [previous, next]);
+  }, [pickStage, previous, next]);
 
   return (
     <div className="setup-page check-workspace">
@@ -90,6 +100,26 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
         </div>
         {action && <div className="check-heading-actions">{action}</div>}
       </header>
+      {(verified || failed) && (
+        <section className={`check-outcome ${verified ? "tone-proved" : "tone-broken"}`} aria-live="polite" aria-atomic="true">
+          <span className="check-outcome-icon" aria-hidden="true">{verified ? "✓" : "!"}</span>
+          <div className="check-outcome-copy">
+            {verified ? (
+              <>
+                <strong>Verified fix</strong>
+                <p>{verified.kind === "insert" ? <>Added <code><CommandText command={verified.added} /></code> before README line {verified.line}.</> : <>Changed README line {verified.line} to <code><CommandText command={verified.added} /></code>.</>} Every required step passed in a fresh sandbox.</p>
+              </>
+            ) : failed && (
+              <>
+                <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed</strong>
+                <code className="check-outcome-command"><CommandText command={stepText(failed)} /></code>
+                {error && <pre>{error}</pre>}
+                {reason && reason !== error && <p>{reason}</p>}
+              </>
+            )}
+          </div>
+        </section>
+      )}
       <nav aria-label="Check steps">
         <ol className="check-track" role="list">
           {stages.map(({ id, name, status }, index) => (
@@ -106,12 +136,6 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
         </ol>
       </nav>
       {notice}
-      {failed && failureRun && (!verified || current.id === "sandbox-1" || current.id === "ai-fix") && (
-        <p className="check-banner check-banner-fail">
-          <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed.</strong>{" "}
-          {failureReason(failed, failureRun, progress.output, progress.diagnosis, phase === "DIAGNOSING")}
-        </p>
-      )}
       <div className="check-panels setup-card">
         <section className="check-plan" aria-labelledby="setup-plan-title">
           <header className="setup-panel-heading">
@@ -123,9 +147,9 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
             </div>
           </header>
           <CheckStepEvidence key={current.id} stage={current} progress={progress} sample={sample} active={active}
-            verified={verified} onLog={(id) => jumpToLog(id, true)} />
+            verified={verified} onLog={(id) => { onInspect?.(); jumpToLog(id, true); }} />
         </section>
-        <SetupLog entries={entries} live active={active} autoFollow={!manual} stageId={current.id} />
+        <SetupLog entries={entries} live active={active} paused={paused} autoFollow={!manual} stageId={current.id} onInspect={onInspect} />
       </div>
     </div>
   );

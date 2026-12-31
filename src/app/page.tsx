@@ -2,6 +2,7 @@ import Link from "next/link";
 import { findRealReport } from "../lib/real-reports";
 import { repositoryName, verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
+import { ExampleReportLink } from "./example-report-link";
 import { HomeReadmePreview } from "./home-readme-preview";
 import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
@@ -56,7 +57,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="home-section-heading">
           <h2 id="home-report">A report you can share. <span>With the change ready to copy.</span></h2>
           <p>It shows both tries, the first error and the README change, so anyone can check it for themselves.</p>
-          <Link className="home-link" href={`/reports/${preview.slug}`}>Open the sample report <span aria-hidden="true">→</span></Link>
+          <ExampleReportLink className="home-link" slug={preview.slug}>Open the sample report <span aria-hidden="true">→</span></ExampleReportLink>
         </div>
         <HomeReadmePreview diff={preview.readmeDiff!} copyCommand={fixedCommand ?? undefined} animate />
       </section>
@@ -68,12 +69,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             const report = findRealReport(slug)!;
             return (
               <li key={slug}>
-                <Link href={`/reports/${slug}`}>
-                  <strong>{repositoryName(report.repositoryUrl)}</strong>
+                <ExampleReportLink slug={slug}>
+                  <strong>{repositoryName(report.repositoryUrl).split("/").at(-1)}</strong>
                   <span className="home-example-outcome">{summary}</span>
                   <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
                   <span className="row-arrow" aria-hidden="true">→</span>
-                </Link>
+                </ExampleReportLink>
               </li>
             );
           })}

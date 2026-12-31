@@ -73,6 +73,8 @@ Stage 3 closeout raises live Supabase admission to 5 checks per visitor per roll
 
 Stage 3.22 refines the home input and examples, adds the badge and terminal previews, footer and Back to top link, and moves square report retry buttons beside the verdict. Checked both themes and phone-width layouts using saved replays. [Stage 3.22 notes](docs/stages/03.md#stage-322-home-and-report-polish), [ledger](docs/evidence/ledger.md#stage-322-home-and-report-polish).
 
+The Stage 3.22 follow-up adds four report rows and an in-flow check outcome box. Home and Examples open a short saved replay with Skip to result, and inspection pauses playback. Shared report links and reduced-motion visits go straight to the result. [Stage notes](docs/stages/03.md#stage-322-replay-and-check-outcomes), [ledger](docs/evidence/ledger.md#stage-322-replay-and-check-outcomes).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

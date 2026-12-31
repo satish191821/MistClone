@@ -18,6 +18,10 @@ const { readPublishedReport, readRunProgress } = vi.hoisted(() => ({
   readRunProgress: vi.fn<(runKey: string) => Promise<RunProgress | null>>(),
 }));
 vi.mock("../src/lib/server/run-service", () => ({ readPublishedReport, readRunProgress }));
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/navigation")>(),
+  useRouter: () => ({ replace: vi.fn() }),
+}));
 
 const example = sampleReports[1];
 const baseline = example.baseline!;
@@ -48,7 +52,17 @@ describe("live run evidence", () => {
     expect(html).toContain("mistclone-demo-missing-build");
     expect(html).toContain("Replay of a real check");
     expect(html).toContain("Stop check");
+    expect(html).not.toContain("Skip to result");
   });
+  it.each(["healthy-setup", "verified-setup", "unverified-setup", "a0d1cb45-20ef-47f5-bf10-71739addcdc5"])(
+    "offers an immediate result link from the quick replay of %s",
+    async (runKey) => {
+      const page = await RunPage({ params: Promise.resolve({ runKey }), searchParams: Promise.resolve({ preview: "1" }) });
+      const html = renderToStaticMarkup(page);
+      expect(html).toContain(`href="/reports/${runKey}">Skip to result</a>`);
+      expect(html).not.toContain("Stop check");
+    },
+  );
   it("replays the real broken demo and serves its original result without storage", async () => {
     const slug = brokenReadmeReport.slug;
     readRunProgress.mockClear();
@@ -219,7 +233,8 @@ describe("live run evidence", () => {
     const attempt = renderToStaticMarkup(createElement(CheckStepEvidence, {
       stage: checkStages(progress)[2], progress, sample: false, active: false, verified: null, onLog: () => {},
     }));
-    expect(html).toContain('<strong>README line 11 failed.</strong> npm could not find the compile script.');
+    expect(html).toContain('<strong>README line 11 failed</strong>');
+    expect(html).toContain("npm could not find the compile script.");
     expect(attempt).toContain('aria-label="First try not reached"');
     expect(attempt).toContain('aria-label="First try skipped"');
     expect(html).toContain("Failed on README line 11");
@@ -237,7 +252,7 @@ describe("live run evidence", () => {
     expect(cancelled).toContain("Check stopped");
     expect(cancelled).toContain('id="log-BASELINE-1-output"');
     expect(cancelled).not.toContain('id="log-BASELINE-2"');
-    expect(cancelled).not.toContain("check-banner-fail");
+    expect(cancelled).not.toContain('class="check-outcome tone-broken"');
   });
 
   it("shows diagnosis progress and marks the fix verified only after the second try", () => {

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { repositoryName, verdictLabels } from "../../lib/presentation";
 import { realReports } from "../../lib/real-reports";
 import { sampleReports } from "../../lib/sample-reports";
+import { ExampleReportLink } from "../example-report-link";
 
 export const metadata = { title: "Examples" };
 
@@ -30,12 +30,12 @@ export default function ExamplesPage() {
       <ul className="example-list real-example-list">
         {realReports.map((report) => (
           <li className="example-card" key={report.slug}>
-            <Link href={`/reports/${report.slug}`} className="example-link">
+            <ExampleReportLink slug={report.slug} className="example-link">
               <strong>{repositoryName(report.repositoryUrl)}</strong>
               <span className="example-description">{descriptions[report.slug]}</span>
               <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
               <span className="row-arrow" aria-hidden="true">→</span>
-            </Link>
+            </ExampleReportLink>
           </li>
         ))}
       </ul>
@@ -45,12 +45,12 @@ export default function ExamplesPage() {
         <ul className="example-list practice-example-list">
           {sampleReports.map((report) => (
             <li key={report.slug}>
-              <Link href={`/reports/${report.slug}`} className="example-link">
+              <ExampleReportLink slug={report.slug} className="example-link">
                 <strong>{repositoryName(report.repositoryUrl).split("/").at(-1)}</strong>
                 <span className="example-description">{descriptions[report.slug]}</span>
                 <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
                 <span className="row-arrow" aria-hidden="true">→</span>
-              </Link>
+              </ExampleReportLink>
             </li>
           ))}
         </ul>

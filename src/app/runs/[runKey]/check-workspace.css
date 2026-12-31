@@ -54,8 +54,28 @@ body:has(.check-workspace) .site-footer { display: none; }
 .check-track [data-status="Waiting"] span:not(.check-track-arrow) { background: transparent; }
 .check-workspace .setup-log-entry:focus { outline: 1px solid var(--blue); outline-offset: 2px; }
 .check-banner { padding: 11px 13px; border-radius: 6px; font-size: .84rem; background: var(--sheet); }
-.check-banner-fail { color: var(--red); background: var(--red-wash); }
-.check-panels { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); overflow: hidden; }
+.check-outcome {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  flex: none;
+  padding: 10px 13px;
+  border: 1px solid var(--tone);
+  border-inline-start-width: 4px;
+  background: var(--tone-wash);
+  color: var(--tone);
+  font-size: .85rem;
+}
+.check-outcome-icon { display: grid; place-items: center; width: 21px; height: 21px; border: 1.5px solid; border-radius: 50%; font-weight: 850; }
+.check-outcome-copy { display: grid; gap: 3px; }
+.check-outcome-copy p, .check-outcome-command { color: var(--ink); }
+.check-outcome-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .check-outcome { animation: check-outcome-enter .22s ease-out both; }
+}
+@keyframes check-outcome-enter { from { opacity: 0; transform: translateY(-6px); } }
+.check-panels { flex: 1; min-height: 220px; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); overflow: hidden; }
 .check-plan { min-height: 0; display: flex; flex-direction: column; }
 .check-plan .setup-panel-heading { flex: none; flex-wrap: wrap; padding-block: 8px; }
 .check-walk-controls { display: flex; gap: 5px; flex-wrap: wrap; }

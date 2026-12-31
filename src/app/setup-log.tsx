@@ -21,12 +21,14 @@ function TerminalText({ text }: { text: string }) {
   });
 }
 
-export function SetupLog({ entries, live = false, active = false, autoFollow = true, stageId }: {
+export function SetupLog({ entries, live = false, active = false, paused = false, autoFollow = true, stageId, onInspect }: {
   entries: LogEntry[];
   live?: boolean;
   active?: boolean;
+  paused?: boolean;
   autoFollow?: boolean;
   stageId?: string;
+  onInspect?: () => void;
 }) {
   const [feedback, setFeedback] = useState("");
   const [clock, setClock] = useState<Intl.DateTimeFormat>();
@@ -47,11 +49,11 @@ export function SetupLog({ entries, live = false, active = false, autoFollow = t
     const panel = viewport.current;
     const previous = previousView.current;
     previousView.current = { active, autoFollow, stageId };
-    if (!live || !panel) return;
+    if (!live || !panel || paused) return;
     const finished = !active && (previous === null || previous.active);
     const resume = !previous?.autoFollow || previous.stageId !== stageId;
     if (finished || (active && autoFollow && (resume || follow.current))) panel.scrollTop = panel.scrollHeight;
-  }, [entries, live, active, autoFollow, stageId]);
+  }, [entries, live, active, paused, autoFollow, stageId]);
 
   async function copy() {
     const text = entries.map((entry) => [logClockTime(entry.time, clock), entry.text].filter(Boolean).join("  ")).join("\n");
@@ -64,7 +66,8 @@ export function SetupLog({ entries, live = false, active = false, autoFollow = t
   }
 
   return (
-    <section className="setup-log" aria-labelledby="setup-log-title">
+    <section className="setup-log" aria-labelledby="setup-log-title" onClick={onInspect} onPointerDown={onInspect} onWheel={onInspect}
+      onKeyDown={(event) => { if (event.key !== "Tab" && event.key !== "Escape") onInspect?.(); }}>
       <header className="setup-panel-heading">
         <h2 id="setup-log-title">{live ? "Live log" : "Run log"}</h2>
         <span role="status">{feedback}</span>

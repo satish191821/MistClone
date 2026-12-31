@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CommandText } from "../src/app/command-text";
+import { ExampleReportLink } from "../src/app/example-report-link";
 import { fixedReadmeExcerpt, HomeReadmePreview } from "../src/app/home-readme-preview";
 import Home from "../src/app/page";
 import { SiteNavigation } from "../src/app/site-navigation";
@@ -11,7 +12,8 @@ import { sampleReports } from "../src/lib/sample-reports";
 import { realReports } from "../src/lib/real-reports";
 import { repositoryName } from "../src/lib/presentation";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
+const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/" }));
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -56,10 +58,11 @@ describe("home", () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
     const examples = html.slice(html.indexOf('<section id="examples"'), html.indexOf('<section id="support"'));
     for (const { slug, repositoryUrl } of realReports) {
-      expect(examples).toContain(`href="/reports/${slug}"><strong>${repositoryName(repositoryUrl)}</strong>`);
+      expect(examples).toContain(`href="/reports/${slug}"><strong>${repositoryName(repositoryUrl).split("/").at(-1)}</strong>`);
     }
     expect(examples.match(/class="home-example-outcome">[^<]+\.<\/span>/g)).toHaveLength(5);
     expect(examples).not.toContain("Real report");
+    expect(examples).not.toContain(">satish191821/");
     expect(examples).not.toContain("Sample ·");
     expect(examples).not.toContain("healthy-setup");
   });
@@ -67,6 +70,23 @@ describe("home", () => {
   it("fills the repository link when starting another real check", async () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ repositoryUrl: "https://github.com/owner/repo" }) }));
     expect(html).toContain('name="repositoryUrl" value="https://github.com/owner/repo"');
+  });
+
+  it.each([
+    { reducedMotion: false, ctrlKey: false, quickReplay: true },
+    { reducedMotion: true, ctrlKey: false, quickReplay: false },
+    { reducedMotion: false, ctrlKey: true, quickReplay: false },
+  ])("honors reduced motion and modified clicks on example links ($reducedMotion, $ctrlKey)", ({ reducedMotion, ctrlKey, quickReplay }) => {
+    const matchMedia = vi.fn(() => ({ matches: reducedMotion }));
+    vi.stubGlobal("window", { matchMedia });
+    push.mockClear();
+    const link = ExampleReportLink({ slug: "verified-setup", children: "Example" });
+    const preventDefault = vi.fn();
+    link.props.onClick({ button: 0, ctrlKey, preventDefault });
+    expect(link.props.href).toBe("/reports/verified-setup");
+    expect(push.mock.calls).toEqual(quickReplay ? [["/runs/verified-setup?preview=1"]] : []);
+    expect(preventDefault).toHaveBeenCalledTimes(quickReplay ? 1 : 0);
+    if (!ctrlKey) expect(matchMedia).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
   });
 
   it("points each menu item to its home section", () => {

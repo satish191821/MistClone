@@ -29,26 +29,25 @@ describe("saved report", () => {
     const report = findRealReport(slug)!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug }) }));
     expect(report.baseline?.steps.map((step) => step.command)).toEqual(["npm ci", "npm test"]);
-    expect(html).toContain("What the README said.");
-    expect(html).toContain("What broke.");
+    expect(html).toContain("<dt>README said</dt>");
+    expect(html).toContain("<dt>What broke</dt>");
     expect(html).toContain("dist/message.js");
-    expect(html).toContain("What we changed.");
+    expect(html).toContain("<dt>We changed</dt>");
     expect(html).toContain("npm run build");
-    expect(html).toContain("How we proved it.");
-    expect(html).toContain("every required step passed from step one");
-    const header = html.slice(0, html.indexOf('<div class="result-intro">'));
+    expect(html).toContain("<dt>Proof</dt>");
+    expect(html).toContain("Every required step passed from step one");
+    const header = html.slice(0, html.indexOf('<dl class="result-intro">'));
     expect(header).toContain(`class="button primary" href="/runs/${slug}">Play again</a>`);
     expect(header).toContain(`class="button secondary" href="/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}">Run again</a>`);
   });
   it("leads with the verified outcome and keeps the proof and fix instructions above collapsed logs and details", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));
     expect(html).toMatch(/<h1 id="result-title">Fixed and <span>tested\.<\/span><\/h1>/);
-    expect(html).toContain("What the README said.");
-    expect(html).toContain("What broke.");
-    expect(html).toContain("What we changed.");
-    expect(html).toContain("How we proved it.");
+    const story = html.match(/<dl class="result-intro">.*?<\/dl>/)?.[0] ?? "";
+    expect([...story.matchAll(/<dt>(.*?)<\/dt>/g)].map((match) => match[1]))
+      .toEqual(["README said", "What broke", "We changed", "Proof"]);
     expect(html).toContain("Missing script: compile");
-    expect(html).toContain("every required step passed from step one");
+    expect(story).toContain("Every required step passed from step one");
     expect(html).toMatch(/Change this one line.*?Copy the new line.*?Open README\.md and replace line 11.*?original line matches.*?The proof.*?Same version, two separate sandboxes/);
     expect(html).toMatch(/The proof.*?aria-label="First try failed".*?aria-label="Second try passed".*?<details class="setup-disclosure"><summary>Full log<\/summary>/);
     expect(html).toContain('<details class="setup-disclosure" id="result-technical-details"><summary>Technical details</summary>');
@@ -68,7 +67,7 @@ describe("saved report", () => {
       },
     });
     expect(html).toContain("The README names a compile script that is absent from the package scripts.");
-    expect(html).toContain("We replaced the line with");
+    expect(html).toContain("Replaced the failing line with");
     expect(html).not.toMatch(/before trying again|Fix that failure/);
   });
 
@@ -181,7 +180,7 @@ describe("saved report", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "unverified-setup")!);
     expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("The build still has a TypeScript error.");
-    expect(html).toContain("Review the second try");
+    expect(html).toContain("Second try.");
     expect(html).not.toContain("Open on GitHub");
   });
 
@@ -189,7 +188,7 @@ describe("saved report", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "no-http-response")!);
     expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("failed on README lines 12–16");
-    expect(html).toContain("A tested README change is unavailable.");
+    expect(html).toContain("No verified README change is available.");
     expect(html).toContain("Review the first try");
   });
 
@@ -226,9 +225,8 @@ describe("saved report", () => {
       verdict: "UNVERIFIED",
       message: "Check cancelled.",
     });
-    expect(html).toContain("The setup check did not finish. We could not prove a fix.");
     expect(html).toContain("No README failure was recorded.");
-    expect(html).toContain("start a new check");
+    expect(html).toContain("Start a new check");
     expect(html).not.toContain("The README setup did not pass.");
   });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { attemptLabel, durationLabel, lineRange, setupLog } from "../../../lib/check-display";
+import { attemptLabel, durationLabel, firstStepError, lineRange, setupLog } from "../../../lib/check-display";
 import { sampleElapsedMs } from "../../../lib/playback";
 import { checkMessage, repositoryName } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
@@ -27,7 +27,7 @@ const problemResults: Partial<Record<Step["status"], string>> = {
 function StepProblem({ step }: { step: Step }) {
   const [start, end] = step.readmeLines;
   const location = start === end ? `README line ${start}` : `README lines ${start}–${end}`;
-  const message = checkMessage(step.message);
+  const message = step.message;
   const result = problemResults[step.status] ?? "has no recorded failure result";
 
   return (
@@ -36,30 +36,6 @@ function StepProblem({ step }: { step: Step }) {
         ? <>The command <code><CommandText command={step.command} /></code></>
         : step.kind === "HTTP_READINESS" ? "The check for a server response" : "The setup step"}
       {" "}{result} on {location}.{message && <> {message}</>}
-    </>
-  );
-}
-
-function FixNotProved({ report }: { report: Report }) {
-  const problem = firstProblem(report.verification);
-
-  return (
-    <>
-      {report.verification && (
-        <p><strong>Second try.</strong> {problem ? <StepProblem step={problem} /> : "The saved result does not show every required step passing."}</p>
-      )}
-      {!report.verification && (
-        <p>{report.readmeDiff ? "A README change was proposed, but there is no saved second try." : "A tested README change is unavailable."}</p>
-      )}
-      <p>
-        <strong>What to try next.</strong>{" "}
-        {problem ? <>Review the second try under <strong>Technical details</strong> and address that problem.</>
-          : report.baseline?.status === "FAILED"
-            ? report.diagnosis && report.certainty === "likely" && !report.readmeDiff
-              ? <>Fix the code issue described above, then run the check again.</>
-              : <>Review the first try under <strong>Technical details</strong> before changing the README.</>
-            : <>Review the recorded reason, then <Link href="/">start a new check</Link> to try the setup again.</>}
-      </p>
     </>
   );
 }
@@ -85,8 +61,12 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
   const costLabel = usage.length || (report.modelUsage && !report.modelUsageIncomplete)
     ? `$${cost === 0 ? "0.00" : Number(cost.toPrecision(3)).toString()}${report.modelUsageIncomplete ? " (partial)" : ""}`
     : report.modelUsageIncomplete ? "Incomplete" : "Unavailable";
-  const readmeSteps = baseline?.steps.filter((step) => step.command).map((step) => step.command!) ?? [];
-  const missingBuild = report.slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5" && checkedFix?.added === "npm run build";
+  const stepCount = baseline?.steps.length ?? 0;
+  const firstError = firstFailure?.status === "FAILED"
+    ? firstStepError(entries.find(({ id }) => id === `BASELINE-${firstFailure.position}-output`)?.text)
+    : undefined;
+  const secondProblem = firstProblem(verification);
+  const serverStatus = baseline?.steps.find((step) => step.kind === "HTTP_READINESS" && step.status === "PASSED")?.httpStatus;
 
   return (
     <article className="setup-page report-page" aria-labelledby="result-title">
@@ -99,35 +79,38 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
             {(sample || replay) && <Link className="button primary" href={`/runs/${report.slug}`}>Play again</Link>}
           </div>
         </div>
-        <div className="result-intro">
-          {checkedFix && firstFailure ? (
-            <>
-              <p><strong>What the README said.</strong> Run {readmeSteps.map((step, index) => <span key={`${index}-${step}`}>{index > 0 ? index === readmeSteps.length - 1 ? " and " : ", " : ""}<code><CommandText command={step} /></code></span>)}.</p>
-              <p><strong>What broke.</strong> <code><CommandText command={firstFailure.command!} /></code> failed on README line {lineRange(firstFailure.readmeLines)}. {missingBuild ? "The README left out the build step, so the test could not find dist/message.js." : report.diagnosis || firstFailure.message}</p>
-              <p><strong>What we changed.</strong> We {checkedFix.kind === "insert" ? "added" : "replaced the line with"} <code><CommandText command={checkedFix.added} /></code> in the README.</p>
-              <p><strong>How we proved it.</strong> We applied that exact README change to the same version, started a second clean sandbox with the same settings, and every required step passed from step one.</p>
-            </>
-          ) : firstTryPassed ? (
-            <>
-              <p>The README setup worked as written. Every required step passed in a clean environment. No README change was needed.</p>
-              {baseline.steps.some((step) => step.kind === "HTTP_READINESS" && step.httpStatus === 404) && (
-                <p>The server responded with HTTP 404. This check counts responses below 500 as a pass.</p>
-              )}
-            </>
-          ) : (
-            <>
-              {(verified || verdict === "PASSED") && <p>Some evidence is unavailable. Open Technical details to see what was saved.</p>}
-              {verdict === "NOT_SUPPORTED" && <p>MistClone could not check this README setup.</p>}
-              {verdict === "UNVERIFIED" && !firstFailure && <p>The setup check did not finish. We could not prove a fix.</p>}
-              {firstFailure && verdict !== "PASSED" ? <p><strong>First try.</strong> <StepProblem step={firstFailure} /></p>
-                : baseline && verdict !== "PASSED" && <p>No README failure was recorded.</p>}
-              {firstFailure && report.diagnosis && verdict === "UNVERIFIED" && <p><strong>What went wrong.</strong> {report.diagnosis}</p>}
-              {verdict !== "VERIFIED_FIX" && verdict !== "PASSED" && showReportReason && <p>{message}</p>}
-              {verdict === "UNVERIFIED" && <FixNotProved report={report} />}
-              {verdict === "NOT_SUPPORTED" && <p>Review the <Link href="/support">setup MistClone can check</Link>.</p>}
-            </>
-          )}
-        </div>
+        <dl className="result-intro">
+          <div>
+            <dt>README said</dt>
+            <dd>{firstFailure?.command
+              ? <>Run <code><CommandText command={firstFailure.command} /></code> on line {lineRange(firstFailure.readmeLines)}.</>
+              : stepCount ? <>Follow {stepCount} setup {stepCount === 1 ? "step" : "steps"} in order.</> : "No setup steps were recorded."}</dd>
+          </div>
+          <div>
+            <dt>What broke</dt>
+            <dd>{firstTryPassed ? "The README setup worked as written."
+              : firstFailure && verdict !== "PASSED" ? firstError ? <code>{firstError}</code> : <StepProblem step={firstFailure} />
+                : "No README failure was recorded."}</dd>
+          </div>
+          <div>
+            <dt>We changed</dt>
+            <dd>{checkedFix
+              ? <>{checkedFix.kind === "insert" ? "Added" : "Replaced the failing line with"} <code><CommandText command={checkedFix.added} /></code>.</>
+              : firstTryPassed ? "No README change was needed."
+                : report.readmeDiff && !verified ? "A README change was proposed." : "No verified README change is available."}</dd>
+          </div>
+          <div>
+            <dt>Proof</dt>
+            <dd>{checkedFix ? "Same version, same settings, fresh sandbox. Every required step passed from step one."
+              : firstTryPassed ? <>Every required step passed on the first try.{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
+                : verified || verdict === "PASSED" ? "Some evidence is unavailable. Open Technical details to see what was saved."
+                  : secondProblem ? <>Second try. <StepProblem step={secondProblem} /></>
+                    : verdict === "NOT_SUPPORTED" ? <>MistClone could not check this README setup. <Link href="/support">See supported setups</Link>.</>
+                      : verification ? "The second try did not prove that every required step passed."
+                        : <>No second try was saved. {firstFailure ? "Review the first try in Technical details." : <Link href="/">Start a new check</Link>}</>}</dd>
+          </div>
+        </dl>
+        {verdict !== "VERIFIED_FIX" && verdict !== "PASSED" && showReportReason && <p className="result-reason">{message}</p>}
       </header>
       <div className="result-grid">
         <div className="result-evidence">

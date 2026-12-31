@@ -62,6 +62,13 @@ export function firstFailure(run: Run | null) {
   return run?.steps.find((step) => step.position === run.firstFailurePosition && step.status === "FAILED");
 }
 
+export function firstStepError(output: string | undefined) {
+  return output?.split(/\r?\n/).map((line) => line.trim()).find((line) => {
+    if (/^npm (?:error|ERR!)\s*(?:$|code\b|path\b|command (?:failed|sh)\b|A complete log\b)/i.test(line)) return false;
+    return /^(?:npm (?:error|ERR!)\s+|\w*Error(?:\s+\[[^\]]+\])?:|fatal:|FAIL\b)|\berror TS\d+:|\b(?:command )?not found$|\berror(?::| (?:in|at)\b)/i.test(line);
+  });
+}
+
 export function failureReason(step: Step, run: Run, output: RunProgress["output"], diagnosis?: string | null, diagnosing = false) {
   if (diagnosis?.trim()) return diagnosis;
   if (diagnosing) return "This command failed. Looking for the reason.";
