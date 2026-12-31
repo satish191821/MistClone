@@ -2,6 +2,12 @@
   "slug": "8b53d631-4bb6-4e91-81bb-1b76b7966b2d",
   "repositoryUrl": "https://github.com/satish191821/mistclone-demo-pass",
   "commitSha": "377954e8f13e58b06271af02361771e65a18b3c5",
+  "installSummary": {
+    "packageCount": 0,
+    "installScriptCount": 0,
+    "outsideRegistryCount": 0,
+    "unknownSourceCount": 0
+  },
   "baseline": {
     "steps": [
       {

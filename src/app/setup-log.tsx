@@ -83,7 +83,7 @@ export function SetupLog({ entries, live = false, active = false, paused = false
           <div className="setup-log-entry" data-tone={entry.tone} id={`log-${entry.id}`} key={entry.id} tabIndex={-1}>
             {entry.time && <time dateTime={entry.time} title={clock?.resolvedOptions().timeZone ?? "UTC"}>{logClockTime(entry.time, clock)}</time>}
             <pre>
-              <TerminalText text={entry.text} />
+              {entry.tone === "output" ? entry.text : <TerminalText text={entry.text} />}
               {live && active && entry.running && <span className="setup-log-cursor" aria-hidden="true" />}
             </pre>
           </div>

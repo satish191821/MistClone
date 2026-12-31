@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/03-build` (verified locally) |
+| Current branch | `stage/04-test` |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -24,6 +24,18 @@ MistClone helps maintainers catch README setup failures before new contributors 
 **Selected stack:** Next.js and TypeScript on Vercel, Vercel Sandbox for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
+
+Stage 4.6 fixes the repository size pre-check and both [PR 4 review findings](https://github.com/satish191821/MistClone/pull/4). The full local checks passed. Release steps and the live Meow-Generator refusal are tracked in [Stage 4.6 notes](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes). The prior Stage 4.5 live runs and costs remain in [Stage 4.5 notes](docs/stages/04.md#stage-45-live-database-release-and-four-repository-checks). The clean Vercel Sandbox run of MistClone's own README remains pending.
+
+Stage 4.3 selects fenced README commands with Luna during pre-check when the deterministic reader is inconclusive. Run admission saves the picks, omissions and usage. The check and report state which commands the result covers. The same 25 pinned projects went from zero admissions to 15 after replaying the recorded model answers through the corrected validator, with 72,226 live API tokens costing about $0.009685. The migration was applied in Stage 4.5; MistClone’s own clean Vercel Sandbox run remains pending. [Stage 4.3 evidence](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check).
+
+Stage 4.2 adds the root README, tests its key-free pre-check plan, and adds hourly pre-check row retention to the existing minute-by-minute sweep. The tester checked 25 public repositories twice at the same pins. All 25 remained unsupported, and heading recognition exposed three more specific blockers. The migration awaits application. MistClone’s own clean Vercel Sandbox run remains a separate Stage 4 check. [Stage 4.2 evidence](docs/stages/04.md#stage-42-readme-and-pre-check-survey).
+
+Stage 4.1 adds a GitHub-only pre-check ahead of run admission, a first-visit guide with three fill-in repos, and saved proof excerpts in **Run it yourself**. The approved Supabase migration is in the branch and awaits application. The built-in browser checked submissions with local fixtures and reports with saved evidence. [Stage 4.1 evidence](docs/stages/04.md#stage-41-repository-pre-check-and-visitor-guide).
+
+Stage 4 adds copyable setup instructions from passing runs, pinned lockfile counts on real reports, and status titles on the check tab. The built-in browser verified the saved fixed, server-ready, and failed cases. The separate clean Vercel Sandbox check awaits a root README. [Stage 4 evidence](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence).
+
+Stage 3.23 merged PR 3 at `bea4fdb`, tagged `v0.3-build`, and deployed clean `main` with `npx vercel deploy --prod` from the linked local checkout. The Vercel Git-source deployment failed to read the GitHub repo and returned `git_info_fail`. The fresh server-ready check passed with HTTP 200 and the fresh missing-build check earned **Verified fix**. Continue on `stage/04-test` with the separate clean-environment run of MistClone's own README. [Release and live evidence](docs/stages/04.md#stage-323-build-release-and-production-checks), [production](https://mistclone.vercel.app).
 
 Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 added sample submission, playback, and reports on `stage/03-build`. Stage 3.2 adds the participant-approved marked README, responsive run comparison, and site navigation. Run `npm ci` and `npm run dev` to start the local prototype. [Stage 3 notes](docs/stages/03.md#stage-32-website-design).
 
@@ -96,4 +108,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone` on `stage/03-build`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/design.md`. Use `$mistclone-build`. Start from the approved Stage 3.2 website design. Update the stage notes and evidence pack with the prompt, models and efforts, work, and actual checks.
+> Continue MistClone in `D:\MistClone` on `stage/04-test`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/stages/04.md`. Use `$mistclone-test`. Check the remaining Stage 4 work and record the commands and actual results.

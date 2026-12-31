@@ -2,6 +2,12 @@
   "slug": "b1745b8a-24b0-48a2-8341-c45391645829",
   "repositoryUrl": "https://github.com/satish191821/mistclone-demo-server-ready",
   "commitSha": "7387992d8efee8b7c814462bf0749e135649c83e",
+  "installSummary": {
+    "packageCount": 0,
+    "installScriptCount": 0,
+    "outsideRegistryCount": 0,
+    "unknownSourceCount": 0
+  },
   "baseline": {
     "steps": [
       {

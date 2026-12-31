@@ -1,5 +1,5 @@
 import type { RunState } from "./run-state";
-import { fetchPinnedArchive, fetchPinnedReadme, readSteps } from "./github-repository";
+import { fetchPinnedArchive, fetchPinnedReadme, readCheckedSteps, readSteps } from "./github-repository";
 import { callOpenAI } from "./openai-responses";
 import { applyReadmeFix, diagnoseReadmeFailure } from "./readme-fix";
 import { sanitizeText } from "./run-evidence";
@@ -17,7 +17,7 @@ function evidenceFor(state: RunState, readme: string) {
   const baseline = state.baseline;
   const step = baseline?.steps.find(item => item.position === baseline.firstFailurePosition);
   if (!step || !state.commitSha || baseline?.commitSha !== state.commitSha) throw new Error("No pinned failure evidence.");
-  const plan = readSteps(readme, state.allowUnlabeledSetup);
+  const plan = state.setupSelection ? readCheckedSteps(readme, state.setupSelection) : readSteps(readme, state.allowUnlabeledSetup);
   if (plan.length !== baseline.steps.length || plan.some((item, index) => {
     const saved = baseline.steps[index];
     return sanitizeText(item.command) !== saved.command || item.kind !== saved.kind
@@ -87,6 +87,7 @@ export function createRepairService(apiKey: string) {
         usage = response.usage;
         return response.answer;
       });
+      if (state.setupSelection) result.readmeDiff = null;
       if (result.readmeDiff) {
         const amended = applyReadmeFix(pinned, failure, result.readmeDiff);
         try {
@@ -101,7 +102,7 @@ export function createRepairService(apiKey: string) {
 
     async prepareVerification(state: RunState, signal: AbortSignal) {
       const sha = state.commitSha;
-      if (!sha || !state.readmeDiff) throw new Error("No pinned README fix.");
+      if (!sha || !state.readmeDiff || state.setupSelection) throw new Error("No pinned README fix for a complete setup.");
       const pinned = await fetchPinnedReadme(state.repositoryUrl, sha, signal);
       const { failure } = evidenceFor(state, pinned.text);
       const amended = applyReadmeFix(pinned, failure, state.readmeDiff);

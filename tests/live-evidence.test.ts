@@ -11,13 +11,16 @@ import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { checkStages } from "../src/lib/check-display";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
+import { realReports } from "../src/lib/real-reports";
 import type { Report, RunProgress } from "../src/lib/types";
 
-const { readPublishedReport, readRunProgress } = vi.hoisted(() => ({
+const { readPublishedReport, readRunProgress, fetchPinnedInstallSummary } = vi.hoisted(() => ({
   readPublishedReport: vi.fn<(slug: string) => Promise<Report | null>>(),
   readRunProgress: vi.fn<(runKey: string) => Promise<RunProgress | null>>(),
+  fetchPinnedInstallSummary: vi.fn(async () => null),
 }));
 vi.mock("../src/lib/server/run-service", () => ({ readPublishedReport, readRunProgress }));
+vi.mock("../src/lib/server/github-repository", () => ({ fetchPinnedInstallSummary }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...await importOriginal<typeof import("next/navigation")>(),
   useRouter: () => ({ replace: vi.fn() }),
@@ -46,6 +49,30 @@ function liveStatus(html: string) {
 }
 
 describe("live run evidence", () => {
+  it("calls a passing install-only run Install works and says the app server was not tested", () => {
+    const passing = realReports.find(({ verdict }) => verdict === "PASSED")!;
+    const html = liveMarkup({
+      ...baseProgress,
+      phase: "COMPLETE",
+      baseline: passing.baseline,
+      verdict: "PASSED",
+      setupSelection: {
+        method: "ai",
+        picked: [passing.baseline!.steps[0].readmeLines],
+        omitted: [{ lines: [48, 48], reason: "no_address" }],
+      },
+    });
+    expect(liveStatus(html)).toBe("Install works");
+    expect(html).toContain("App server not tested; the README gives no supported address.");
+  });
+  it("shows the selected lines and omission reasons on the check page before sandbox work", () => {
+    const html = liveMarkup({ ...baseProgress, phase: "PREPARING", baseline: null, setupSelection: {
+      method: "ai", picked: [[4, 4]], omitted: [{ lines: [5, 5], reason: "deployment" }],
+    } });
+    expect(html).toContain("AI picked 1 of 2 commands");
+    expect(html).toContain("Selected README lines 4.");
+    expect(html).toContain("README line 5 · Deployment or publishing");
+  });
   it("replays the archived missing-build example from its saved report", async () => {
     const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
     const html = renderToStaticMarkup(await RunPage({ params: Promise.resolve({ runKey: slug }) }));

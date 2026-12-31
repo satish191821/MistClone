@@ -125,8 +125,8 @@ describe("support page", () => {
   it("uses the same yes and no scope as the home page and remains available", () => {
     const html = renderToStaticMarkup(createElement(SupportPage));
     expect(html).toContain("Public GitHub repos that use Node.js, npm and a lockfile.");
-    expect(html).toContain("Browser extensions, other languages, pnpm and yarn.");
-    expect(html).toContain("Private repos, or setups that need passwords or keys.");
+    expect(html).toContain("Browser extensions, other languages, or projects that require pnpm or Yarn.");
+    expect(html).toContain("Private repos, or setups that need passwords, keys or a database service.");
     expect(html).toContain('href="/examples"');
   });
 });

@@ -129,7 +129,7 @@ export function checkStages(progress: RunProgress, stopped = false): CheckStage[
       id: "readme", name: "Read README", status: readmeReady ? "Done" : reading ? interrupted : pending,
       detail: [
         setupCount ? `Found ${setupCount} required setup ${setupCount === 1 ? "step" : "steps"}`
-          : readmeReady ? "Setup plan found" : terminal ? "No setup plan saved" : "Checking the pinned project for README setup steps",
+          : readmeReady || progress.setupSelection ? "Setup plan found" : terminal ? "No setup plan saved" : "Checking the pinned project for README setup steps",
         classification,
       ].filter(Boolean).join(" · "),
     },

@@ -6,6 +6,7 @@ import { CheckWorkspace } from "./check-workspace";
 import { checkMessage, statusLabel, verdictLabels } from "../../../lib/presentation";
 import { firstFailure } from "../../../lib/check-display";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
+import { installOnlyPassed } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
 
 const pollInterval = 2000;
@@ -13,6 +14,8 @@ const pollInterval = 2000;
 function runStatus(progress: RunProgress) {
   if (progress.verdict === "NOT_SUPPORTED") return verdictLabels.NOT_SUPPORTED;
   if (progress.verdict === "VERIFIED_FIX") return "Fixed and tested";
+  if (installOnlyPassed(progress)) return "Install works";
+  if (progress.verdict === "PASSED" && progress.setupSelection) return "Selected commands passed";
   const attempt = progress.verification ?? progress.baseline;
   if (attempt && attempt.status !== "PASSED") return statusLabel(attempt.status);
   return progress.verdict ? verdictLabels[progress.verdict] : "Check complete";

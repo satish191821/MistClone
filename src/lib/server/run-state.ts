@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { ModelUsage, Report, Run, RunProgress, RuntimeProfile, Step } from "../types";
+import type { ModelUsage, Report, Run, RunProgress, RuntimeProfile, SetupSelection, Step } from "../types";
 import type { PreparedRepository, RepositoryPin, SetupClassifier } from "./github-repository";
 import { appendOutput, sanitizeText, setupOutcome, type StoredOutput } from "./run-evidence";
 import type {
@@ -33,6 +33,7 @@ export type RunState = {
   classificationStarted?: boolean;
   phaseStartedAt?: string | null;
   allowUnlabeledSetup?: boolean;
+  setupSelection?: SetupSelection | null;
   modelUsage?: ModelUsage[];
   modelUsageIncomplete?: boolean;
   modelUsagePending?: boolean;
@@ -150,7 +151,7 @@ export async function advanceRun(
         const result = await runner.diagnose(state, phaseSignal());
         state.diagnosis = result.diagnosis;
         state.certainty = result.certainty;
-        state.readmeDiff = result.certainty === "likely" ? result.readmeDiff : null;
+        state.readmeDiff = !state.setupSelection && result.certainty === "likely" ? result.readmeDiff : null;
         if (result.usage || result.usageIncomplete) recordUsage(state, result.usage);
         state.modelUsagePending = false;
         if (state.readmeDiff) {
@@ -158,7 +159,9 @@ export async function advanceRun(
           state.phaseStartedAt = now();
           state.message = null;
         } else {
-          finish(state, "FAILED", "UNVERIFIED", "No supported README fix could be established.", now());
+          finish(state, "FAILED", "UNVERIFIED", state.setupSelection
+            ? "Verifying a README fix requires a complete setup plan."
+            : "No supported README fix could be established.", now());
         }
       }
     } else if (state.phase === "VERIFICATION" && !state.verification) {
@@ -188,7 +191,7 @@ export async function advanceRun(
       } else {
         const prepSignal = AbortSignal.any([signal, AbortSignal.timeout(Date.parse(state.createdAt) + 60_000 - clock())]);
         const classifyReadme = runner.classify;
-        const classify: SetupClassifier | undefined = (classifyReadme || state.allowUnlabeledSetup) ? async (readme) => {
+        const classify: SetupClassifier | undefined = !state.setupSelection && (classifyReadme || state.allowUnlabeledSetup) ? async (readme) => {
           if (state.allowUnlabeledSetup) return true;
           if (state.classificationStarted || !classifyReadme) return false;
           state.classificationStarted = true;
@@ -205,6 +208,7 @@ export async function advanceRun(
         if (state.classificationStarted && !state.modelUsage?.length) state.modelUsageIncomplete = true;
         const prepared = await runner.prepare(state.repositoryUrl, prepSignal, classify, {
           sha: state.commitSha,
+          ...(state.setupSelection && { setupSelection: state.setupSelection }),
           async onPinned(sha) {
             state.commitSha = sha;
             if (!await save(false)) throw new Error("Repository preparation lease ended.");
@@ -337,6 +341,7 @@ function publicCheckEvidence(state: RunState) {
   const finishedAt = state.phase === "COMPLETE" ? terminalRun?.finishedAt : null;
   const elapsed = finishedAt ? Date.parse(finishedAt) - Date.parse(state.createdAt) : NaN;
   return {
+    ...(state.setupSelection && { setupSelection: state.setupSelection }),
     diagnosis: state.diagnosis ?? null,
     diagnosisStarted: Boolean(state.diagnosisStarted),
     diagnosisModel: modelUsage?.some(({ model }) => model === "gpt-6.2-sol") ? "gpt-6.2-sol" as const : null,

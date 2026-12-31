@@ -77,6 +77,7 @@ export function sampleProgress(report: Report, completed: number, cancelled = fa
     message: complete ? report.message : null,
     verdict: complete ? report.verdict : null,
     modelUsage: report.modelUsage?.filter(({ model }) => model === "gpt-6-luna" || baselineComplete),
+    ...(report.setupSelection && { setupSelection: report.setupSelection }),
     modelUsageIncomplete: complete ? report.modelUsageIncomplete : undefined,
     elapsedMs: complete ? report.elapsedMs ?? sampleElapsedMs(report) : null,
   };

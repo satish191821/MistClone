@@ -5,6 +5,12 @@ export const brokenReadmeReport: Report = {
   "slug": "0456c325-e17f-4fa5-b89f-b5f13827afcf",
   "repositoryUrl": "https://github.com/satish191821/mistclone-demo-broken",
   "commitSha": "dbb813c2446d4febd13dce0727987d9e5ad8509c",
+  "installSummary": {
+    "packageCount": 0,
+    "installScriptCount": 0,
+    "outsideRegistryCount": 0,
+    "unknownSourceCount": 0
+  },
   "baseline": {
     "steps": [
       {

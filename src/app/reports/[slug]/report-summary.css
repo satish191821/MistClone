@@ -69,3 +69,41 @@
   .report-edit { gap: 6px 12px; }
   .readme-fix-actions { grid-column: 2; }
 }
+.result-instructions .readme-fix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.reproduce-runtime {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 14px 16px;
+}
+.reproduce-runtime dt, .reproduce-steps strong {
+  color: var(--muted);
+  font-size: .78rem;
+}
+.reproduce-runtime dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+}
+.reproduce-body { padding: 0 16px 14px; }
+.reproduce-body pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: .8rem/1.55 var(--mono);
+}
+.reproduce-checkout {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+}
+.reproduce-steps { margin: 10px 0 0; padding-inline-start: 22px; }
+.reproduce-steps li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.reproduce-steps li:last-child { padding-bottom: 0; border: 0; }
+.reproduce-steps li > div { margin-top: 4px; }
+.reproduce-steps p, .install-summary p { margin: 4px 0 0; font-size: .84rem; }
+.install-summary { padding-top: 10px; }
+.install-summary .reproduce-runtime { padding: 0 0 8px; }

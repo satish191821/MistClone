@@ -15,6 +15,12 @@ export const realReports: Report[] = [
 
 export const savedReplaySlug = brokenReadmeReport.slug;
 
+export const starterRepositories = [
+  { label: "missing-build", url: missingBuild.repositoryUrl },
+  { label: "server-ready", url: serverReady.repositoryUrl },
+  { label: "code-bug", url: codeBug.repositoryUrl },
+];
+
 export function findRealReport(slug: string): Report | undefined {
   return realReports.find((report) => report.slug === slug);
 }

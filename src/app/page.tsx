@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { findRealReport } from "../lib/real-reports";
+import { findRealReport, starterRepositories } from "../lib/real-reports";
 import { repositoryName, verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
 import { ExampleReportLink } from "./example-report-link";
@@ -17,8 +17,8 @@ const realReports = [
 
 const supported = "Public GitHub repos that use Node.js, npm and a lockfile.";
 const unsupported = [
-  "Browser extensions, other languages, pnpm and yarn.",
-  "Private repos, or setups that need passwords or keys.",
+  "Browser extensions, other languages, or projects that require pnpm or Yarn.",
+  "Private repos, or setups that need passwords, keys or a database service.",
 ];
 
 const replayReport = findRealReport("a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
@@ -42,7 +42,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
           <p className="hero-copy">Paste a public <strong>Node.js repo that uses npm</strong>. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
-        <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} />
+        <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} starterRepositories={starterRepositories} />
         <MarkedReadme report={preview} />
       </section>
 

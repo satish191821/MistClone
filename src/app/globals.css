@@ -168,6 +168,16 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .form-help { color: var(--muted); }
 .form-help a { color: var(--blue); font-weight: 700; }
 .input-error { color: var(--red); font-weight: 650; }
+.first-check-guide, .precheck-result { margin-top: 12px; font-size: .88rem; }
+.first-check-guide summary { width: fit-content; cursor: pointer; color: var(--blue); text-decoration: underline; font-weight: 700; }
+.first-check-guide p, .precheck-result p { margin: 8px 0 0; }
+.starter-repositories { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.starter-repositories .button { min-height: 36px; padding: 5px 9px; }
+.precheck-result ul { list-style: none; margin: 8px 0; padding: 0; }
+.precheck-result li + li { margin-top: 3px; }
+.precheck-result li span { display: inline-block; width: 1.25em; font-weight: 750; }
+.precheck-pass { color: var(--green); }
+.precheck-fail { color: var(--red); }
 
 .marked-readme {
   grid-area: readme;

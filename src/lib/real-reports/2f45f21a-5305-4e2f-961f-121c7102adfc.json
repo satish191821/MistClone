@@ -2,6 +2,12 @@
   "slug": "2f45f21a-5305-4e2f-961f-121c7102adfc",
   "repositoryUrl": "https://github.com/satish191821/mistclone-demo-code-bug",
   "commitSha": "e73255ecc19efb1111615b6b22c6a9c5b07487ff",
+  "installSummary": {
+    "packageCount": 0,
+    "installScriptCount": 0,
+    "outsideRegistryCount": 0,
+    "unknownSourceCount": 0
+  },
   "baseline": {
     "steps": [
       {

@@ -8,7 +8,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | --- | --- | --- |
 | Public GitHub repository with commit history and `AGENTS.md` | Published | [MistClone on GitHub](https://github.com/satish191821/MistClone) is public and includes [AGENTS.md](AGENTS.md). |
 | Codex Evidence Pack covering stages and models used | In progress | [Task ledger](docs/evidence/ledger.md) and [stage evidence](#stage-notes). |
-| Live URL or runnable release | Pending | A live website is the planned target. |
+| Live URL or runnable release | Published | [MistClone production](https://mistclone.vercel.app), [Build release evidence](docs/stages/04.md#stage-323-build-release-and-production-checks). |
 
 ## Judging criteria
 
@@ -17,7 +17,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Lifecycle Coverage and Depth | 30 | [Stage index](#lifecycle-stages) and [task results](docs/evidence/ledger.md). |
 | Codex Capability Use and Fit | 25 | Capabilities used and results in the [task ledger](docs/evidence/ledger.md). |
 | Model and Reasoning-Effort Discipline | 20 | Model, effort, and recorded selection rationale in the [task ledger](docs/evidence/ledger.md). |
-| Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
+| Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). [Production release and live runs](docs/stages/04.md#stage-323-build-release-and-production-checks). |
 | Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
 
 ## Services and tools
@@ -45,8 +45,8 @@ We use these eight stage names and will rename them if the official list differs
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [PR open and review fixes checked](https://github.com/satish191821/MistClone/pull/3) |
-| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes) |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
@@ -408,6 +408,51 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 ### Stage 3 closeout and check limits
 
-- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.
+- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The matching app copy shipped with `v0.3-build`. [Release evidence](docs/stages/04.md#stage-323-build-release-and-production-checks).
 - Local metadata confirms `gpt-6.2-sol` medium and 2,083,424 total tokens in the precommit snapshot. No agents. The full pass recorded 257 tests, lint, typecheck and the local production build. Git whitespace passed. Checked 25 tracked Markdown files and repaired five missing ledger anchors. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [task ledger](docs/evidence/ledger.md#stage-3-closeout-and-check-limits).
 - The GitHub Codex review reported four findings. The follow-up rejects unclear required fences, waits for a final HTTP status within the readiness window, and saves accepted classification before archive download. The final pass recorded 260 Vitest tests, four Python tests, lint, typecheck, build and Git whitespace checks. The follow-up Codex log snapshot recorded 7,474,245 cumulative tokens. [Review and checks](docs/stages/03.md#pull-request-review).
+
+### Stage 3.23 Build release and production checks
+
+- The participant approved the merge and release and requested two fresh production checks without agents. PR 3 was merged as `bea4fdb` and tagged `v0.3-build`. The direct GitHub-source Vercel deployment returned `git_info_fail`. The linked local CLI deployment of clean `main` succeeded. The built-in browser checked the home, replay and a report in both themes. [Stage notes](docs/stages/04.md#stage-323-build-release-and-production-checks), [production](https://mistclone.vercel.app).
+- The new server-ready check passed with HTTP 200 and no AI calls. The new missing-build check earned **Verified fix** after adding `npm run build` and passing all three steps in a fresh sandbox at the same commit and runtime profile. The two submissions used 946 AI tokens and an estimated $0.002596. [Passing report](https://mistclone.vercel.app/reports/5b4fbe78-6210-466b-9ce0-e40886d5cf6a), [verified report](https://mistclone.vercel.app/reports/213c36e8-a8aa-4b5f-8f2a-cb182280ac94).
+- Codex JSONL recorded `gpt-6.2-sol` medium and 5,162,833 cumulative tokens at the precommit snapshot. Codex dollar cost is unknown. [Task ledger](docs/evidence/ledger.md#stage-323-build-release-and-production-checks).
+
+### Stage 4 report reproduction and install evidence
+
+- The participant requested copyable setup instructions for passed checks, a pinned lockfile summary on real reports and saved examples, and check-state tab titles. The report uses the saved passing attempt, saved plain-text output, and observed HTTP status. GitHub MCP supplied all five archived lockfiles at their recorded commits. Context7 supplied npm lockfile field definitions. [Stage notes](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence).
+- The browser verified the updated reports and replay titles locally. The final checks passed with 286 Vitest tests, four Python tests, lint, typecheck, build, and Git whitespace checks. The clean Vercel Sandbox check remains pending because the branch has no root README. The precommit Codex log snapshot recorded 4,646,833 total tokens for `gpt-6.2-sol` medium. No agents participated. [Task ledger](docs/evidence/ledger.md#stage-4-report-reproduction-and-install-evidence).
+
+### Stage 4.1 repository pre-check and visitor guide
+
+- The participant requested a GitHub-only pre-check before charging run quota, a first-visit guide, and saved result lines in the reproduction instructions. They approved the migration file after reviewing the proposal. It limits pre-checks separately and stores the approved SHA during run admission. [Stage notes](docs/stages/04.md#stage-41-repository-pre-check-and-visitor-guide).
+- The built-in browser exercised the guide, checklist, retry time, replay action, admission navigation and saved proof. The automated suite passed 303 Vitest tests and four Python tests. Lint, typecheck, build and whitespace checks passed. The database migration awaits application. The precommit Codex log recorded 5,614,695 total tokens for `gpt-6.2-sol` medium. No agents participated. [Task ledger](docs/evidence/ledger.md#stage-41-repository-pre-check-and-visitor-guide).
+
+### Stage 4.2 README and pre-check survey
+
+- The participant requested one-hour retention of pre-check visitor keys, a key-free root README, and two read-only pre-check rounds over 25 named GitHub repositories. The minute-by-minute sweep now deletes expired pre-check rows. The README passes deterministic intake with all three requested commands. The migration awaits application, and the separate clean sandbox run is pending. [README](README.md), [migration](supabase/migrations/20261231150000_repository_precheck.sql).
+- The tester used the local GitHub CLI and pinned each public default branch. Replaying the same responses against the heading fix exposed three more specific blockers. Both rounds rejected all 25. The full check pass recorded 310 Vitest tests, four Python tests, lint, typecheck, build and whitespace checks. The stage notes include both tables, candidate READMEs, tool results and Codex log token counts. [Stage notes](docs/stages/04.md#stage-42-readme-and-pre-check-survey), [task ledger](docs/evidence/ledger.md#stage-42-readme-and-pre-check-survey).
+
+### Stage 4.3 AI selection in repository pre-check
+
+- The participant requested a Luna fallback before admission that can only select existing fenced README commands, a scoped pass and omission evidence on both pages, and one local live survey under $0.10. They selected `gpt-6.2-sol` medium, approved adding the unapplied migration, and requested no agents. [Implementation and decisions](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check).
+- The 25 model calls used 72,226 tokens for an estimated $0.00968525. The previous parser admitted none. The live pass admitted 11 and offline revalidation of the recorded answers admitted 15. The before/after table identifies the selected lines and wrong or incomplete Luna choices. All 327 Vitest tests, four Python tests, lint, typecheck, local build and Git whitespace checks passed. [Survey and checks](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check), [ledger](docs/evidence/ledger.md#stage-43-ai-selection-in-repository-pre-check).
+
+### Stage 4 install-only status and 100-project survey
+
+- The check and report now say **Install works** when the selected installation passes but the README has no supported server address. The check tab and share card use the same outcome, with one short sentence explaining the untested server.
+- The participant selected 75 more searched npm projects for the same sequential live Luna pre-check. The README survey originally found 52 potential admissions; after four pinned archives were identified as oversized, the corrected 100-project total is **48 accepted** (31 setup, 17 install only), 47 setup refusals, four archive-size refusals and one AI request that failed before submission. The recorded API use was 359,898 tokens and $0.048237825, under the $0.10 cap. [Public project table](docs/evidence/repository-precheck-100.md), [Stage notes](docs/stages/04.md#stage-4-follow-up-install-only-status-and-100-project-survey).
+- The Codex log records `gpt-6-luna` high for the main chat. Five smallest no-key server candidates are documented; the participant deferred their full sandbox checks to the live site. They were not run in this task. [Task ledger](docs/evidence/ledger.md#stage-4-install-only-status-and-100-project-survey).
+
+### Stage 4.5 live database release and four repository checks
+
+- The participant authorized applying the two reviewed migrations in order, production deployment from the local checkout, four sequential live checks, a commit and push, and a `Stage 4 Test` PR with `@codex review`; no agents and no merge. Profile-free SQL reads passed explicit `begin;`/`commit;` boundary checks. Supabase recorded `repository_precheck` before `readme_selection`. The first migration attempt was rejected because the PowerShell profile warning entered the SQL payload; the corrected retry succeeded.
+- `npx vercel deploy --prod` first failed with `ENOTFOUND` in the managed shell. The authorized network-enabled retry completed as READY and aliased to [production](https://mistclone.vercel.app). The built-in browser checked home, guide, broken README replay, and a report with Run it yourself. `vercel/next.js` was refused for lacking a root npm lockfile and requiring a package manager other than npm; the site confirmed no check was used.
+- Form passed selected lines 26–27 in 45 sec at $0.000261175 ([report](https://mistclone.vercel.app/reports/31ffd141-e94c-4ed3-9709-86c8744b1098)); Meow-Generator was too large to download, did not reach either sandbox, and had unavailable elapsed time at $0.000427925 ([report](https://mistclone.vercel.app/reports/0e27aa3f-137e-4128-a548-5f372abf2ca2)); README ASCII passed selected lines 31–32 in 1 min 5 sec at $0.000192425 ([report](https://mistclone.vercel.app/reports/188a6bd4-113c-4da8-9aa8-e5e0618544d7)); CursorX passed selected lines 216 and 219 in 25 sec at $0.00055405 ([report](https://mistclone.vercel.app/reports/b1c02d5f-4f40-47f0-9803-c67dd0dfac7f)). These are selected-command passes, not Verified fix. No repo code changed.
+- Local Codex metadata confirms `gpt-6-luna` high. Precommit snapshot at 2026-12-31T11:04:14.866Z: 8,794,248 tokens (8,763,187 input, including 8,578,858 cached; 31,061 output, including 13,301 reasoning; zero cache-write). No agents. Used MistClone Test and Deploy skills, Supabase skill and MCP, profile-free PowerShell, Vercel CLI, built-in browser, Git, and local Codex JSONL. `git diff --check` passed. No unit tests, lint, typecheck, or build were run for this documentation-only task. Full evidence is in [Stage 4.5 notes](docs/stages/04.md#stage-45-live-database-release-and-four-repository-checks) and the [ledger](docs/evidence/ledger.md#stage-45-live-database-release-and-four-repository-checks).
+
+### Stage 4.6 pre-check size and PR 4 review fixes
+
+- The participant requested an oversized repository refusal before consuming a run check, fixes for both [PR 4 Codex review findings](https://github.com/satish191821/MistClone/pull/4), full checks, a merge commit, `v0.4-test`, a local production deployment, a live Meow-Generator refusal, and a new `stage/05-review` branch. They authorized commit, push, merge and deployment and requested no agents.
+- GitHub metadata reports Meow-Generator size as 32,039 KiB, which includes history. For metadata above the 16 MiB limit, pre-check now streams the pinned archive and refuses only after its actual bytes exceed the limit. A small archive under a large history size continues. The deterministic README reader keeps original inline comments for exact diff matching. The live report test uses saved install summary data.
+- The final full pass recorded 331 Vitest tests, four Python tests, lint, typecheck, build and whitespace checks passing. The separate clean Vercel Sandbox README run remains pending. Local Codex JSONL snapshot recorded 5,204,569 cumulative tokens (5,188,545 input, including 4,981,277 cached; 16,024 output, including 3,978 reasoning; zero cache-write). The main model for this work is `gpt-6-sol` medium; per-task usage in the continuing chat is unknown. Used Review and Test skills, profile-free PowerShell, GitHub connector, `apply_patch`, npm/Vitest, ESLint, TypeScript, Next.js, Python unittest and Git. The first Git commit attempt was blocked from writing `.git/index.lock`; the participant later approved Git writes. No agents. [Stage notes](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes), [ledger](docs/evidence/ledger.md#stage-46-pre-check-size-and-pr-4-review-fixes).

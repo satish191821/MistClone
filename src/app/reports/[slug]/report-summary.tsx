@@ -3,12 +3,15 @@ import { attemptLabel, durationLabel, firstStepError, lineRange, setupLog } from
 import { sampleElapsedMs } from "../../../lib/playback";
 import { checkMessage, repositoryName } from "../../../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../../../lib/report-evidence";
+import { installOnlyPassed, reproducibleSetup } from "../../../lib/reproduce-setup";
 import type { Report, Run, Step } from "../../../lib/types";
 import { CommandText } from "../../command-text";
 import { CheckTimeline } from "../../check-timeline";
 import { SetupLog } from "../../setup-log";
 import { SetupProof } from "../../setup-proof";
+import { SetupSelection } from "../../setup-selection";
 import { VerifiedFix } from "./verified-fix";
+import { InstalledPackages, SetupInstructions } from "./setup-instructions";
 
 function firstProblem(run: Run | null) {
   return run?.steps.find((step) => step.position === run.firstFailurePosition)
@@ -47,15 +50,17 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
   const verified = verdict === "VERIFIED_FIX";
   const checkedFix = verified ? recordedVerifiedFix(report) : null;
   const firstTryPassed = verdict === "PASSED" && recordedPass(baseline);
+  const installOnly = installOnlyPassed(report);
   const missingEvidence = (verified && !checkedFix) || (verdict === "PASSED" && !firstTryPassed);
   const diagnosis = report.diagnosis?.trim();
   const preflightReason = !firstFailure && !firstTryPassed && !checkedFix && !missingEvidence ? message : null;
 
   const name = repositoryName(report.repositoryUrl);
-  const title = checkedFix ? "Fixed and tested." : firstTryPassed ? "Works as written."
+  const title = checkedFix ? "Fixed and tested." : installOnly ? "Install works." : firstTryPassed ? report.setupSelection ? "Selected commands passed." : "Works as written."
     : verified || verdict === "PASSED" ? "Evidence unavailable." : verdict === "NOT_SUPPORTED" ? "Setup not supported." : "Couldn’t prove a fix.";
   const emphasis = title.slice(title.lastIndexOf(" ") + 1);
   const elapsedMs = sample ? sampleElapsedMs(report) : report.elapsedMs;
+  const setup = sample ? null : reproducibleSetup(report);
   const entries = setupLog(report);
   const usage = report.modelUsage ?? [];
   const cost = usage.reduce((sum, entry) => sum + entry.costUsd, 0);
@@ -95,7 +100,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <div>
             <dt>What broke</dt>
             <dd>
-              {firstTryPassed ? "The README setup worked as written."
+              {firstTryPassed ? report.setupSelection ? "The selected commands ran successfully." : "The README setup worked as written."
                 : firstFailure && verdict !== "PASSED" ? firstError ? <code>{firstError}</code> : <StepProblem step={firstFailure} />
                   : preflightReason ?? "No README failure was recorded."}
               {diagnosis && <p className="result-diagnosis">{diagnosis}</p>}
@@ -111,7 +116,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <div>
             <dt>Proof</dt>
             <dd>{checkedFix ? "Same version, same settings, fresh sandbox. Every required step passed from step one."
-              : firstTryPassed ? <>Every required step passed on the first try.{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
+              : firstTryPassed ? <>{installOnly ? "The install passed." : report.setupSelection ? "The result covers the selected README lines." : "Every required step passed on the first try."}{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
                 : missingEvidence ? "Some evidence is unavailable. Review Technical details, then run the check again."
                   : verdict === "NOT_SUPPORTED" ? <><Link href="/support">See supported setups</Link> before running another check.</>
                     : secondProblem ? <>Second try. <StepProblem step={secondProblem} /> Review that step in Technical details before retrying.</>
@@ -124,6 +129,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
       </header>
       <div className="result-grid">
         <div className="result-evidence">
+          {report.setupSelection && <SetupSelection selection={report.setupSelection} passed={firstTryPassed} />}
           {checkedFix && <VerifiedFix edit={checkedFix} repositoryUrl={report.repositoryUrl} sample={sample} />}
           {!!(baseline?.steps.length || verification?.steps.length) && (
             <section className="setup-card result-proof" aria-labelledby="result-proof-title">
@@ -134,6 +140,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
               <SetupProof baseline={baseline} verification={verification} />
             </section>
           )}
+          {setup && <SetupInstructions setup={setup} elapsedMs={elapsedMs} />}
+          {!sample && report.commitSha && <InstalledPackages summary={report.installSummary} />}
           <details className="setup-disclosure"><summary>Full log</summary><SetupLog entries={entries} /></details>
           <details className="setup-disclosure" id="result-technical-details">
             <summary>Technical details</summary>
@@ -152,6 +160,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
             <div className="report-share">
               <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>
               <p className="report-share-title">{title.slice(0, -1)}</p>
+              {installOnly && <p>App server not tested; the README gives no supported address.</p>}
               <p>{name.split("/").at(-1)}</p>
               {checkedFix && <p>README line {checkedFix.line} {checkedFix.kind === "insert" ? "added" : "changed"}</p>}
               {(checkedFix || firstTryPassed) && <p>{attemptLabel(checkedFix ? verification : baseline)}</p>}

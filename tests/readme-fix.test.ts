@@ -56,6 +56,14 @@ describe("exact README fix validation", () => {
     expect(applyReadmeFix({ ...readme, text: amended }, failure, diff)).toBeNull();
   });
 
+  it("inserts a prerequisite before a failed command with an inline comment", () => {
+    const commented = { ...prerequisiteReadme, text: prerequisiteReadme.text.replace("npm run build", "npm run build # build the app") };
+    const failed = { ...prerequisiteFailure, step: { ...prerequisiteFailure.step, command: "npm run build # build the app" } };
+    const patch = insertDiff.replace(" npm run build", " npm run build # build the app");
+    expect(applyReadmeFix(commented, failed, patch))
+      .toBe(commented.text.replace("npm run build # build the app", "npm run generate-client\nnpm run build # build the app"));
+  });
+
   it("supports the actual case-sensitive root filename and an exact zero-context hunk", () => {
     const namedReadme = { ...readme, path: "ReadMe.markdown" };
     const namedDiff = "diff --git a/ReadMe.markdown b/ReadMe.markdown\n--- a/ReadMe.markdown\n+++ b/ReadMe.markdown\n"

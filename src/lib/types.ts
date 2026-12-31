@@ -1,3 +1,5 @@
+import type { InstallSummary } from "./install-summary";
+
 export type Step = {
   position: number
   readmeLines: [number, number]
@@ -53,7 +55,18 @@ export type ModelUsage = {
   costUsd: number
 }
 
+export type SetupOmission = "optional" | "deployment" | "credentials" | "alternative"
+  | "checkout" | "example" | "outside_setup" | "no_address" | "ambiguous_address"
+
+export type SetupSelection = {
+  method: "ai" | "readme"
+  picked: [number, number][]
+  omitted: { lines: [number, number]; reason: SetupOmission }[]
+  serverLine?: number
+}
+
 type CheckEvidence = {
+  setupSelection?: SetupSelection
   diagnosisStarted?: boolean
   diagnosisModel?: 'gpt-6.2-sol' | null
   certainty?: 'likely' | 'uncertain' | null
@@ -63,6 +76,7 @@ type CheckEvidence = {
 }
 
 export type Report = CheckEvidence & {
+  installSummary?: InstallSummary | null
   slug: string
   repositoryUrl: string
   commitSha: string | null
