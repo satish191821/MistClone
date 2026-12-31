@@ -78,6 +78,6 @@ MistClone was built with Codex in eight stages:
 5. [Review](docs/stages/05.md) — merged and tagged `v0.5-review`.
 6. [Document](docs/stages/06.md) — merged and tagged `v0.6-document`.
 7. [Ship](docs/stages/07.md) — merged and tagged `v0.7-ship`.
-8. [Automate](docs/stages/08.md) — see the stage record for merge and release evidence.
+8. [Automate](docs/stages/08.md) — PR #8 is open with green push, pull request, and manual live-page checks; merge and release are pending.
 
 See the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [task ledger](docs/evidence/ledger.md), and [roadmap](docs/roadmap.md).

@@ -59,7 +59,7 @@ The challenge names these eight stages.
 - The participant requested the Stage 7 merge/tag, an Actions workflow with read-only permissions and Node 24 quality checks on pushes and PRs, daily/manual HTTP 200 checks for the live home and examples pages, a README setup/start guide and restored optional settings table, complete stage records, a green-run link, a no-squash merge and `v0.8-automate`, and a GitHub `v1.0.0` release. No agents. Main chat used `gpt-6-luna` at high effort; high fits coordinating repository documentation, CI behavior and release evidence.
 - PR 7 merged using the GitHub connector with merge method `merge` at `8a3370c807cfce8bfe95c86299f1f66216c39f8c`. The local `v0.7-ship` tag and `stage/08-automate` branch were created from that observed main commit.
 - Used the Automate skill, `ci-cd-and-automation`, PowerShell, `apply_patch`, Git, GitHub connector, GitHub Actions, npm and local Codex tools. The GitHub CLI API attempt failed to connect; no browser or deployment was used.
-- [Stage 8 workflow and release evidence](docs/stages/08.md). Per-task token totals are unknown.
+- PR 8 is open with the requested `@codex review` comment. The review completed on commit `4c38416` with no major issues. Push run [53014229209](https://github.com/satish191821/MistClone/actions/runs/53014229209) and PR run [53014257202](https://github.com/satish191821/MistClone/actions/runs/53014257202) passed the quality job. Manual run [53014640082](https://github.com/satish191821/MistClone/actions/runs/53014640082) passed the HTTP 200 checks for both production pages. The daily schedule has not yet occurred. [Stage 8 workflow and release evidence](docs/stages/08.md). Per-task token totals are unknown.
 
 ### Stage 7 production release and live checks
 
