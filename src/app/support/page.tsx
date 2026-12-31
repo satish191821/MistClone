@@ -19,13 +19,13 @@ export default function SupportPage() {
         <section>
           <h2>No</h2>
           <ul>
-            <li>Browser extensions, other languages, pnpm and yarn.</li>
-            <li>Private repos, or setups that need passwords or keys.</li>
+            <li>Browser extensions, other languages, or projects that require pnpm or Yarn.</li>
+            <li>Private repos, or setups that need passwords, keys or a database service.</li>
           </ul>
         </section>
         <section>
           <h2>Setup shape</h2>
-          <p>We check one set of setup steps in the order shown in shell code blocks. Commands run on Linux, so Windows-only commands won’t work. If setup starts a server, include a local URL so we can check that it answers.</p>
+          <p>Commands run on Linux, so Windows-only commands won’t work. For an unclear setup, AI can select an npm path in README order. The check shows which lines were selected and which were left out. Include a local HTTP URL for any server you want the check to start.</p>
         </section>
       </div>
       <Link className="button secondary" href="/examples">Browse sample reports <span aria-hidden="true">→</span></Link>

@@ -7,6 +7,7 @@ import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import { checkTabLabel } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
 import { SetupLog } from "../../setup-log";
+import { SetupSelection } from "../../setup-selection";
 import { CommandText } from "../../command-text";
 import { CheckStepEvidence } from "./check-step-evidence";
 import "./check-workspace.css";
@@ -145,6 +146,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
         </ol>
       </nav>
       {notice}
+      {progress.setupSelection && <SetupSelection selection={progress.setupSelection} passed={progress.verdict === "PASSED"} />}
       <div className="check-panels setup-card">
         <section className="check-plan" aria-labelledby="setup-plan-title">
           <header className="setup-panel-heading">

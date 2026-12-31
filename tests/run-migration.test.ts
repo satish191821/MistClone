@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+it("persists selection and model usage with the pinned admission and reads it by capability", () => {
+  const sql = readFileSync(new URL("../supabase/migrations/20261231160000_readme_selection.sql", import.meta.url), "utf8");
+  expect(sql).toMatch(/pg_advisory_xact_lock\(73176, 324\)[\s\S]*public\.mc_admit\([\s\S]*set commit_sha = p_commit_sha,\s*setup_selection = p_setup_selection,\s*model_usage = p_model_usage/);
+  expect(sql).toContain("'setupSelection', report.setup_selection");
+  expect(sql).toMatch(/revoke all on function public\.mc_admit_checked_run\(text, text, text, text, jsonb, jsonb\)\s*from public, anon, authenticated/);
+});
 const migration = readFileSync(
   new URL("../supabase/migrations/20261229000100_run_one.sql", import.meta.url),
   "utf8",

@@ -123,6 +123,22 @@ describe("clean README replay", () => {
 
   const passed = { state: "PASSED" as const, exitCode: 0, httpStatus: null, truncated: false };
   const lost = { state: "FAILED" as const, exitCode: 1, httpStatus: null, truncated: false };
+
+  it("keeps pre-check selection evidence and never verifies a fix for a selected subset", async () => {
+    const { state, tick, runner, prepareVerification } = repairFixture();
+    state().commitSha = sha;
+    state().setupSelection = { method: "ai", picked: [[4, 4], [5, 5]], omitted: [{ lines: [6, 6], reason: "no_address" }] };
+    const selection = state().setupSelection;
+    await tick();
+    expect(runner.prepare).toHaveBeenCalledWith(expect.any(String), expect.any(AbortSignal), undefined,
+      expect.objectContaining({ sha, setupSelection: selection }));
+    runner.observe.mockResolvedValue({ output: Buffer.from("missing script"), result: lost });
+    await tick();
+    await tick();
+    await tick();
+    expect(toReport(state())).toMatchObject({ verdict: "UNVERIFIED", setupSelection: selection, readmeDiff: null });
+    expect(prepareVerification).not.toHaveBeenCalled();
+  });
   async function failBaseline(test: ReturnType<typeof repairFixture>) {
     const { tick, runner } = test;
     runner.observe.mockResolvedValueOnce({ output: Buffer.from("baseline install\n"), result: passed })

@@ -9,6 +9,7 @@ import { CommandText } from "../../command-text";
 import { CheckTimeline } from "../../check-timeline";
 import { SetupLog } from "../../setup-log";
 import { SetupProof } from "../../setup-proof";
+import { SetupSelection } from "../../setup-selection";
 import { VerifiedFix } from "./verified-fix";
 import { InstalledPackages, SetupInstructions } from "./setup-instructions";
 
@@ -54,7 +55,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
   const preflightReason = !firstFailure && !firstTryPassed && !checkedFix && !missingEvidence ? message : null;
 
   const name = repositoryName(report.repositoryUrl);
-  const title = checkedFix ? "Fixed and tested." : firstTryPassed ? "Works as written."
+  const title = checkedFix ? "Fixed and tested." : firstTryPassed ? report.setupSelection ? "Selected commands passed." : "Works as written."
     : verified || verdict === "PASSED" ? "Evidence unavailable." : verdict === "NOT_SUPPORTED" ? "Setup not supported." : "Couldn’t prove a fix.";
   const emphasis = title.slice(title.lastIndexOf(" ") + 1);
   const elapsedMs = sample ? sampleElapsedMs(report) : report.elapsedMs;
@@ -98,7 +99,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <div>
             <dt>What broke</dt>
             <dd>
-              {firstTryPassed ? "The README setup worked as written."
+              {firstTryPassed ? report.setupSelection ? "The selected commands ran successfully." : "The README setup worked as written."
                 : firstFailure && verdict !== "PASSED" ? firstError ? <code>{firstError}</code> : <StepProblem step={firstFailure} />
                   : preflightReason ?? "No README failure was recorded."}
               {diagnosis && <p className="result-diagnosis">{diagnosis}</p>}
@@ -114,7 +115,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <div>
             <dt>Proof</dt>
             <dd>{checkedFix ? "Same version, same settings, fresh sandbox. Every required step passed from step one."
-              : firstTryPassed ? <>Every required step passed on the first try.{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
+              : firstTryPassed ? <>{report.setupSelection ? "The result covers the selected README lines." : "Every required step passed on the first try."}{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
                 : missingEvidence ? "Some evidence is unavailable. Review Technical details, then run the check again."
                   : verdict === "NOT_SUPPORTED" ? <><Link href="/support">See supported setups</Link> before running another check.</>
                     : secondProblem ? <>Second try. <StepProblem step={secondProblem} /> Review that step in Technical details before retrying.</>
@@ -127,6 +128,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
       </header>
       <div className="result-grid">
         <div className="result-evidence">
+          {report.setupSelection && <SetupSelection selection={report.setupSelection} passed={firstTryPassed} />}
           {checkedFix && <VerifiedFix edit={checkedFix} repositoryUrl={report.repositoryUrl} sample={sample} />}
           {!!(baseline?.steps.length || verification?.steps.length) && (
             <section className="setup-card result-proof" aria-labelledby="result-proof-title">

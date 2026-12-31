@@ -1,6 +1,9 @@
 import { apiError, apiResponse, storageUnavailable } from "../../../lib/server/api-response";
-import { normalizePublicRepositoryUrl, precheckRepository } from "../../../lib/server/github-repository";
+import { normalizePublicRepositoryUrl, precheckRepository, SetupSelectionUnavailable } from "../../../lib/server/github-repository";
+import { createSetupSelector } from "../../../lib/server/readme-selection";
 import { admitRun, beginPrecheck } from "../../../lib/server/run-service";
+
+export const maxDuration = 60;
 
 const bodyLimit = 2048;
 
@@ -54,11 +57,22 @@ export async function POST(request: Request) {
         { "Retry-After": String(permit.retryAfter) });
     }
 
-    const precheck = await precheckRepository(url, request.signal).catch(() => null);
-    if (!precheck) return apiError("GITHUB_UNAVAILABLE", "Couldn’t read the repository from GitHub. Try again in a moment.", 503);
+    let precheck;
+    try {
+      precheck = await precheckRepository(url, request.signal, fetch, (input, signal) => {
+        const apiKey = process.env.OPENAI_API_KEY;
+        if (!apiKey) throw new SetupSelectionUnavailable();
+        return createSetupSelector(apiKey)(input, AbortSignal.any([signal, AbortSignal.timeout(20_000)]));
+      });
+    } catch (error) {
+      if (error instanceof SetupSelectionUnavailable) {
+        return apiError("SETUP_SELECTION_UNAVAILABLE", "AI setup selection is temporarily unavailable. Try again in a moment.", 503);
+      }
+      return apiError("GITHUB_UNAVAILABLE", "Couldn’t read the repository from GitHub. Try again in a moment.", 503);
+    }
     if ("checks" in precheck) return apiResponse({ checks: precheck.checks }, 422);
 
-    const result = await admitRun(request, url, key, precheck.sha);
+    const result = await admitRun(request, url, key, precheck);
     if (!result) return storageUnavailable();
     if ("conflict" in result) return conflict();
     if ("retryAfter" in result) {

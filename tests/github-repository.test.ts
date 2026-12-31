@@ -6,6 +6,7 @@ import {
   normalizePublicRepositoryUrl,
   precheckRepository,
   prepareRepository,
+  readCheckedSteps,
   readSteps,
   UnsupportedRepositoryError,
 } from "../src/lib/server/github-repository";
@@ -42,6 +43,74 @@ function code(...commands: string[]) {
 
 describe("repository pre-check", () => {
   const signal = new AbortController().signal;
+  const mixed = [
+    "## Local experience", "```bash", "git clone https://github.com/owner/project", "cd project",
+    "yarn install", "npm ci # installs dependencies", "echo 'a # b'", "npm run dev # Open **http://localhost:3000**",
+    "npm run deploy", "```", "npm install outside any fence",
+  ].join("\n");
+
+  function choose(picked: number[], server: number | null = null) {
+    return vi.fn(async () => ({ answer: {
+      status: "clear", picked, server,
+      omitted: [{ reason: "checkout", lines: [3, 4] }, { reason: "alternative", lines: [5] },
+        { reason: "deployment", lines: [9, 11] }],
+    }, usage: null }));
+  }
+
+  it("selects a pinned npm subset and prepares it again without a model call", async () => {
+    const select = choose([6, 7, 8], 8);
+    const request = github(mixed);
+    const checked = await precheckRepository(repository, signal, request, select);
+    expect(checked).toMatchObject({ sha, selection: {
+      method: "ai", picked: [[6, 6], [7, 7], [8, 8]], omitted: [
+        { lines: [3, 3], reason: "checkout" }, { lines: [4, 4], reason: "checkout" },
+        { lines: [5, 5], reason: "alternative" }, { lines: [9, 9], reason: "deployment" },
+      ],
+    } });
+    if (!("sha" in checked)) throw new Error("Expected an admitted setup.");
+    const legacy = vi.fn(async () => true);
+    const prepared = await prepareRepository(repository, signal, request, legacy, { sha, setupSelection: checked.selection, onPinned: vi.fn() });
+    expect(prepared.steps.map(({ command }) => command)).toEqual(["npm ci", "echo 'a # b'", "npm run dev"]);
+    expect(prepared.steps.at(-1)?.readinessEndpoint).toBe("http://localhost:3000");
+    expect(select).toHaveBeenCalledTimes(1);
+    expect(legacy).not.toHaveBeenCalled();
+  });
+
+  it.each([[6, 11], [7, 6], [6, 6], [6, 9], [5, 6]])("rejects invalid model picks %j", async (...picked) => {
+    expect(await precheckRepository(repository, signal, github(mixed), choose(picked))).toHaveProperty("checks");
+  });
+
+  it("uses the same shell checks for selected lines and rejects fragments of a continuation", async () => {
+    const readme = ["## Intro", "```sh", "npm ci \\", "  && npm run build", "npm run dev | sh", "```"].join("\n");
+    for (const picked of [[4], [3, 5]]) {
+      const select = async () => ({ answer: { status: "clear", picked, server: null, omitted: [] }, usage: null });
+      expect(await precheckRepository(repository, signal, github(readme), select)).toHaveProperty("checks");
+    }
+  });
+
+  it("omits a server with no address and reports the reason even for a deterministic setup", async () => {
+    const select = choose([]);
+    const readme = code("npm ci", "npm start");
+    const checked = await precheckRepository(repository, signal, github(readme), select);
+    expect(checked).toMatchObject({ sha, selection: {
+      method: "readme", picked: [[4, 4]], omitted: [{ lines: [5, 5], reason: "no_address" }],
+    } });
+    if (!("sha" in checked) || !checked.selection) throw new Error("Expected an admission for the install.");
+    expect(readCheckedSteps(readme, checked.selection).map(({ command }) => command)).toEqual(["npm ci"]);
+    expect(select).not.toHaveBeenCalled();
+  });
+
+  it.each(["credentials", "database", "unclear"])("reports a fallback result of %s without admitting", async (status) => {
+    const select = async () => ({ answer: { status, picked: [], server: null, omitted: [] }, usage: null });
+    expect(await precheckRepository(repository, signal, github(mixed), select)).toHaveProperty("checks");
+  });
+
+  it("does not ask the model if intake has already found a missing lockfile", async () => {
+    const select = choose([6]);
+    const request = github(mixed, { [`${api}/contents?ref=${sha}`]: () => Response.json(root.slice(0, 1)) });
+    expect(await precheckRepository(repository, signal, request, select)).toHaveProperty("checks");
+    expect(select).not.toHaveBeenCalled();
+  });
 
   it("accepts MistClone's own README and runs only its key-free setup commands", async () => {
     const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");

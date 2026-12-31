@@ -21,6 +21,19 @@ function renderSummary(report: Report, sample = false) {
 }
 
 describe("saved report", () => {
+  it("limits passing claims to the selected lines and discloses the server omission", () => {
+    const report = findRealReport("b1745b8a-24b0-48a2-8341-c45391645829")!;
+    const baseline = report.baseline!;
+    const html = renderSummary({ ...report, baseline: { ...baseline, steps: baseline.steps.slice(0, 1) }, setupSelection: {
+      method: "ai", picked: [baseline.steps[0].readmeLines],
+      omitted: [{ lines: baseline.steps[1].readmeLines, reason: "no_address" }],
+    } });
+    expect(html).toContain("AI picked 1 of 2 commands");
+    expect(html).toContain("Only the selected README commands passed.");
+    expect(html).toContain("Server was not started because the README gives no supported local HTTP address");
+    expect(html).not.toContain("Works as written");
+    expect(html).not.toContain("The server responded");
+  });
   it("hides the time row when no elapsed time was saved", () => {
     const html = renderSummary({ ...verified, elapsedMs: null });
     expect(html).not.toContain("<dt>Time</dt>");

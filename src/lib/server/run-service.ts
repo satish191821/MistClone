@@ -2,7 +2,7 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { createClient } from "@supabase/supabase-js";
-import { prepareRepository, UnsupportedRepositoryError } from "./github-repository";
+import { prepareRepository, UnsupportedRepositoryError, type CheckedSetup } from "./github-repository";
 import { observeSandboxStep, provisionSandbox, startSandboxStep, stopSandbox } from "./sandbox-runner";
 import { advanceRun, toProgress, toReport, type RunState, type StateStore } from "./run-state";
 import { createRepairService } from "./repair-service";
@@ -63,9 +63,12 @@ export async function beginPrecheck(request: Request, repositoryUrl: string, sub
   return args ? rpc<PrecheckAdmission>("mc_begin_precheck", args) : null;
 }
 
-export async function admitRun(request: Request, repositoryUrl: string, submissionKey: string, sha: string) {
+export async function admitRun(request: Request, repositoryUrl: string, submissionKey: string, checked: CheckedSetup) {
   const args = submissionArgs(request, repositoryUrl, submissionKey);
-  return args ? rpc<Admission>("mc_admit_checked_run", { ...args, p_commit_sha: sha }) : null;
+  return args ? rpc<Admission>("mc_admit_checked_run", {
+    ...args, p_commit_sha: checked.sha, p_setup_selection: checked.selection ?? null,
+    p_model_usage: checked.usage ? [checked.usage] : null,
+  }) : null;
 }
 
 export async function readRunProgress(runKey: string, after = 0) {

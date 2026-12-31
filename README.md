@@ -6,7 +6,7 @@ MistClone checks whether a public GitHub repository’s README setup works. It p
 
 ## Supported repositories
 
-MistClone supports public GitHub repositories with a root `package.json`, a root `package-lock.json` or `npm-shrinkwrap.json`, and one linear Linux setup flow in fenced shell blocks. Use npm and document any required commands in order under a heading such as **Setup** or **Getting Started**. Checks run without credentials or interactive input, with outbound access limited to the npm registry.
+MistClone supports public GitHub repositories with a root `package.json`, a root `package-lock.json` or `npm-shrinkwrap.json`, and an ordered Linux npm setup in README code blocks. If the setup is unclear, AI can select the relevant commands before admission. The check and report show the selected and omitted lines. A passing result covers the selected commands. Checks run without credentials or interactive input, with outbound access limited to the npm registry.
 
 ## Setup
 
@@ -27,6 +27,6 @@ The setup above and the saved examples work without service credentials. To subm
 | `SUPABASE_URL` | Supabase project URL. Apply the migrations in [supabase/migrations](supabase/migrations/) to your project before enabling submissions. |
 | `SUPABASE_SECRET_KEY` | Supabase server secret for admission, run storage, and reports. |
 | `VERCEL_OIDC_TOKEN` | Authorizes Vercel Sandbox to start a new session per attempt. Vercel supplies the token on its platform. For local development, link your Vercel project and pull a development token. [Vercel Sandbox authentication](https://vercel.com/docs/vercel-sandbox/concepts/authentication). |
-| `OPENAI_API_KEY` | Enables AI diagnosis and suggested README repairs on failed runs. |
+| `OPENAI_API_KEY` | Enables README command selection during pre-check and diagnosis of failed runs. |
 
 Keep secrets in an ignored local configuration file such as `.env.local` or in your hosting provider’s server-side settings. Keep them out of the repository and the sandbox. For a local check, start `npm run dev` and open [http://127.0.0.1:3000](http://127.0.0.1:3000).

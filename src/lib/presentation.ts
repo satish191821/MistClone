@@ -102,7 +102,7 @@ export function submissionMessage(code: string | undefined, status: number, serv
     return `${limit} ${retry ? `Try again at ${retry}.` : "Wait a little and try again."} You can still open a saved example.`;
   }
   if (code === "INVALID_REPOSITORY") return repositoryLinkHelp;
-  if (code === "GITHUB_UNAVAILABLE" && serverMessage) return serverMessage;
+  if ((code === "GITHUB_UNAVAILABLE" || code === "SETUP_SELECTION_UNAVAILABLE") && serverMessage) return serverMessage;
   if (code === "INVALID_KEY" || code === "CONFLICT") {
     return "MistClone couldn’t match this submission to a repository. Reload the page and submit the link again.";
   }

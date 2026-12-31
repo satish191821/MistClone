@@ -42,7 +42,7 @@ export function checkTabLabel(progress: RunProgress, stopped = false) {
     case "VERIFICATION": return "Sandbox 2";
     case "COMPLETE":
       if (progress.verdict === "VERIFIED_FIX" && recordedVerifiedFix(progress)) return "✓ Fixed and tested";
-      if (progress.verdict === "PASSED" && recordedPass(progress.baseline)) return "✓ Setup passed";
+      if (progress.verdict === "PASSED" && recordedPass(progress.baseline)) return progress.setupSelection ? "✓ Selected commands passed" : "✓ Setup passed";
       return progress.verdict === "NOT_SUPPORTED" ? "✗ Setup not supported" : "✗ Not fixed";
   }
 }

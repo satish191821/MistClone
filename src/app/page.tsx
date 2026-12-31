@@ -17,8 +17,8 @@ const realReports = [
 
 const supported = "Public GitHub repos that use Node.js, npm and a lockfile.";
 const unsupported = [
-  "Browser extensions, other languages, pnpm and yarn.",
-  "Private repos, or setups that need passwords or keys.",
+  "Browser extensions, other languages, or projects that require pnpm or Yarn.",
+  "Private repos, or setups that need passwords, keys or a database service.",
 ];
 
 const replayReport = findRealReport("a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;

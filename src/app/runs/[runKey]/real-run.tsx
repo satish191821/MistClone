@@ -13,6 +13,7 @@ const pollInterval = 2000;
 function runStatus(progress: RunProgress) {
   if (progress.verdict === "NOT_SUPPORTED") return verdictLabels.NOT_SUPPORTED;
   if (progress.verdict === "VERIFIED_FIX") return "Fixed and tested";
+  if (progress.verdict === "PASSED" && progress.setupSelection) return "Selected commands passed";
   const attempt = progress.verification ?? progress.baseline;
   if (attempt && attempt.status !== "PASSED") return statusLabel(attempt.status);
   return progress.verdict ? verdictLabels[progress.verdict] : "Check complete";

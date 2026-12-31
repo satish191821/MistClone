@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../src/app/api/runs/route";
-import { precheckRepository } from "../src/lib/server/github-repository";
+import { precheckRepository, SetupSelectionUnavailable } from "../src/lib/server/github-repository";
 import { admitRun, beginPrecheck } from "../src/lib/server/run-service";
 
 vi.mock("../src/lib/server/run-service", () => ({ admitRun: vi.fn(), beginPrecheck: vi.fn() }));
@@ -65,12 +65,25 @@ describe("check admission route", () => {
   });
 
   it("starts the run on the exact pre-checked commit", async () => {
+    const checked = { sha, selection: {
+      method: "ai" as const, picked: [[4, 4]] as [number, number][],
+      omitted: [{ lines: [5, 5] as [number, number], reason: "no_address" as const }],
+    } };
+    vi.mocked(precheckRepository).mockResolvedValue(checked);
     vi.mocked(admitRun).mockResolvedValue({ runKey: "new-run" });
     const request = submission();
     const response = await POST(request);
-    expect(admitRun).toHaveBeenCalledWith(request, repositoryUrl, key, sha);
+    expect(admitRun).toHaveBeenCalledWith(request, repositoryUrl, key, checked);
     expect(response.status).toBe(202);
     expect(await response.json()).toEqual({ runKey: "new-run", runUrl: "/runs/new-run" });
+  });
+
+  it("returns a retryable selection error before charging a visitor check", async () => {
+    vi.mocked(precheckRepository).mockRejectedValue(new SetupSelectionUnavailable());
+    const response = await POST(submission());
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({ error: { code: "SETUP_SELECTION_UNAVAILABLE" } });
+    expect(admitRun).not.toHaveBeenCalled();
   });
 
   it("returns the existing run for an idempotent retry without a new pre-check", async () => {

@@ -30,7 +30,7 @@ An original run that passes gets a **Passed** result. A partial rerun or a rerun
 
 ## Version 1 scope
 
-- Support only public GitHub Node.js projects with an npm lockfile, such as `package-lock.json`, and one linear Linux setup flow documented in fenced shell blocks. Report other repositories or workflows as unsupported.
+- Support public GitHub Node.js projects with an npm lockfile and an ordered Linux npm setup documented in README code blocks. When deterministic parsing is inconclusive, classify and validate a subset before admission. Show the scope of a passing subset and disclose omitted commands. A full amended setup is required for **Verified fix**.
 - Treat repositories and their output as untrusted. Use disposable, isolated runs with no application credentials or access to internal services, bounded execution, and restricted network access for approved setup traffic. Surface interactive, credential-dependent, and unsupported setup steps as such.
 - Start with a small, reproducible demo repository showing a README-only repair. Include a passing setup and a fix that fails verification to demonstrate both outcomes.
 

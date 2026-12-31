@@ -25,6 +25,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
+Stage 4.3 selects fenced README commands with Luna during pre-check when the deterministic reader is inconclusive. Run admission saves the picks, omissions and usage. The check and report state which commands the result covers. The same 25 pinned projects went from zero admissions to 15 after replaying the recorded model answers through the corrected validator, with 72,226 live API tokens costing about $0.009685. The migration and MistClone’s own clean Vercel Sandbox run remain pending. [Stage 4.3 evidence](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check).
+
 Stage 4.2 adds the root README, tests its key-free pre-check plan, and adds hourly pre-check row retention to the existing minute-by-minute sweep. The tester checked 25 public repositories twice at the same pins. All 25 remained unsupported, and heading recognition exposed three more specific blockers. The migration awaits application. MistClone’s own clean Vercel Sandbox run remains a separate Stage 4 check. [Stage 4.2 evidence](docs/stages/04.md#stage-42-readme-and-pre-check-survey).
 
 Stage 4.1 adds a GitHub-only pre-check ahead of run admission, a first-visit guide with three fill-in repos, and saved proof excerpts in **Run it yourself**. The approved Supabase migration is in the branch and awaits application. The built-in browser checked submissions with local fixtures and reports with saved evidence. [Stage 4.1 evidence](docs/stages/04.md#stage-41-repository-pre-check-and-visitor-guide).

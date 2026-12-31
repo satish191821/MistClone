@@ -46,7 +46,7 @@ We use these eight stage names and will rename them if the official list differs
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
-| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-42-readme-and-pre-check-survey) |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check) |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
@@ -432,3 +432,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 - The participant requested one-hour retention of pre-check visitor keys, a key-free root README, and two read-only pre-check rounds over 25 named GitHub repositories. The minute-by-minute sweep now deletes expired pre-check rows. The README passes deterministic intake with all three requested commands. The migration awaits application, and the separate clean sandbox run is pending. [README](README.md), [migration](supabase/migrations/20261231150000_repository_precheck.sql).
 - The tester used the local GitHub CLI and pinned each public default branch. Replaying the same responses against the heading fix exposed three more specific blockers. Both rounds rejected all 25. The full check pass recorded 310 Vitest tests, four Python tests, lint, typecheck, build and whitespace checks. The stage notes include both tables, candidate READMEs, tool results and Codex log token counts. [Stage notes](docs/stages/04.md#stage-42-readme-and-pre-check-survey), [task ledger](docs/evidence/ledger.md#stage-42-readme-and-pre-check-survey).
+
+### Stage 4.3 AI selection in repository pre-check
+
+- The participant requested a Luna fallback before admission that can only select existing fenced README commands, a scoped pass and omission evidence on both pages, and one local live survey under $0.10. They selected `gpt-6.2-sol` medium, approved adding the unapplied migration, and requested no agents. [Implementation and decisions](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check).
+- The 25 model calls used 72,226 tokens for an estimated $0.00968525. The previous parser admitted none. The live pass admitted 11 and offline revalidation of the recorded answers admitted 15. The before/after table identifies the selected lines and wrong or incomplete Luna choices. All 327 Vitest tests, four Python tests, lint, typecheck, local build and Git whitespace checks passed. [Survey and checks](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check), [ledger](docs/evidence/ledger.md#stage-43-ai-selection-in-repository-pre-check).
