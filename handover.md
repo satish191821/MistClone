@@ -67,6 +67,8 @@ Stage 3.19 shows the saved source-code diagnosis and plain-language syntax error
 
 Stage 3.20 makes saved diagnoses the check failure text, removes the demo-specific source error rule, lists all five real reports on the home page, and clarifies Linux and npm support. It tightens home spacing, aligns check and report widths with the menu, and improves the phone README tags. [Stage 3.20 notes](docs/stages/03.md#stage-320-saved-diagnosis-and-clearer-examples), [ledger](docs/evidence/ledger.md#stage-320-saved-diagnosis-and-clearer-examples). No deployment was made.
 
+Stage 3.21 hides failure banners on proven reports, keeps them available from Sandbox 1 and AI fix, uses short diagnosis-waiting copy, and limits phone README marks to symbols. It also records corrected reference authorship and archived token totals for Stages 3.7–3.12. [Stage 3.21 notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks). No deployment was made.
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

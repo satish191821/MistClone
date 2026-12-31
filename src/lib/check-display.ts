@@ -62,8 +62,9 @@ export function firstFailure(run: Run | null) {
   return run?.steps.find((step) => step.position === run.firstFailurePosition && step.status === "FAILED");
 }
 
-export function failureReason(step: Step, run: Run, output: RunProgress["output"], diagnosis?: string | null) {
+export function failureReason(step: Step, run: Run, output: RunProgress["output"], diagnosis?: string | null, diagnosing = false) {
   if (diagnosis?.trim()) return diagnosis;
+  if (diagnosing) return "This command failed. Looking for the reason.";
   const error = output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position)
     .map(({ text }) => text).join("");
   const script = /^(?:npm error|npm ERR!) Missing script: "([\w:-]+)"\s*$/im.exec(error)?.[1]

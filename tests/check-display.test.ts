@@ -20,14 +20,35 @@ describe("check and result evidence", () => {
     expect(failureReason(failed, report.baseline!, report.output, report.diagnosis)).toBe(report.diagnosis);
     const progress = sampleProgress(report, playbackLength(report));
     const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
-    expect(html).toContain("class=\"check-banner check-banner-fail\"");
-    expect(html).toContain(report.diagnosis!);
+    if (report.verdict === "VERIFIED_FIX") {
+      expect(html).not.toContain("check-banner-fail");
+    } else {
+      expect(html).toContain("class=\"check-banner check-banner-fail\"");
+      expect(html).toContain(report.diagnosis!);
+    }
   });
 
   it("uses the step message when no saved diagnosis exists", () => {
     const report = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
     const failed = report.baseline!.steps.find(({ status }) => status === "FAILED")!;
     expect(failureReason(failed, report.baseline!, report.output)).toBe(failed.message);
+    expect(failureReason(failed, report.baseline!, report.output, null, true))
+      .toBe("This command failed. Looking for the reason.");
+  });
+
+  it("hides a verified failure banner in the completed report view", () => {
+    const report = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
+    const progress = sampleProgress(report, playbackLength(report));
+    expect(progress.verdict).toBe("VERIFIED_FIX");
+    expect(renderToStaticMarkup(createElement(CheckWorkspace, { progress }))).not.toContain("check-banner-fail");
+  });
+
+  it("uses short waiting copy while diagnosis is in progress", () => {
+    const report = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
+    const progress = { ...sampleProgress(report, playbackLength(report)), phase: "DIAGNOSING" as const, diagnosis: null };
+    const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
+    expect(html).toContain("This command failed. Looking for the reason.");
+    expect(html).not.toContain("nonzero exit code");
   });
 
   it("shows the recorded failure, diagnosis, edit, and usage in the AI walkthrough", () => {
