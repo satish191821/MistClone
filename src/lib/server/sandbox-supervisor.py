@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 CONTROL = Path("/opt/mistclone")
 CHECKOUT = Path("/workspace/checkout")
+PROC = Path("/proc")
 RUNNER = "mistclone-runner"
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_ENTRIES = 5000
@@ -101,7 +102,45 @@ def readiness_url(endpoint):
     return url
 
 
-def probe(url, deadline, stopped, result):
+def listening_sockets(port):
+    sockets = set()
+    for table in ("tcp", "tcp6"):
+        try:
+            lines = (PROC / "net" / table).read_text().splitlines()[1:]
+        except FileNotFoundError:
+            if table == "tcp6":
+                continue
+            raise
+        for line in lines:
+            fields = line.split()
+            if fields[3] == "0A" and int(fields[1].rsplit(":", 1)[1], 16) == port:
+                sockets.add("socket:[" + fields[9] + "]")
+    return sockets
+
+
+def group_owns_listeners(listeners, group):
+    if not listeners:
+        return False
+    remaining = listeners.copy()
+    for entry in PROC.iterdir():
+        if not entry.name.isdecimal():
+            continue
+        try:
+            if os.getpgid(int(entry.name)) != group:
+                continue
+            for fd in (entry / "fd").iterdir():
+                try:
+                    remaining.discard(os.readlink(fd))
+                except FileNotFoundError:
+                    continue
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        if not remaining:
+            return True
+    return False
+
+
+def probe(url, deadline, stopped, result, group):
     path = url.path or "/"
     if url.query:
         path += "?" + url.query
@@ -111,11 +150,14 @@ def probe(url, deadline, stopped, result):
             return
         # Retry short connection attempts while the server starts. Once connected,
         # allow the response to use the rest of the readiness window.
+        if not group_owns_listeners(listening_sockets(url.port), group):
+            stopped.wait(min(0.4, time_left))
+            continue
         conn = http.client.HTTPConnection("127.0.0.1", url.port, timeout=min(0.3, time_left))
         try:
             conn.request("GET", path, headers={"Host": url.netloc, "Connection": "close"})
             status = final_http_status(conn.sock, deadline)
-            if status is not None:
+            if status is not None and group_owns_listeners(listening_sockets(url.port), group):
                 result.put(status)
                 return
         except (OSError, http.client.HTTPException):
@@ -150,6 +192,9 @@ def execute(position, launch_id, deadline_ms, max_output):
         return
     endpoint = step["readinessEndpoint"]
     probe_url = readiness_url(endpoint) if endpoint else None
+    if probe_url and listening_sockets(probe_url.port):
+        record(directory, {"exitCode": None, "state": "INCOMPLETE", "httpStatus": None, "truncated": False})
+        return
     account = pwd.getpwnam(RUNNER)
     wall_time_left = deadline_ms / 1000 - time.time()
     if wall_time_left <= 0:
@@ -177,7 +222,7 @@ def execute(position, launch_id, deadline_ms, max_output):
         try:
             selector.register(process.stdout, selectors.EVENT_READ)
             if probe_url:
-                probe_thread = Thread(target=probe, args=(probe_url, deadline, probe_stopped, probe_result), daemon=True)
+                probe_thread = Thread(target=probe, args=(probe_url, deadline, probe_stopped, probe_result, process.pid), daemon=True)
                 probe_thread.start()
             while True:
                 time_left = deadline - time.monotonic()
@@ -197,14 +242,17 @@ def execute(position, launch_id, deadline_ms, max_output):
                 if now >= deadline:
                     state = "TIMED_OUT"
                     break
-                if endpoint:
+                if endpoint and exit_code is None:
                     try:
                         http_status = probe_result.get_nowait()
                     except Empty:
                         pass
                     else:
-                        state = "PASSED" if http_status < 500 else "FAILED"
-                        break
+                        exit_code = process.poll()
+                        if exit_code is None:
+                            state = "PASSED" if http_status < 500 else "FAILED"
+                            break
+                        http_status = None
                 if exit_code is not None:
                     # Drain bytes already in the pipe without waiting for descendants.
                     while selector.select(0):

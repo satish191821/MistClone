@@ -2,6 +2,7 @@ import { normalizeRepositoryUrl } from "../presentation";
 import { summarizeLockfile } from "../install-summary";
 import type { PrecheckItem } from "../repository-precheck";
 import type { ModelUsage, SetupOmission, SetupSelection } from "../types";
+import { sanitizeText } from "./run-evidence";
 
 const metadataLimit = 512 * 1024;
 const readmeLimit = 128 * 1024;
@@ -201,7 +202,7 @@ function nextDirectory(cwd: string, path: string | undefined, argc: number) {
   return [cwd, ...path.split("/")].filter(part => part && part !== ".").join("/") || ".";
 }
 
-function analyzeCommand(tokens: string[], startingDirectory: string, selected = false) {
+function analyzeCommand(tokens: string[], startingDirectory: string) {
   const directories = [startingDirectory];
   let args: string[] = [];
   let install = false;
@@ -225,12 +226,13 @@ function analyzeCommand(tokens: string[], startingDirectory: string, selected = 
     if (program === "cd") {
       directories[directories.length - 1] = nextDirectory(directories.at(-1)!, action, args.length - 1);
     } else if (program === "npm" && npmAction.test(action)) {
-      if (selected && (/^(?:ci|i|install)$/.test(action) && args.slice(2).some(arg =>
+      const installing = /^(?:ci|i|install)$/.test(action);
+      if ((installing && args.slice(2).some(arg =>
         !arg.startsWith("--") || /^--(?:global|prefix|workspace|workspaces)(?:=|$)/.test(arg))
         || /^(?:run|run-script)$/.test(action) && nonSetupScript.test(script))) {
-        throw new Error("A selected npm command is outside the supported setup.");
+        throw new Error("An npm command is outside the supported setup.");
       }
-      install ||= /^(?:ci|i|install)$/.test(action);
+      install ||= installing && directories.at(-1) === ".";
       readiness ||= action === "start" || (/^run(?:-script)?$/.test(action) && readinessScript.test(script));
     } else if (!localCommand.test(program)) {
       throw new Error("A required setup command uses an unsupported program or npm action.");
@@ -342,7 +344,7 @@ export function readSteps(readme: string, allowUnlabeledSetup = false): SetupSte
     if (pending.length) throw new Error("A required setup command is unfinished.");
   }
 
-  if (!install) throw new Error("The README needs one fenced npm setup flow in a clearly labeled setup section.");
+  if (!install) throw new Error("The README needs a fenced root npm install in a clearly labeled setup section.");
   if (steps.slice(0, -1).some(step => step.kind === "HTTP_READINESS")) {
     throw new Error("A documented server must be the last required setup command.");
   }
@@ -458,7 +460,7 @@ function selectedSteps(source: SelectionSource, picked: number[], reasons: Map<n
     }
     const { tokens, depth } = shellTokens(command);
     if (depth || command.endsWith("\\") || tokens.findLast(token => token !== "\n") === "&&") throw new Error("A selected command is unfinished.");
-    const analyzed = analyzeCommand(tokens, cwd, true);
+    const analyzed = analyzeCommand(tokens, cwd);
     const script = /^\s*npm\s+(?:(?:run|run-script)\s+([\w:-]+)|(start))\b/.exec(command);
     const name = script?.[1] ?? script?.[2];
     const documentedDirectory = source.prose.filter(({ line }) => line < id && line >= id - 12)
@@ -709,9 +711,15 @@ export async function precheckRepository(url: string, signal: AbortSignal, reque
   }
   if (!source.candidates.length) return reject(unclear);
   const scripts = scriptsFrom(manifest);
+  // Preserve line IDs while keeping multi-line redaction state across Markdown boundaries.
+  const safeLines = sanitizeText(readmeText.replace(/\r\n?/g, "\n")).split("\n");
   const { answer, usage } = await select({
-    commands: source.candidates.map(({ lines, source }) => ({ line: lines[0], end: lines[1], text: source })),
-    context: source.prose.map(({ line, text }) => ({ line, text })),
+    commands: source.candidates.map(({ lines }) => ({
+      line: lines[0], end: lines[1], text: safeLines.slice(lines[0] - 1, lines[1]).join("\n"),
+    })),
+    context: source.prose.map(({ line, text }) => ({
+      line, text: safeLines[line - 1] === "[redacted]" ? "[redacted]" : text,
+    })),
     scripts,
   }, signal);
   if (answer === null) throw new SetupSelectionUnavailable("README selection is temporarily unavailable.");
