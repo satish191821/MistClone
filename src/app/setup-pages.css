@@ -5,7 +5,8 @@
 }
 
 .report-share .brand-icon { width: 26px; height: 26px; border-radius: 5px; }
-.setup-page .button { min-height: 40px; border-radius: 7px; }
+.setup-page button, .setup-page .check-walk-controls button { border-radius: 0; }
+.setup-page .button { min-height: 40px; }
 .setup-page .button.secondary { border-color: var(--line); background: var(--sheet); }
 .setup-page .button.secondary:hover { border-color: var(--control-line); background: var(--ink); color: var(--sheet); }
 
@@ -44,7 +45,7 @@
 .proof-added code { color: var(--yellow-ink); }
 .proof-added { background: var(--yellow-wash); }
 .proof-mark { display: inline-grid; place-items: center; width: 29px; height: 29px; font-size: 1.12rem; line-height: 1; font-weight: 800; color: var(--muted); }
-button.proof-mark { padding: 0; border: 0; border-radius: 4px; background: transparent; }
+button.proof-mark { padding: 0; border: 0; background: transparent; }
 button.proof-mark:hover { outline: 1px solid currentColor; }
 .mark-passed { color: var(--green); }
 .mark-running, .mark-starting { color: var(--blue); }

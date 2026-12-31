@@ -9,6 +9,7 @@ import { SiteNavigation } from "../src/app/site-navigation";
 import { nextTheme, themeBootstrap, toggleTheme } from "../src/app/theme";
 import { sampleReports } from "../src/lib/sample-reports";
 import { realReports } from "../src/lib/real-reports";
+import { repositoryName } from "../src/lib/presentation";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 
@@ -25,7 +26,7 @@ describe("home", () => {
     expect(form).toContain("https://github.com/owner/repo");
     expect(form).toContain("Works with public Node.js projects that use npm.");
     expect(form).toContain('href="/support">What we support</a>');
-    expect(html).toContain("Paste a public Node.js repo that uses npm. We ");
+    expect(html).toContain("Paste a public <strong>Node.js repo that uses npm</strong>. We ");
     expect(form).toContain("Node.js repo on GitHub");
     expect(html).toContain('<span class="tone-running">follow the setup steps</span>');
     expect(html).toContain('<span class="tone-broken">the line that breaks</span>');
@@ -45,16 +46,20 @@ describe("home", () => {
     expect(html).toContain("One check, two clean runs.");
     expect(html).toContain("With the change ready to copy.");
     expect(html).toContain("Including the ones that fail.");
-    expect(html).toContain("Not available yet");
+    expect(html.match(/class="home-coming-status">Not available yet/g)).toHaveLength(2);
     expect(html).toContain("A badge for your README");
-    expect(html).toContain("npx mistclone");
+    expect(html).toContain('<div class="home-readme-badge"><span>README setup</span><strong>✓ verified</strong></div>');
+    expect(html).toContain('<div class="home-command"><span aria-hidden="true">$</span> <code>npx mistclone</code></div>');
   });
 
   it("shows all five real reports in the examples section without practice reports", async () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
     const examples = html.slice(html.indexOf('<section id="examples"'), html.indexOf('<section id="support"'));
-    for (const { slug } of realReports) expect(examples).toContain(`href="/reports/${slug}"`);
-    expect(examples.match(/Real report/g)).toHaveLength(5);
+    for (const { slug, repositoryUrl } of realReports) {
+      expect(examples).toContain(`href="/reports/${slug}"><strong>${repositoryName(repositoryUrl)}</strong>`);
+    }
+    expect(examples.match(/class="home-example-outcome">[^<]+\.<\/span>/g)).toHaveLength(5);
+    expect(examples).not.toContain("Real report");
     expect(examples).not.toContain("Sample ·");
     expect(examples).not.toContain("healthy-setup");
   });

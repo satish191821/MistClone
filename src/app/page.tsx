@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { findRealReport } from "../lib/real-reports";
-import { verdictLabels } from "../lib/presentation";
+import { repositoryName, verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
 import { HomeReadmePreview } from "./home-readme-preview";
 import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
 const realReports = [
-  { slug: "a0d1cb45-20ef-47f5-bf10-71739addcdc5", title: "Build step added and verified" },
-  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed" },
-  { slug: "b1745b8a-24b0-48a2-8341-c45391645829", title: "Server check passed" },
-  { slug: "2f45f21a-5305-4e2f-961f-121c7102adfc", title: "Source code needs a fix" },
-  { slug: "0456c325-e17f-4fa5-b89f-b5f13827afcf", title: "README fix verified" },
+  { slug: "a0d1cb45-20ef-47f5-bf10-71739addcdc5", summary: "Adding the missing build step made setup pass." },
+  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", summary: "The original README setup passed on the first try." },
+  { slug: "b1745b8a-24b0-48a2-8341-c45391645829", summary: "The server started and answered its health check with HTTP 200." },
+  { slug: "2f45f21a-5305-4e2f-961f-121c7102adfc", summary: "A syntax error stopped setup and needs a code change." },
+  { slug: "0456c325-e17f-4fa5-b89f-b5f13827afcf", summary: "Correcting the npm script made all setup steps pass." },
 ];
 
 const supported = "Public GitHub repos that use Node.js, npm and a lockfile.";
@@ -39,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="hero-intro">
           <p className="eyebrow"><span className="highlight-key" /> README setup checks</p>
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
-          <p className="hero-copy">Paste a public Node.js repo that uses npm. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
+          <p className="hero-copy">Paste a public <strong>Node.js repo that uses npm</strong>. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
         <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} />
         <MarkedReadme report={preview} />
@@ -64,9 +64,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
       <section id="examples" className="home-section home-short" aria-labelledby="home-examples">
         <div className="home-section-heading"><h2 id="home-examples">See every kind of result. <span>Including the ones that fail.</span></h2><Link className="home-link" href="/examples">Browse all reports <span aria-hidden="true">→</span></Link></div>
         <ul className="home-examples">
-          {realReports.map(({ slug, title }) => {
+          {realReports.map(({ slug, summary }) => {
             const report = findRealReport(slug)!;
-            return <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Real report</span><span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>;
+            return (
+              <li key={slug}>
+                <Link href={`/reports/${slug}`}>
+                  <strong>{repositoryName(report.repositoryUrl)}</strong>
+                  <span className="home-example-outcome">{summary}</span>
+                  <span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span>
+                  <span className="row-arrow" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            );
           })}
         </ul>
       </section>
@@ -80,10 +89,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
       </section>
 
       <section id="coming-next" className="home-section home-short home-coming" aria-labelledby="home-coming-title">
-        <div className="home-section-heading"><h2 id="home-coming-title">Coming next. <span>Not available yet.</span></h2></div>
+        <div className="home-section-heading"><h2 id="home-coming-title">Coming next.</h2></div>
         <div className="home-coming-grid">
-          <article><h3>A badge for your README</h3><p>Shows the last result and links to its report.</p><code>README setup verified</code></article>
-          <article><h3>Checks from your terminal</h3><p>The same check without opening the website.</p><code>npx mistclone</code></article>
+          <article>
+            <span className="home-coming-status">Not available yet</span>
+            <h3>A badge for your README</h3>
+            <p>Shows the last result and links to its report.</p>
+            <div className="home-readme-badge"><span>README setup</span><strong>✓ verified</strong></div>
+          </article>
+          <article>
+            <span className="home-coming-status">Not available yet</span>
+            <h3>Checks from your terminal</h3>
+            <p>The same check without opening the website.</p>
+            <div className="home-command"><span aria-hidden="true">$</span> <code>npx mistclone</code></div>
+          </article>
         </div>
       </section>
     </>

@@ -388,6 +388,12 @@ Probe token counts came from the Responses API. Production token counts came fro
 - Updated `CheckWorkspace`, `failureReason`, AI-fix evidence and the mobile marked-README CSS. Regression coverage checks verified-report suppression, diagnosis waiting copy and the saved failure explanations. Updated the historical model, reference and token notes from archived Codex JSONL logs.
 - Local Codex `turn_context` confirms `gpt-6-luna` high. Precommit snapshot: 10,978,965 tokens (10,918,855 input, 10,695,953 cached input, 60,110 output, including 24,118 reasoning output). `npm test` passed 254 tests across 14 files; lint and typecheck passed. The first test pass caught the time-zero fixture state and was corrected before the passing full check. `git diff --check` passed. [Stage notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [task ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks).
 
+### Stage 3.22 home and report polish
+
+- The participant requested a clearer home hero and repo focus ring, named examples, coming-soon previews, a footer and Back to top link, square buttons and report retry placement. The change was limited to the requested UI surfaces and their existing tests.
+- Local Codex metadata records `gpt-6.2-sol` medium. Precommit log snapshot: 1,211,212 total tokens, with 1,202,013 input (1,123,319 cached), 9,199 output (1,064 reasoning), and zero cache-write tokens. Used the MistClone Build skill, PowerShell, `apply_patch`, the built-in browser, npm/Vitest, Python unittest, ESLint, TypeScript, Next.js and Git. No agents or deployment.
+- 260 Vitest tests, four Python tests, lint, typecheck, local production build and Git whitespace checks. Built-in browser confirmed light and dark modes, desktop and phone-width layouts, the example hover, keyboard and click return to top, and repo prefill from the archived report. [Stage notes](docs/stages/03.md#stage-322-home-and-report-polish), [ledger](docs/evidence/ledger.md#stage-322-home-and-report-polish).
+
 ### Stage 3 closeout and check limits
 
 - The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.

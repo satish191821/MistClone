@@ -36,8 +36,9 @@ describe("saved report", () => {
     expect(html).toContain("npm run build");
     expect(html).toContain("How we proved it.");
     expect(html).toContain("every required step passed from step one");
-    expect(html).toContain(`href="/runs/${slug}">Play again</a>`);
-    expect(html).toContain(`href="/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}">Run again</a>`);
+    const header = html.slice(0, html.indexOf('<div class="result-intro">'));
+    expect(header).toContain(`class="button primary" href="/runs/${slug}">Play again</a>`);
+    expect(header).toContain(`class="button secondary" href="/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}">Run again</a>`);
   });
   it("leads with the verified outcome and keeps the proof and fix instructions above collapsed logs and details", async () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: verified.slug }) }));

@@ -3,6 +3,11 @@
 .report-page { padding-block: 39px 48px; }
 .result-heading { margin-block-end: 27px; }
 .result-repository { color: var(--muted); font-size: .84rem; }
+.result-headline { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.result-actions { display: flex; flex: none; flex-wrap: wrap; gap: 8px; }
+.result-actions .button { min-height: 46px; }
+.result-actions .button.secondary { border-color: var(--ink); background: transparent; }
+.result-actions .button.secondary:hover { background: var(--ink); }
 .result-heading h1 { margin-block: 7px 11px; font-size: clamp(2.15rem, 4vw, 3.2rem); line-height: 1.04; letter-spacing: -.055em; }
 .result-heading h1 span { background: linear-gradient(transparent 69%, var(--yellow) 69% 95%, transparent 95%); }
 :root[data-theme="dark"] .result-heading h1 span { color: var(--marker-ink); background: var(--yellow); }
@@ -51,6 +56,9 @@
 
 @media (max-width: 790px) {
   .result-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .result-headline { flex-direction: column; align-items: flex-start; gap: 0; margin-block-end: 14px; }
 }
 @media (max-width: 480px) {
   .report-page { padding-block-start: 27px; }

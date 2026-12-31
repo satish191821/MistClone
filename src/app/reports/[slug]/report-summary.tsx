@@ -92,7 +92,13 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
     <article className="setup-page report-page" aria-labelledby="result-title">
       <header className="result-heading">
         <p className="result-repository">{name}{sample && " · Sample report"}{replay && " · Saved check replay"}</p>
-        <h1 id="result-title">{title.slice(0, -emphasis.length)}<span>{emphasis}</span></h1>
+        <div className="result-headline">
+          <h1 id="result-title">{title.slice(0, -emphasis.length)}<span>{emphasis}</span></h1>
+          <div className="result-actions">
+            {!sample && <Link className="button secondary" href={`/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}`}>Run again</Link>}
+            {(sample || replay) && <Link className="button primary" href={`/runs/${report.slug}`}>Play again</Link>}
+          </div>
+        </div>
         <div className="result-intro">
           {checkedFix && firstFailure ? (
             <>
@@ -158,8 +164,6 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
               {(checkedFix || firstTryPassed) && <p>{attemptLabel(checkedFix ? verification : baseline)}</p>}
             </div>
           </section>
-          {!sample && <Link className="button secondary" href={`/?repositoryUrl=${encodeURIComponent(report.repositoryUrl)}`}>Run again</Link>}
-          {(sample || replay) && <Link className="button secondary" href={`/runs/${report.slug}`}>Play again</Link>}
         </aside>
       </div>
     </article>

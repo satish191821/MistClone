@@ -71,6 +71,8 @@ Stage 3.21 hides failure banners on proven reports, keeps them available from Sa
 
 Stage 3 closeout raises live Supabase admission to 5 checks per visitor per rolling hour and 30 site-wide per rolling day. The Build branch has the matching messages. The PR review surfaced four issues in setup selection, HTTP readiness and classification retries, all fixed and checked on the branch. The app release follows maintainer review. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [Stage 3 Build PR](https://github.com/satish191821/MistClone/pull/3).
 
+Stage 3.22 refines the home input and examples, adds the badge and terminal previews, footer and Back to top link, and moves square report retry buttons beside the verdict. Checked both themes and phone-width layouts using saved replays. [Stage 3.22 notes](docs/stages/03.md#stage-322-home-and-report-polish), [ledger](docs/evidence/ledger.md#stage-322-home-and-report-polish).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
