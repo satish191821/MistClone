@@ -110,7 +110,7 @@ describe("live run evidence", () => {
       elapsedMs: 130751,
     });
     expect(result).toContain("Play saved check");
-    expect(result).toContain("Fixed and tested");
+    expect(result).toContain("Fixed and <span>tested</span>");
     expect(result).toContain("up to date, audited 1 package in 372ms\n\nfound 0 vulnerabilities");
     expect(result).toMatch(/<pre[^>]*>up to date, audited 1 package in 372ms/);
     expect(result).not.toMatch(/<pre[^>]*>[ \t]*[\r\n]/);
@@ -337,7 +337,7 @@ describe("real report pages", () => {
 
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
     expect(readPublishedReport).toHaveBeenCalledWith(report.slug);
-    expect(html).toContain("Setup not fixed");
+    expect(html).toContain("Setup not <span>fixed</span>");
     expect(html).toContain("Missing script: compile");
     expect(html).toMatch(/id="report-log" hidden.*?&lt;script&gt;untrusted output&lt;\/script&gt;/);
     expect(html).not.toContain("<script>untrusted output</script>");

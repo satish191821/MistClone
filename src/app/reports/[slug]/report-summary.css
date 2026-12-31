@@ -17,6 +17,7 @@
 .report-page a:hover { background: transparent; }
 .report-page .button { border-color: currentColor; background: transparent; }
 .report-page .button:hover { background: transparent; color: var(--blue); }
+.report-page .button.primary, .report-page .button.primary:hover { border-color: var(--yellow); background: var(--yellow); color: var(--marker-ink); }
 .result-heading h1[data-result="passed"] span { color: var(--green); }
 .result-heading h1[data-result="failed"] span { color: var(--red); }
 .result-heading > p:last-child { max-width: 64ch; }
@@ -62,6 +63,9 @@
 #report-log .setup-log { border-radius: 0; }
 #report-log .setup-log-output { max-height: 440px; }
 .result-retry-error p { color: var(--muted); font-size: .84rem; }
+.result-first-failure-details { display: grid; gap: 5px; padding: 10px 12px; border-inline-start: 3px solid var(--red); background: var(--red-wash); }
+.result-first-failure-details > p { margin: 0; font-size: .88rem; }
+.result-first-failure-details .terminal-output { margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); }
 .reproduce-commands { display: grid; gap: 2px; }
 .reproduce-commands .terminal-command { display: block; }
 .readme-fix-feedback:not(:empty) { display: block; margin-block-start: 4px; font-size: .8rem; }

@@ -74,6 +74,12 @@ We use these eight stage names and will rename them if the official list differs
 - Restored the tagged home, How it works, and Examples visuals, and returned report proof to a normal-background table with soft yellow changed rows, soft red failed rows, colored command text, a yellow headline marker, and a dark live log. No agents or deployment.
 - The browser checked light and dark themes on the requested pages and report. `npm test` ran once and found 17 stale markup assertions (313 passed); assertions were updated after that run and not rerun. Final lint and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-63-visual-restoration), [ledger](docs/evidence/ledger.md#stage-63-visual-restoration).
 
+### Stage 6.4 visual restoration follow-up
+
+- Restored the remaining tagged home, check, and result colors from `v0.4-test`, made the Copy line button visible in dark mode, and showed the saved first failure error and diagnosis under README line 9. Kept the new logo loader, dark live log, and result layout.
+- Main model and effort are unknown in available local task metadata. No agents. The in-app browser checked production home and report plus local home, report, and check pages in dark mode. Production was not deployed.
+- `npm test` passed all 331 tests in 17 files after updating stale markup assertions without weakening checks. Lint, typecheck, and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-64-visual-restoration-follow-up), [ledger](docs/evidence/ledger.md#stage-64-visual-restoration-follow-up).
+
 ### Stage 5 security review
 
 - The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).

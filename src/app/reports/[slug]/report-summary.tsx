@@ -72,7 +72,14 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           {dateKnown && <time dateTime={date.toISOString()}>{new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(date)} (UTC)</time>}
           {report.commitSha && <PinnedCommit sha={report.commitSha} label="Version" />}
         </div>
-        {checkedFix && firstFailure && <p className="result-first-failure">First try failed at {stepLocation(firstFailure)}. The steps below are from the fresh run.</p>}
+        {checkedFix && firstFailure && <>
+          <p className="result-first-failure">First try failed at {stepLocation(firstFailure)}. The steps below are from the fresh run.</p>
+          <div className="result-first-failure-details" aria-label="What broke">
+            {firstFailure.command && <Command command={firstFailure.command} />}
+            {problemLine && <pre className="terminal-output">{problemLine}</pre>}
+            {(diagnosis || stepReason || reason) && <p>{diagnosis ?? stepReason ?? reason}</p>}
+          </div>
+        </>}
         {!!(baseline?.steps.length || verification?.steps.length) && (
           <section className="result-evidence-box" aria-labelledby="result-proof-table-title">
             <h3 className="result-evidence-title" id="result-proof-table-title">The proof</h3>
@@ -95,6 +102,13 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
             <p>{reason ?? stepReason ?? (firstFailure ? `${stepLocation(firstFailure)} · ${statusLabel(firstFailure.status)}` : "No reason was saved for this unsupported setup.")}</p>
             <Link className="button primary" href="/">Try another repository</Link>
           </> : <>
+            {!missingEvidence && firstFailure && failRun === baseline && (problemLine || stepReason) && (
+              <div className="result-first-failure-details" aria-label="What broke">
+                {firstFailure.command && <Command command={firstFailure.command} />}
+                {problemLine && <pre className="terminal-output">{problemLine}</pre>}
+                {stepReason && <p>{stepReason}</p>}
+              </div>
+            )}
             {diagnosis && !missingEvidence && <p className="result-diagnosis">{diagnosis}</p>}
             {showReason && <p>{reason}</p>}
             {nextFailure && failRun === verification && (

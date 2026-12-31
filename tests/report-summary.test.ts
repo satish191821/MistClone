@@ -34,7 +34,7 @@ function proof(html: string) {
 describe("saved report", () => {
   it("shows the archived pass, one row per step, recorded server response, and sharing action", async () => {
     const html = await renderPage(passed.slug);
-    expect(html).toMatch(/Setup passed[\s\S]*How do I know\?[\s\S]*What now\?/);
+    expect(html).toMatch(/Setup <span>passed<\/span>[\s\S]*How do I know\?[\s\S]*What now\?/);
     expect(html).toContain(passed.commitSha);
     expect(html).toContain(new Date(passed.baseline!.finishedAt!).toISOString());
     expect(proof(html).match(/aria-label="First try passed"/g)).toHaveLength(passed.baseline!.steps.length);
@@ -49,7 +49,7 @@ describe("saved report", () => {
 
   it("shows the archived fixed run from step one, the exact insertion, and actions", async () => {
     const html = await renderPage(fixed.slug);
-    expect(html).toMatch(/Fixed and tested[\s\S]*How do I know\?[\s\S]*What now\?/);
+    expect(html).toMatch(/Fixed and <span>tested<\/span>[\s\S]*How do I know\?[\s\S]*What now\?/);
     expect(html).toContain("at the same commit, with the same settings");
     expect(proof(html).match(/aria-label="Second try passed"/g)).toHaveLength(fixed.verification!.steps.length);
     expect(proof(html)).toMatch(/data-change="added"[\s\S]*?run build/);
@@ -61,9 +61,18 @@ describe("saved report", () => {
     expect(html).toMatch(/setup-log-program">git<\/span> checkout <span class="setup-log-option">--detach/);
   });
 
+  it("shows the first failed command, real error, and diagnosis above the fresh proof", () => {
+    const html = render(fixed);
+    expect(html).toContain("First try failed at README line 9.");
+    expect(html).toContain('aria-label="What broke"');
+    expect(html).toContain("Cannot find module");
+    expect(html).toContain("./dist/message.js");
+    expect(html).toContain("Running npm run build before npm test should generate the missing file.");
+  });
+
   it("shows the archived code failure with the actual error and a project-code action", async () => {
     const html = await renderPage(codeBug.slug);
-    expect(html).toContain("Setup not fixed");
+    expect(html).toContain("Setup not <span>fixed</span>");
     expect(proof(html)).toContain("aria-label=\"First try failed\"");
     expect(html).toContain("SyntaxError: Unexpected token");
     expect(html).toContain("src/index.js on line 6");
@@ -80,7 +89,7 @@ describe("saved report", () => {
       verification: null, output: [], message: "The repository has no npm lockfile.",
     });
     const html = await renderPage(slug);
-    expect(html).toContain("Setup not supported");
+    expect(html).toContain("Setup not <span>supported</span>");
     expect(html).toContain("The repository has no npm lockfile.");
     expect(html).toContain('href="/">Try another repository');
     expect(proof(html)).toBe("");
@@ -92,7 +101,7 @@ describe("saved report", () => {
     const html = render({ ...passed, baseline: { ...baseline, steps: baseline.steps.slice(0, 1) }, setupSelection: {
       method: "ai", picked: [baseline.steps[0].readmeLines], omitted: [{ lines: baseline.steps[1].readmeLines, reason: "no_address" }],
     } });
-    expect(html).toContain("Install works");
+    expect(html).toContain("Install <span>works</span>");
     expect(html).toContain("App server testing was skipped");
     expect(html).toContain("AI picked 1 of 2 commands");
     expect(proof(html)).not.toContain("HTTP 200");
@@ -129,7 +138,7 @@ describe("saved report", () => {
     ];
     for (const evidence of cases) {
       const html = render({ ...fixed, ...evidence });
-      expect(html).toContain("Evidence unavailable");
+      expect(html).toContain("Evidence <span>unavailable</span>");
       expect(html).not.toContain(">Copy line</button>");
       expect(html).not.toContain("Run it yourself");
     }
@@ -137,7 +146,7 @@ describe("saved report", () => {
 
   it("offers a fresh check when evidence for a passing result is unavailable", () => {
     const html = render({ ...passed, baseline: null, output: [] });
-    expect(html).toContain("Evidence unavailable");
+    expect(html).toContain("Evidence <span>unavailable</span>");
     expect(html).not.toContain("Copy report link");
   });
 
@@ -180,8 +189,8 @@ describe("saved report", () => {
         ...baseline, status, firstFailurePosition: null,
         steps: baseline.steps.map((step) => step.position === 2 ? { ...step, status, message: "The setup command stopped." } : step),
       }, verification: null, verdict: "UNVERIFIED", readmeDiff: null, output: [], diagnosis: null });
-      expect(proof(html)).toContain("The setup command stopped.");
-      expect(proof(html)).toContain("README line");
+      expect(html).toContain("The setup command stopped.");
+      expect(html).toContain("README line 9");
     }
   });
 
