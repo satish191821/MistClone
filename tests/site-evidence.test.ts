@@ -18,6 +18,7 @@ describe("marked README", () => {
     expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> compile.*baseline-mark.*Failed/);
     expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> build.*replay-mark.*Passed/);
     expect(html).toContain("Verified fix");
+    expect(html).toContain("Second try");
     expect(html).toContain(`href="/reports/${verified.slug}"`);
   });
 });
@@ -57,6 +58,16 @@ describe("sample report pages", () => {
     const html = renderToStaticMarkup(createElement(ExamplesPage));
     for (const { slug } of sampleReports) {
       expect(html).toContain(`href="/reports/${slug}"`);
+    }
+  });
+
+  it("uses plain Linux setup wording on the support and process pages", () => {
+    const support = renderToStaticMarkup(createElement(SupportPage));
+    const howItWorks = renderToStaticMarkup(createElement(HowItWorksPage));
+    for (const html of [support, howItWorks]) {
+      expect(html).toContain("Commands run on Linux");
+      expect(html).toContain("Windows-only commands won’t work");
+      expect(html).not.toContain("linear Linux setup flow in fenced shell blocks");
     }
   });
 

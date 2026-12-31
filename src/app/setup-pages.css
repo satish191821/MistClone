@@ -4,7 +4,6 @@
   overflow-wrap: anywhere;
 }
 
-main.shell:has(> .setup-page) { width: min(1200px, calc(100% - 56px)); }
 .report-share .brand-icon { width: 26px; height: 26px; border-radius: 5px; }
 .setup-page .button { min-height: 40px; border-radius: 7px; }
 .setup-page .button.secondary { border-color: var(--line); background: var(--sheet); }

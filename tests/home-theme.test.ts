@@ -8,6 +8,7 @@ import Home from "../src/app/page";
 import { SiteNavigation } from "../src/app/site-navigation";
 import { nextTheme, themeBootstrap, toggleTheme } from "../src/app/theme";
 import { sampleReports } from "../src/lib/sample-reports";
+import { realReports } from "../src/lib/real-reports";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 
@@ -24,14 +25,12 @@ describe("home", () => {
     expect(form).toContain("https://github.com/owner/repo");
     expect(form).toContain("Works with public Node.js projects that use npm.");
     expect(form).toContain('href="/support">What we support</a>');
-    expect(html).toContain("Paste a GitHub link. We ");
+    expect(html).toContain("Paste a public Node.js repo that uses npm. We ");
+    expect(form).toContain("Node.js repo on GitHub");
     expect(html).toContain('<span class="tone-running">follow the setup steps</span>');
     expect(html).toContain('<span class="tone-broken">the line that breaks</span>');
     expect(html).toContain('<span class="tone-proved">test the fix</span>');
 
-    for (const { slug } of sampleReports) {
-      expect(html).toContain(`href="/reports/${slug}"`);
-    }
     expect(html).toContain('href="/support">Full support details');
     expect(html).toContain('href="/how-it-works">See the full process');
     expect(html).toContain('href="/examples">Browse all reports');
@@ -51,15 +50,13 @@ describe("home", () => {
     expect(html).toContain("npx mistclone");
   });
 
-  it("lists the two real reports first and labels every fixture report as a sample", async () => {
+  it("shows all five real reports in the examples section without practice reports", async () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
-    const realVerified = html.indexOf('href="/reports/a0d1cb45-20ef-47f5-bf10-71739addcdc5"');
-    const realPassed = html.indexOf('href="/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d"');
-    const firstSample = html.indexOf('href="/reports/healthy-setup"');
-    expect(realVerified).toBeGreaterThan(-1);
-    expect(realVerified).toBeLessThan(realPassed);
-    expect(realPassed).toBeLessThan(firstSample);
-    expect(html.match(/Sample · /g)).toHaveLength(sampleReports.length);
+    const examples = html.slice(html.indexOf('<section id="examples"'), html.indexOf('<section id="support"'));
+    for (const { slug } of realReports) expect(examples).toContain(`href="/reports/${slug}"`);
+    expect(examples.match(/Real report/g)).toHaveLength(5);
+    expect(examples).not.toContain("Sample ·");
+    expect(examples).not.toContain("healthy-setup");
   });
 
   it("fills the repository link when starting another real check", async () => {

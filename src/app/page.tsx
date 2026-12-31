@@ -6,18 +6,13 @@ import { HomeReadmePreview } from "./home-readme-preview";
 import { MarkedReadme } from "./marked-readme";
 import { SubmitForm } from "./submit-form";
 
-const realReports: { slug: string; title: string; verdict: "VERIFIED_FIX" | "PASSED" }[] = [
-  { slug: "a0d1cb45-20ef-47f5-bf10-71739addcdc5", title: "README fix verified", verdict: "VERIFIED_FIX" },
-  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed", verdict: "PASSED" },
+const realReports = [
+  { slug: "a0d1cb45-20ef-47f5-bf10-71739addcdc5", title: "Build step added and verified" },
+  { slug: "8b53d631-4bb6-4e91-81bb-1b76b7966b2d", title: "Setup passed" },
+  { slug: "b1745b8a-24b0-48a2-8341-c45391645829", title: "Server check passed" },
+  { slug: "2f45f21a-5305-4e2f-961f-121c7102adfc", title: "Source code needs a fix" },
+  { slug: "0456c325-e17f-4fa5-b89f-b5f13827afcf", title: "README fix verified" },
 ];
-
-const samples: Record<string, [title: string, outcome: string]> = {
-  "healthy-setup": ["Original setup passes", "Both setup commands pass on the first try."],
-  "verified-setup": ["README edit verified", "A missing script is replaced and all steps pass."],
-  "unverified-setup": ["Build fails on the second try", "The corrected command reaches a TypeScript error."],
-  "readiness-404": ["Server returns 404", "The server answers, so its readiness check passes."],
-  "no-http-response": ["Server exits early", "The process exits before the readiness check gets a response."],
-};
 
 const supported = "Public GitHub repos that use Node.js, npm and a lockfile.";
 const unsupported = [
@@ -44,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="hero-intro">
           <p className="eyebrow"><span className="highlight-key" /> README setup checks</p>
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
-          <p className="hero-copy">Paste a GitHub link. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
+          <p className="hero-copy">Paste a public Node.js repo that uses npm. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
         <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} />
         <MarkedReadme report={preview} />
@@ -69,10 +64,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
       <section id="examples" className="home-section home-short" aria-labelledby="home-examples">
         <div className="home-section-heading"><h2 id="home-examples">See every kind of result. <span>Including the ones that fail.</span></h2><Link className="home-link" href="/examples">Browse all reports <span aria-hidden="true">→</span></Link></div>
         <ul className="home-examples">
-          {realReports.map(({ slug, title, verdict }) => <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Real report</span><span className={`status ${verdict.toLowerCase()}`}>{verdictLabels[verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>)}
-          {sampleReports.map(({ slug, verdict }) => {
-            const [title, outcome] = samples[slug];
-            return <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Sample · {outcome}</span><span className={`status ${verdict.toLowerCase()}`}>{verdictLabels[verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>;
+          {realReports.map(({ slug, title }) => {
+            const report = findRealReport(slug)!;
+            return <li key={slug}><Link href={`/reports/${slug}`}><strong>{title}</strong><span className="home-example-outcome">Real report</span><span className={`status ${report.verdict.toLowerCase()}`}>{verdictLabels[report.verdict]}</span><span className="row-arrow" aria-hidden="true">→</span></Link></li>;
           })}
         </ul>
       </section>

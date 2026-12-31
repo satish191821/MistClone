@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { logClockTime, SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
 import { CheckStepEvidence } from "../src/app/runs/[runKey]/check-step-evidence";
+import { CheckWorkspace } from "../src/app/runs/[runKey]/check-workspace";
 import { checkStages, failureReason, setupLog } from "../src/lib/check-display";
 import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
@@ -13,13 +14,20 @@ import { realReports } from "../src/lib/real-reports";
 const example = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
 describe("check and result evidence", () => {
-  it("explains the saved source syntax error in plain words on the check page", () => {
-    const report = realReports.find(({ slug }) => slug === "2f45f21a-5305-4e2f-961f-121c7102adfc")!;
-    const failed = report.baseline!.steps[1];
-    expect(failureReason(failed, report.baseline!, report.output, report.diagnosis))
-      .toBe("Node.js found an extra closing brace in src/index.js on line 6. Fix the code; the README is okay.");
-    expect(failureReason(failed, report.baseline!, report.output))
-      .toBe("Node.js found an extra closing brace in src/index.js on line 6. Fix the code; the README is okay.");
+  it.each(["2f45f21a-5305-4e2f-961f-121c7102adfc", "a0d1cb45-20ef-47f5-bf10-71739addcdc5"])("shows the saved diagnosis for real report %s", (slug) => {
+    const report = realReports.find((item) => item.slug === slug)!;
+    const failed = report.baseline!.steps.find(({ status }) => status === "FAILED")!;
+    expect(failureReason(failed, report.baseline!, report.output, report.diagnosis)).toBe(report.diagnosis);
+    const progress = sampleProgress(report, playbackLength(report));
+    const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
+    expect(html).toContain("class=\"check-banner check-banner-fail\"");
+    expect(html).toContain(report.diagnosis!);
+  });
+
+  it("uses the step message when no saved diagnosis exists", () => {
+    const report = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
+    const failed = report.baseline!.steps.find(({ status }) => status === "FAILED")!;
+    expect(failureReason(failed, report.baseline!, report.output)).toBe(failed.message);
   });
 
   it("shows the recorded failure, diagnosis, edit, and usage in the AI walkthrough", () => {
@@ -28,7 +36,6 @@ describe("check and result evidence", () => {
       stage: checkStages(progress)[3], progress, sample: true, active: false, verified: null, onLog: () => {},
     }));
     expect(html).toContain("Error on README line 9");
-    expect(html).toContain("npm could not find the verify-setup script.");
     expect(html).toContain(brokenReadmeReport.diagnosis);
     expect(html).toContain("Changed line 9 in README.md");
     expect(html).toContain("<ins><code>npm run check-setup</code></ins>");

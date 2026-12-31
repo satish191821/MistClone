@@ -25,7 +25,7 @@ export default function SupportPage() {
         </section>
         <section>
           <h2>Setup shape</h2>
-          <p>We check one linear Linux setup flow documented in fenced shell blocks. If setup starts a server, include a local URL to check that it answers.</p>
+          <p>We check one set of setup steps in the order shown in shell code blocks. Commands run on Linux, so Windows-only commands won’t work. If setup starts a server, include a local URL so we can check that it answers.</p>
         </section>
       </div>
       <Link className="button secondary" href="/examples">Browse sample reports <span aria-hidden="true">→</span></Link>

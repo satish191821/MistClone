@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
     <div className="editorial-page">
       <header className="editorial-heading">
         <h1>How it works</h1>
-        <p>See where the first try stops, what README change we suggest, and how the second try turns out.</p>
+        <p>See where the first try stops, what README change we suggest, and how the second try turns out. Commands run on Linux, so Windows-only commands won’t work.</p>
       </header>
       <ol className="process-list">
         {stages.map(({ title, description, excerpt }, index) => (

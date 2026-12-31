@@ -48,7 +48,7 @@ export function CheckStepEvidence({ stage, progress, sample, active, verified, o
         {stage.id === "ai-fix" && failure && baseline && (
           <dl className="check-fix-facts">
             <div><dt>Error on README line {lineRange(failure.readmeLines)}</dt>
-              <dd><code><CommandText command={stepText(failure)} /></code><p>{failureReason(failure, baseline, progress.output)}</p></dd>
+              <dd><code><CommandText command={stepText(failure)} /></code><p>{failureReason(failure, baseline, progress.output, diagnosis)}</p></dd>
             </div>
             {diagnosis && <div><dt>{certainty === "likely" ? "Likely cause" : certainty === "uncertain" ? "Uncertain cause" : "Diagnosis"}</dt><dd>{diagnosis}</dd></div>}
             {edit && (

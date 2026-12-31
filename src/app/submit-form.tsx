@@ -66,7 +66,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "" }: { replaySl
 
   return (
     <form onSubmit={submit} noValidate>
-      <label htmlFor="repository-url">GitHub repository URL</label>
+      <label htmlFor="repository-url">Node.js repo on GitHub</label>
       <div className="input-row">
         <input
           autoCapitalize="none"
