@@ -25,7 +25,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Name | Purpose | First stage | Who set it up | Free or paid | What runs automatically |
 | --- | --- | --- | --- | --- | --- |
 | Codex and MistClone lifecycle skills | Build, review, and record task evidence | 1 Understand | Participant directed setup. Codex created the project skills and configured project roles. | Codex plan cost unknown. Project skills are free. | Codex records local tool and run metadata. Skills run when selected. |
-| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Plan for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | No project GitHub Actions recorded. |
+| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Plan for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | GitHub Actions runs CI on pushes and pull requests and checks the live site daily or manually. |
 | Codex Review on GitHub | Review MistClone pull requests | 2 Plan | The participant enabled automatic reviews. | Codex plan cost unknown. | Codex automatically reviews pull requests. |
 | AgentTrace plugin and CLI | Capture local agent activity | 1 Understand | Codex installed it at the participant's request. The participant approved the hooks. | Free tool. | Hooks are configured. Live capture remains unverified. |
 | Context7 MCP and official documentation search | Verify service, CLI, and framework behavior | 2 Plan | Codex configured Context7 at the participant's request. | Context7 plan unknown. Public documentation is free. | Fetches documentation when called. |
@@ -49,14 +49,21 @@ The challenge names these eight stages.
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Merged and tagged `v0.5-review`; HTTP restart limitation recorded. |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Merged and tagged `v0.6-document`. |
-| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Production and both live checks complete; [PR 7](https://github.com/satish191821/MistClone/pull/7) open with review requested. |
-| 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Not finished yet. |
+| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Merged and tagged [`v0.7-ship`](https://github.com/satish191821/MistClone/tree/v0.7-ship). |
+| 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | In progress on `stage/08-automate`. |
 
 ## Stage notes
 
+### Stage 8 automation
+
+- The participant requested the Stage 7 merge/tag, an Actions workflow with read-only permissions and Node 24 quality checks on pushes and PRs, daily/manual HTTP 200 checks for the live home and examples pages, a README setup/start guide and restored optional settings table, complete stage records, a green-run link, a no-squash merge and `v0.8-automate`, and a GitHub `v1.0.0` release. No agents. Main chat used `gpt-6-luna` at high effort; high fits coordinating repository documentation, CI behavior and release evidence.
+- PR 7 merged using the GitHub connector with merge method `merge` at `8a3370c807cfce8bfe95c86299f1f66216c39f8c`. The local `v0.7-ship` tag and `stage/08-automate` branch were created from that observed main commit.
+- Used the Automate skill, `ci-cd-and-automation`, PowerShell, `apply_patch`, Git, GitHub connector, GitHub Actions, npm and local Codex tools. The GitHub CLI API attempt failed to connect; no browser or deployment was used.
+- PR 8 is open with the requested `@codex review` comment. The review completed on commit `4c38416` with no major issues. Push run [53014229209](https://github.com/satish191821/MistClone/actions/runs/53014229209) and PR run [53014257202](https://github.com/satish191821/MistClone/actions/runs/53014257202) passed the quality job. Manual run [53014640082](https://github.com/satish191821/MistClone/actions/runs/53014640082) passed the HTTP 200 checks for both production pages. The daily schedule has not yet occurred. [Stage 8 workflow and release evidence](docs/stages/08.md). Per-task token totals are unknown.
+
 ### Stage 7 production release and live checks
 
-- The participant requested the starter copy update, a known-limit reply and note for PR 5, non-squash merges and tags for PRs 5 and 6, production deployment from main, both live demo checks, and a Stage 7 PR. No agents. Main chat used `gpt-6-luna` medium.
+- The participant requested the starter copy update, a known-limit reply and note for PR 5, non-squash merges and tags for PRs 5 and 6, production deployment from main, both live demo checks, and a Stage 7 PR. No agents. Main chat used `gpt-6-luna` high effort (corrected from medium).
 - Deployed merged `main` revision `a2e499e` to [mistclone.vercel.app](https://mistclone.vercel.app). The server-ready run passed with HTTP 200. The missing-build run failed `npm test` at README line 9, proposed `npm run build`, then passed all three steps from the same pin in a new sandbox and showed Verified fix. [Reports and detailed evidence](docs/stages/07.md#stage-7-production-release-and-live-checks).
 - Read the MistClone Deploy skill and project evidence; used PowerShell, Git/GitHub tools, Vercel CLI, Context7 Vercel CLI docs, and the built-in browser. Sandbox Git write/network attempts were blocked before authorized retries. One GitHub merge call was retried after correcting a connector schema error. No environment values were read or changed. Per-task token totals are unknown.
 
@@ -78,14 +85,14 @@ The challenge names these eight stages.
 ### Stage 6.3 visual restoration
 
 - Restored the tagged home, How it works, and Examples visuals, and returned report proof to a normal-background table with soft yellow changed rows, soft red failed rows, colored command text, a yellow headline marker, and a dark live log. No agents or deployment.
-- The browser checked light and dark themes on the requested pages and report. `npm test` ran once and found 17 stale markup assertions (313 passed); assertions were updated after that run and not rerun. Final lint and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-63-visual-restoration), [ledger](docs/evidence/ledger.md#stage-63-visual-restoration).
+- The browser checked light and dark themes on the requested pages and report. `npm test` ran once and found 17 stale markup assertions (313 passed); assertions were updated after that run and not rerun. Final lint and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-63-visual-restoration).
 
 ### Stage 6.4 visual restoration follow-up
 
 - Restored the remaining tagged home, check, and result colors from `v0.4-test`, made the Copy line button visible in dark mode, and showed the saved first failure error and diagnosis under README line 9. Kept the new logo loader, dark live log, and result layout.
 - Main model and effort are unknown in available local task metadata. No agents. The in-app browser checked production home and report plus local home, report, and check pages in dark mode. Production was not deployed.
-- `npm test` passed all 331 tests in 17 files after updating stale markup assertions without weakening checks. Lint, typecheck, and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-64-visual-restoration-follow-up), [ledger](docs/evidence/ledger.md#stage-64-visual-restoration-follow-up).
-- The home README mark follow-up restored the tagged red failed line, yellow revision line, and green, red, and yellow status fills. `npm test` passed all 331 tests in 17 files, including new markup assertions. No deployment. [Stage notes](docs/stages/06.md#stage-64-home-readme-mark-colors), [ledger](docs/evidence/ledger.md#stage-64-home-readme-mark-colors).
+- `npm test` passed all 331 tests in 17 files after updating stale markup assertions without weakening checks. Lint, typecheck, and whitespace checks passed. [Stage notes](docs/stages/06.md#stage-64-visual-restoration-follow-up).
+- The home README mark follow-up restored the tagged red failed line, yellow revision line, and green, red, and yellow status fills. `npm test` passed all 331 tests in 17 files, including new markup assertions. No deployment. [Stage notes](docs/stages/06.md#stage-64-home-readme-mark-colors).
 
 ### Stage 6.4 README rewrite
 

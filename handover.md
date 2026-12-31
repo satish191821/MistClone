@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 6 is merged and tagged `v0.6-document`. Stage 7 production is live from `a2e499e`; the server-ready demo passed and missing-build demo is verified. The stage evidence and report links are in [Stage 07](docs/stages/07.md). [Stage 7 PR](https://github.com/satish191821/MistClone/pull/7) is open with Codex review requested.
+Stages 5, 6, and 7 are merged and tagged `v0.5-review`, `v0.6-document`, and `v0.7-ship`. Stage 7 production is live from `a2e499e`; the server-ready demo passed and missing-build demo is verified. The stage evidence and report links are in [Stage 07](docs/stages/07.md). Stage 8 PR [#8](https://github.com/satish191821/MistClone/pull/8) is open on `stage/08-automate` with green push, PR, and manual live-page checks; its review comment, merge, tag, and release evidence are in [Stage 08](docs/stages/08.md).
 
 The latest Stage 6 task adds a full-screen submission loader and the yellow three-line browser tab icon. See [stage notes](docs/stages/06.md#submission-overlay-and-browser-tab-icon) and [ledger](docs/evidence/ledger.md#submission-overlay-and-browser-tab-icon). No deployment was requested.
 
