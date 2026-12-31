@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CommandText } from "../src/app/command-text";
 import { ExampleReportLink } from "../src/app/example-report-link";
+import Layout from "../src/app/layout";
 import { fixedReadmeExcerpt, HomeReadmePreview } from "../src/app/home-readme-preview";
 import Home from "../src/app/page";
 import { SiteNavigation } from "../src/app/site-navigation";
@@ -18,6 +19,17 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: ()
 afterEach(() => vi.unstubAllGlobals());
 
 describe("home", () => {
+  it("keeps the minimal footer links and accessible icon labels", () => {
+    const html = renderToStaticMarkup(createElement(Layout, null, null));
+    const footer = html.match(/<footer[^>]*>.*?<\/footer>/)?.[0];
+    expect(footer).toContain("© 2026 Satish</span>");
+    expect(footer).toContain('href="/#how-it-works">How it works</a>');
+    expect(footer).toContain('href="/#examples">Examples</a>');
+    expect(footer).toContain('href="/#support">Support</a>');
+    expect(footer).toMatch(/aria-label="GitHub".*?<svg aria-hidden="true"/);
+    expect(footer).not.toMatch(/All rights reserved|Built with OpenAI Codex|clean sandbox/);
+  });
+
   it("keeps the hero intact and presents the five requested lower sections in order", async () => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({}) }));
     const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];

@@ -47,8 +47,9 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
   const verified = verdict === "VERIFIED_FIX";
   const checkedFix = verified ? recordedVerifiedFix(report) : null;
   const firstTryPassed = verdict === "PASSED" && recordedPass(baseline);
-  const showReportReason = message && message !== checkMessage(firstFailure?.message)
-    && (verdict !== "UNVERIFIED" || message !== checkMessage(firstProblem(verification)?.message));
+  const missingEvidence = (verified && !checkedFix) || (verdict === "PASSED" && !firstTryPassed);
+  const diagnosis = report.diagnosis?.trim();
+  const preflightReason = !firstFailure && !firstTryPassed && !checkedFix && !missingEvidence ? message : null;
 
   const name = repositoryName(report.repositoryUrl);
   const title = checkedFix ? "Fixed and tested." : firstTryPassed ? "Works as written."
@@ -67,6 +68,11 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
     : undefined;
   const secondProblem = firstProblem(verification);
   const serverStatus = baseline?.steps.find((step) => step.kind === "HTTP_READINESS" && step.status === "PASSED")?.httpStatus;
+  const changeReason = missingEvidence ? "The saved evidence is incomplete."
+    : verdict === "NOT_SUPPORTED" ? "The setup could not be checked here."
+      : report.readmeDiff ? "The check couldn’t verify the proposed edit." : "The check didn’t find a supported README edit.";
+  const showTimelineReason = !checkedFix && !firstTryPassed && !preflightReason
+    && message !== checkMessage(firstFailure?.message) && message !== checkMessage(secondProblem?.message);
 
   return (
     <article className="setup-page report-page" aria-labelledby="result-title">
@@ -88,29 +94,33 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           </div>
           <div>
             <dt>What broke</dt>
-            <dd>{firstTryPassed ? "The README setup worked as written."
-              : firstFailure && verdict !== "PASSED" ? firstError ? <code>{firstError}</code> : <StepProblem step={firstFailure} />
-                : "No README failure was recorded."}</dd>
+            <dd>
+              {firstTryPassed ? "The README setup worked as written."
+                : firstFailure && verdict !== "PASSED" ? firstError ? <code>{firstError}</code> : <StepProblem step={firstFailure} />
+                  : preflightReason ?? "No README failure was recorded."}
+              {diagnosis && <p className="result-diagnosis">{diagnosis}</p>}
+            </dd>
           </div>
           <div>
             <dt>We changed</dt>
             <dd>{checkedFix
               ? <>{checkedFix.kind === "insert" ? "Added" : "Replaced the failing line with"} <code><CommandText command={checkedFix.added} /></code>.</>
               : firstTryPassed ? "No README change was needed."
-                : report.readmeDiff && !verified ? "A README change was proposed." : "No verified README change is available."}</dd>
+                : <>Nothing was changed in the repository. {changeReason}</>}</dd>
           </div>
           <div>
             <dt>Proof</dt>
             <dd>{checkedFix ? "Same version, same settings, fresh sandbox. Every required step passed from step one."
               : firstTryPassed ? <>Every required step passed on the first try.{serverStatus != null && <> The server responded with HTTP {serverStatus}.</>}{serverStatus != null && serverStatus >= 400 && " Responses below 500 count as a pass."}</>
-                : verified || verdict === "PASSED" ? "Some evidence is unavailable. Open Technical details to see what was saved."
-                  : secondProblem ? <>Second try. <StepProblem step={secondProblem} /></>
-                    : verdict === "NOT_SUPPORTED" ? <>MistClone could not check this README setup. <Link href="/support">See supported setups</Link>.</>
-                      : verification ? "The second try did not prove that every required step passed."
-                        : <>No second try was saved. {firstFailure ? "Review the first try in Technical details." : <Link href="/">Start a new check</Link>}</>}</dd>
+                : missingEvidence ? "Some evidence is unavailable. Review Technical details, then run the check again."
+                  : verdict === "NOT_SUPPORTED" ? <><Link href="/support">See supported setups</Link> before running another check.</>
+                    : secondProblem ? <>Second try. <StepProblem step={secondProblem} /> Review that step in Technical details before retrying.</>
+                      : verification ? "Review the second try in Technical details, then run the check again."
+                        : diagnosis && report.certainty === "likely" ? "Address the cause above, then run the check again."
+                          : firstFailure ? "Review the first try in Technical details before changing the README."
+                            : <Link href="/">Start a new check</Link>}</dd>
           </div>
         </dl>
-        {verdict !== "VERIFIED_FIX" && verdict !== "PASSED" && showReportReason && <p className="result-reason">{message}</p>}
       </header>
       <div className="result-grid">
         <div className="result-evidence">
@@ -127,7 +137,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <details className="setup-disclosure"><summary>Full log</summary><SetupLog entries={entries} /></details>
           <details className="setup-disclosure" id="result-technical-details">
             <summary>Technical details</summary>
-            <CheckTimeline evidence={{ ...report, elapsedMs }} sample={sample} showResultReason={false} />
+            <CheckTimeline evidence={{ ...report, elapsedMs }} sample={sample} showResultReason={showTimelineReason} />
           </details>
         </div>
         <aside className="result-aside" aria-label="Result at a glance">

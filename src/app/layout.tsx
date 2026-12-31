@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BackLink } from "./back-link";
+import { GitHubIcon } from "./github-icon";
 import { SiteNavigation } from "./site-navigation";
 import { themeBootstrap } from "./theme";
 import "./globals.css";
@@ -40,26 +41,19 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         </header>
         <main id="main" className="shell"><BackLink />{children}</main>
         <footer className="site-footer">
-          <div className="shell">
-            <div className="footer-inner">
-              <div className="footer-brand">
-                <Link className="brand" href="/">
-                  <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>
-                  MistClone
-                </Link>
-                <p>Check README setup in a clean sandbox.</p>
-              </div>
-              <nav className="footer-links" aria-label="Footer">
-                <Link href="/#how-it-works">How it works</Link>
-                <Link href="/#examples">Examples</Link>
-                <Link href="/#support">What we support</Link>
-                <a href="https://github.com/satish191821/MistClone">GitHub <span aria-hidden="true">↗</span></a>
-              </nav>
+          <div className="shell footer-inner">
+            <div className="footer-brand">
+              <Link href="/" aria-label="MistClone home">
+                <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>
+              </Link>
+              <span>© 2026 Satish</span>
             </div>
-            <div className="footer-credits">
-              <span>© 2026 Satish. All rights reserved.</span>
-              <span>Built with OpenAI Codex</span>
-            </div>
+            <nav className="footer-links" aria-label="Footer">
+              <Link href="/#how-it-works">How it works</Link>
+              <Link href="/#examples">Examples</Link>
+              <Link href="/#support">Support</Link>
+              <a href="https://github.com/satish191821/MistClone" aria-label="GitHub"><GitHubIcon size={15} /></a>
+            </nav>
           </div>
         </footer>
         <a className="back-to-top" id="back-to-top" href="#page-top" aria-label="Back to top" hidden suppressHydrationWarning>

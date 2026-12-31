@@ -75,6 +75,8 @@ Stage 3.22 refines the home input and examples, adds the badge and terminal prev
 
 The Stage 3.22 follow-up adds four report rows and an in-flow check outcome box. Home and Examples open a short saved replay with Skip to result, and inspection pauses playback. Shared report links and reduced-motion visits go straight to the result. [Stage notes](docs/stages/03.md#stage-322-replay-and-check-outcomes), [ledger](docs/evidence/ledger.md#stage-322-replay-and-check-outcomes).
 
+The Stage 3.22 footer and diagnosis follow-up brings back the saved cause under the report's error, gives unverified reports an explanation and a next step, and keeps the footer compact. [Stage notes](docs/stages/03.md#stage-322-minimal-footer-and-report-diagnoses), [ledger](docs/evidence/ledger.md#stage-322-minimal-footer-and-report-diagnoses).
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

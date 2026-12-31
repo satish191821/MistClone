@@ -66,7 +66,7 @@ describe("saved report", () => {
           ? { ...step, message: "The setup command returned a nonzero exit code." } : step),
       },
     });
-    expect(html).toContain("The README names a compile script that is absent from the package scripts.");
+    expect(html).toMatch(/<dt>What broke<\/dt><dd><code>npm error Missing script: .*?<\/code><p class="result-diagnosis">The README names a compile script that is absent from the package scripts./);
     expect(html).toContain("Replaced the failing line with");
     expect(html).not.toMatch(/before trying again|Fix that failure/);
   });
@@ -180,7 +180,10 @@ describe("saved report", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "unverified-setup")!);
     expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("The build still has a TypeScript error.");
-    expect(html).toContain("Second try.");
+    expect(html).toContain("<dt>We changed</dt><dd>Nothing was changed in the repository. The check couldn’t verify the proposed edit.");
+    expect(html).toContain("<dt>Proof</dt><dd>Second try.");
+    expect(html).toContain("Review that step in Technical details before retrying.");
+    expect(html).not.toContain("result-reason");
     expect(html).not.toContain("Open on GitHub");
   });
 
@@ -188,7 +191,7 @@ describe("saved report", () => {
     const html = renderSummary(sampleReports.find(({ slug }) => slug === "no-http-response")!);
     expect(html).toMatch(/<h1 id="result-title">Couldn’t prove a <span>fix\.<\/span><\/h1>/);
     expect(html).toContain("failed on README lines 12–16");
-    expect(html).toContain("No verified README change is available.");
+    expect(html).toContain("Nothing was changed in the repository. The check didn’t find a supported README edit.");
     expect(html).toContain("Review the first try");
   });
 
@@ -224,8 +227,10 @@ describe("saved report", () => {
       readmeDiff: null,
       verdict: "UNVERIFIED",
       message: "Check cancelled.",
+      diagnosis: null,
+      output: [],
     });
-    expect(html).toContain("No README failure was recorded.");
+    expect(html).toContain("<dt>What broke</dt><dd>Check cancelled.</dd>");
     expect(html).toContain("Start a new check");
     expect(html).not.toContain("The README setup did not pass.");
   });
@@ -254,9 +259,18 @@ describe("saved report", () => {
 
   it("uses the saved reason and offers a support link for a check that never started", () => {
     const html = renderSummary({ ...verified, baseline: null, verification: null, verdict: "NOT_SUPPORTED", readmeDiff: null, message: "The repository has no npm lockfile." });
-    expect(html).toContain("MistClone could not check this README setup.");
+    expect(html).toContain("The setup could not be checked here.");
     expect(html).toContain("The repository has no npm lockfile.");
     expect(html).toContain('href="/support"');
     expect(html).not.toContain("First try.");
+  });
+
+  it("shows a published diagnosis in the story even when the failed step has no saved output", () => {
+    const html = renderSummary({
+      ...verified, slug: "published-check", verdict: "UNVERIFIED", verification: null, readmeDiff: null, output: [],
+      diagnosis: "The setup uses a file the project no longer ships.", certainty: "likely",
+    });
+    expect(html).toMatch(/<dt>What broke<\/dt><dd>.*?failed on README line 11.*?<p class="result-diagnosis">The setup uses a file the project no longer ships./);
+    expect(html).toContain("<dt>Proof</dt><dd>Address the cause above, then run the check again.");
   });
 });

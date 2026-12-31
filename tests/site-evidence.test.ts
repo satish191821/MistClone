@@ -95,7 +95,7 @@ describe("sample report pages", () => {
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
     expect(html).toContain("<dt>What broke</dt><dd><code>SyntaxError: Unexpected token");
     expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
-    expect(html).toContain("No verified README change is available.");
+    expect(html).toContain("Nothing was changed in the repository. The check didn’t find a supported README edit.");
     expect(html).not.toContain("<dt>Time</dt>");
     expect(html).not.toContain("fix the problem before trying again");
     expect(html).toContain("No README diff available.");
