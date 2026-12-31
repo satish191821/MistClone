@@ -42,7 +42,14 @@ export function checkTabLabel(progress: RunProgress, stopped = false) {
     case "VERIFICATION": return "Sandbox 2";
     case "COMPLETE":
       if (progress.verdict === "VERIFIED_FIX" && recordedVerifiedFix(progress)) return "✓ Fixed and tested";
+      if (progress.verdict === "PASSED" && recordedPass(progress.baseline)
+          && progress.setupSelection?.omitted.some(({ reason }) => reason === "no_address")) return "✓ Install works";
       if (progress.verdict === "PASSED" && recordedPass(progress.baseline)) return progress.setupSelection ? "✓ Selected commands passed" : "✓ Setup passed";
       return progress.verdict === "NOT_SUPPORTED" ? "✗ Setup not supported" : "✗ Not fixed";
   }
+}
+
+export function installOnlyPassed(report: Pick<Report, "verdict" | "baseline" | "setupSelection"> | Pick<RunProgress, "verdict" | "baseline" | "setupSelection">) {
+  return report.verdict === "PASSED" && recordedPass(report.baseline)
+    && report.setupSelection?.omitted.some(({ reason }) => reason === "no_address") === true;
 }

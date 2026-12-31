@@ -30,7 +30,10 @@ describe("saved report", () => {
     } });
     expect(html).toContain("AI picked 1 of 2 commands");
     expect(html).toContain("Only the selected README commands passed.");
-    expect(html).toContain("Server was not started because the README gives no supported local HTTP address");
+    expect(html).toContain("App server not tested; the README gives no supported address.");
+    expect(html).toContain("<h1 id=\"result-title\">Install <span>works.</span></h1>");
+    expect(html).toContain("<dt>Proof</dt><dd>The install passed.</dd>");
+    expect(html).toContain("<p class=\"report-share-title\">Install works</p>");
     expect(html).not.toContain("Works as written");
     expect(html).not.toContain("The server responded");
   });

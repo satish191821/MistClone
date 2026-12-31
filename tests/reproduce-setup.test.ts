@@ -56,6 +56,11 @@ it("uses the running phase and proven outcome for the tab title", () => {
   expect(checkTabLabel({ ...progress, phase: "VERIFICATION" })).toBe("Sandbox 2");
   expect(checkTabLabel({ ...progress, phase: "COMPLETE" })).toBe("✓ Fixed and tested");
   expect(checkTabLabel({ ...progress, ...passing, phase: "COMPLETE" })).toBe("✓ Setup passed");
+  const installOnly = { ...progress, ...passing, setupSelection: {
+    method: "ai" as const, picked: [[1, 1] as [number, number]],
+    omitted: [{ lines: [2, 2] as [number, number], reason: "no_address" as const }],
+  } };
+  expect(checkTabLabel({ ...installOnly, phase: "COMPLETE" })).toBe("✓ Install works");
   expect(checkTabLabel({ ...progress, phase: "COMPLETE", verdict: "UNVERIFIED" })).toBe("✗ Not fixed");
   expect(checkTabLabel(progress, true)).toBe("Check stopped");
 });

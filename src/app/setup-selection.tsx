@@ -9,7 +9,7 @@ const reasons: Record<SetupOmission, string> = {
   checkout: "MistClone already checks out the repository",
   example: "Usage example",
   outside_setup: "Outside the selected setup",
-  no_address: "Server was not started because the README gives no supported local HTTP address",
+  no_address: "App server not tested; the README gives no supported address.",
   ambiguous_address: "Server was not started because the README gives multiple local HTTP addresses",
 };
 
