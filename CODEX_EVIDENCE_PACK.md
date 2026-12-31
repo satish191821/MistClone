@@ -8,7 +8,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | --- | --- | --- |
 | Public GitHub repository with commit history and `AGENTS.md` | Published | [MistClone on GitHub](https://github.com/satish191821/MistClone) is public and includes [AGENTS.md](AGENTS.md). |
 | Codex Evidence Pack covering stages and models used | In progress | [Task ledger](docs/evidence/ledger.md) and [stage evidence](#stage-notes). |
-| Live URL or runnable release | Pending | A live website is the planned target. |
+| Live URL or runnable release | Published | [MistClone production](https://mistclone.vercel.app), [Build release evidence](docs/stages/04.md#stage-323-build-release-and-production-checks). |
 
 ## Judging criteria
 
@@ -17,7 +17,7 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Lifecycle Coverage and Depth | 30 | [Stage index](#lifecycle-stages) and [task results](docs/evidence/ledger.md). |
 | Codex Capability Use and Fit | 25 | Capabilities used and results in the [task ledger](docs/evidence/ledger.md). |
 | Model and Reasoning-Effort Discipline | 20 | Model, effort, and recorded selection rationale in the [task ledger](docs/evidence/ledger.md). |
-| Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
+| Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). [Production release and live runs](docs/stages/04.md#stage-323-build-release-and-production-checks). |
 | Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
 
 ## Services and tools
@@ -45,8 +45,8 @@ We use these eight stage names and will rename them if the official list differs
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [PR open and review fixes checked](https://github.com/satish191821/MistClone/pull/3) |
-| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-323-build-release-and-production-checks) |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
@@ -408,6 +408,12 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 ### Stage 3 closeout and check limits
 
-- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.
+- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The matching app copy shipped with `v0.3-build`. [Release evidence](docs/stages/04.md#stage-323-build-release-and-production-checks).
 - Local metadata confirms `gpt-6.2-sol` medium and 2,083,424 total tokens in the precommit snapshot. No agents. The full pass recorded 257 tests, lint, typecheck and the local production build. Git whitespace passed. Checked 25 tracked Markdown files and repaired five missing ledger anchors. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [task ledger](docs/evidence/ledger.md#stage-3-closeout-and-check-limits).
 - The GitHub Codex review reported four findings. The follow-up rejects unclear required fences, waits for a final HTTP status within the readiness window, and saves accepted classification before archive download. The final pass recorded 260 Vitest tests, four Python tests, lint, typecheck, build and Git whitespace checks. The follow-up Codex log snapshot recorded 7,474,245 cumulative tokens. [Review and checks](docs/stages/03.md#pull-request-review).
+
+### Stage 3.23 Build release and production checks
+
+- The participant approved the merge and release and requested two fresh production checks without agents. PR 3 was merged as `bea4fdb` and tagged `v0.3-build`. The direct GitHub-source Vercel deployment returned `git_info_fail`. The linked local CLI deployment of clean `main` succeeded. The built-in browser checked the home, replay and a report in both themes. [Stage notes](docs/stages/04.md#stage-323-build-release-and-production-checks), [production](https://mistclone.vercel.app).
+- The new server-ready check passed with HTTP 200 and no AI calls. The new missing-build check earned **Verified fix** after adding `npm run build` and passing all three steps in a fresh sandbox at the same commit and runtime profile. The two submissions used 946 AI tokens and an estimated $0.002596. [Passing report](https://mistclone.vercel.app/reports/5b4fbe78-6210-466b-9ce0-e40886d5cf6a), [verified report](https://mistclone.vercel.app/reports/213c36e8-a8aa-4b5f-8f2a-cb182280ac94).
+- Codex JSONL recorded `gpt-6.2-sol` medium and 5,162,833 cumulative tokens at the precommit snapshot. Codex dollar cost is unknown. [Task ledger](docs/evidence/ledger.md#stage-323-build-release-and-production-checks).
