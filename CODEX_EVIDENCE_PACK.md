@@ -48,11 +48,16 @@ We use these eight stage names and will rename them if the official list differs
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | [Security review and fixes](docs/stages/05.md#stage-5-security-review) |
-| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
+| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | [Result guidance and checks](docs/stages/06.md#stage-6-result-guidance) |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
 | 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Planned |
 
 ## Stage notes
+
+### Stage 6 result guidance
+
+- The participant asked for clearer proof and next actions after testing a result on their phone. The report now shows the verdict, pinned commit and date, step statuses with saved excerpts, and the next action for the outcome. The shared command palette works in both themes.
+- The main chat used `gpt-6.2-sol` at medium effort. The built-in browser checked four real reports. The final local checks passed with 324 Vitest tests, eight Python tests, lint, typecheck, and build. [Checks and token snapshot](docs/stages/06.md#evidence), [ledger](docs/evidence/ledger.md#stage-6-result-guidance).
 
 ### Stage 5 security review
 

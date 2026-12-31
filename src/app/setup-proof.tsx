@@ -1,7 +1,7 @@
 import type { Run, Step } from "../lib/types";
 import { lineRange, stepSeconds, stepText } from "../lib/check-display";
 import { statusLabel } from "../lib/presentation";
-import { CommandText } from "./command-text";
+import { Command } from "./command-text";
 
 const marks: Record<Step["status"], string> = {
   PENDING: "○", STARTING: "◌", RUNNING: "◌", PASSED: "✓", FAILED: "×",
@@ -77,7 +77,7 @@ export function SetupProof({ baseline, verification, waiting = false, onStep, vi
           return (
             <tr className={className} key={`${first?.position ?? ""}:${second?.position ?? ""}`}>
               <td>{location}</td>
-              <th scope="row"><code><CommandText command={stepText(step)} /></code></th>
+              <th scope="row">{step.command ? <Command command={step.command} change={view === "compare" ? !first ? "added" : replaced ? "removed" : undefined : undefined} /> : stepText(step)}</th>
               {view !== "plan" && <td><Mark step={first} attempt={baseline?.attempt ?? "BASELINE"} onStep={onStep} /></td>}
               {view === "compare" && verification && <td><Mark step={second} attempt="VERIFICATION" onStep={onStep} /></td>}
               {view === "attempt" && <td>{stepSeconds(step) ?? "–"}</td>}

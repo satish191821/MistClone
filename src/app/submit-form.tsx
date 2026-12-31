@@ -120,7 +120,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
           <ul>{checks.map(({ message, passed }) => (
             <li key={message}><span className={passed ? "precheck-pass" : "precheck-fail"} aria-label={passed ? "Passed" : "Missing or unsupported"}>{passed ? "✓" : "×"}</span> {message}</li>
           ))}</ul>
-          <p>{"This didn't use one of your checks"}</p>
+          <p>This didn&apos;t use one of your checks. <a href="#repository-url">Try another repository</a>.</p>
         </div>
       )}
       {limited && <Link className="button" href={replayUrl}>Try a broken README</Link>}

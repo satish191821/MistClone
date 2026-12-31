@@ -24,7 +24,7 @@ describe("check and result evidence", () => {
       expect(html).toContain('class="check-outcome tone-proved"');
     } else {
       expect(html).toContain('class="check-outcome tone-broken"');
-      expect(html).toContain("<pre>SyntaxError: Unexpected token");
+      expect(html).toContain('<pre class="terminal-output">SyntaxError: Unexpected token');
       expect(html.indexOf("check-outcome")).toBeLessThan(html.indexOf('aria-label="Check steps"'));
       expect(html).toContain(report.diagnosis!);
     }
@@ -44,7 +44,7 @@ describe("check and result evidence", () => {
     expect(progress.verdict).toBe("VERIFIED_FIX");
     const html = renderToStaticMarkup(createElement(CheckWorkspace, { progress }));
     expect(html).not.toContain('class="check-outcome tone-broken"');
-    expect(html).toMatch(/Added <code>.*?build<\/code> before README line .*?Every required step passed in a fresh sandbox/);
+    expect(html).toMatch(/Added <code[^>]+data-change="added".*?build<\/code> before README line .*?Every required step passed in a fresh sandbox/);
   });
 
   it("selects the first diagnostic line without echo, progress, or npm metadata", () => {
@@ -69,7 +69,7 @@ describe("check and result evidence", () => {
     expect(html).toContain("Error on README line 9");
     expect(html).toContain(brokenReadmeReport.diagnosis);
     expect(html).toContain("Changed line 9 in README.md");
-    expect(html).toContain("<ins><code>npm run check-setup</code></ins>");
+    expect(html).toMatch(/<ins><code[^>]+data-change="added".*?run check-setup<\/code><\/ins>/);
     expect(html).toContain("632 input + 88 output tokens, est. $0.002144");
     expect(html).toContain('<details class="timeline-details"><summary>Technical details</summary>');
     expect(html).not.toContain("<table");
@@ -139,7 +139,7 @@ describe("check and result evidence", () => {
       baseline: example.baseline,
       verification: example.verification,
     }));
-    expect(html).toMatch(/>ci<\/span>.*?First try passed.*?Second try passed/);
+    expect(html).toMatch(/ ci<\/code>.*?First try passed.*?Second try passed/);
     expect(html).toMatch(/class="proof-failed proof-removed".*compile.*First try failed.*class="proof-added".*build.*Second try passed/);
     expect(html).toContain('aria-label="First try not reached"');
   });

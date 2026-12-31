@@ -16,8 +16,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 describe("marked README", () => {
   it("keeps the original and corrected command at the same README line with their respective marks", () => {
     const html = renderToStaticMarkup(createElement(MarkedReadme, { report: verified }));
-    expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> compile.*baseline-mark.*Failed/);
-    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> build.*replay-mark.*Passed/);
+    expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run compile.*baseline-mark.*Failed/);
+    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run build.*replay-mark.*Passed/);
     expect(html).toContain("Verified fix");
     expect(html).toContain("Second try");
     expect(html).toContain(`href="/reports/${verified.slug}"`);
@@ -93,9 +93,9 @@ describe("sample report pages", () => {
   it("renders the archived code bug as unverified without a README diff", async () => {
     const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
-    expect(html).toContain("<dt>What broke</dt><dd><code>SyntaxError: Unexpected token");
+    expect(html).toContain('<pre class="result-output">SyntaxError: Unexpected token');
     expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
-    expect(html).toContain("Nothing was changed in the repository. The check didn’t find a supported README edit.");
+    expect(html).toContain("Fix the syntax error in the project code");
     expect(html).not.toContain("<dt>Time</dt>");
     expect(html).not.toContain("fix the problem before trying again");
     expect(html).toContain("No README diff available.");

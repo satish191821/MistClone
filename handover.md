@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/05-review` |
+| Current branch | `stage/06-document` |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -24,6 +24,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 **Selected stack:** Next.js and TypeScript on Vercel, Vercel Sandbox for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
+
+Stage 6 reworked the top of the saved report into an outcome, command evidence, and a next action. All four real outcomes were checked at phone width. The current local preview is [the fixed report](http://127.0.0.1:3111/reports/a0d1cb45-20ef-47f5-bf10-71739addcdc5). [Stage 6 notes](docs/stages/06.md#stage-6-result-guidance).
 
 Stage 5 reviewed the untrusted repository, sandbox, database, and public report boundaries and fixed readiness evidence, README redaction, and root npm install validation. [Stage 5 findings and checks](docs/stages/05.md#stage-5-security-review).
 
@@ -110,4 +112,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone` on `stage/05-review`. Read `AGENTS.md`, `handover.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/stages/05.md`. Use `$mistclone-review` and check the remaining Stage 5 items.
+> Continue MistClone in `D:\MistClone` on `stage/06-document`. Read `AGENTS.md`, `handover.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/stages/06.md`. Use `$mistclone-document` and check the remaining Stage 6 items.

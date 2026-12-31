@@ -3,7 +3,7 @@ import { normalizeRepositoryUrl } from "./presentation";
 import { recordedPass, recordedVerifiedFix } from "./report-evidence";
 import type { Report, RunProgress } from "./types";
 
-function setupOutput(saved: string | undefined) {
+export function setupOutput(saved: string | undefined) {
   const lines = saved?.split(/\r\n?|\n/).map(line => line.trim()) ?? [];
   const useful = lines.filter((line, index) => line && line.length <= 140
     && !/^>\s+\S*@\S+\s+\S+/.test(line)

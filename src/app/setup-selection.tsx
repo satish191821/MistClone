@@ -13,11 +13,11 @@ const reasons: Record<SetupOmission, string> = {
   ambiguous_address: "Server was not started because the README gives multiple local HTTP addresses",
 };
 
-export function SetupSelection({ selection, passed }: { selection: Selection; passed: boolean }) {
+export function SetupSelection({ selection, passed, collapsed = false }: { selection: Selection; passed: boolean; collapsed?: boolean }) {
   const { picked, omitted } = selection;
   const total = picked.length + omitted.length;
   return (
-    <details className="setup-disclosure" open>
+    <details className="setup-disclosure" open={!collapsed}>
       <summary>{selection.method === "ai" ? `AI picked ${picked.length} of ${total} commands` : `Checking ${picked.length} of ${total} setup commands`}</summary>
       <p>{passed ? "Only the selected README commands passed." : "This check covers only the selected README commands."}</p>
       <p>Selected README lines {picked.map(lineRange).join(", ")}.</p>

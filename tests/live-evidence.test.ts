@@ -107,8 +107,8 @@ describe("live run evidence", () => {
       output: brokenReadmeReport.output,
       elapsedMs: 130751,
     });
-    expect(result).toContain("Saved check replay");
-    expect(result).toContain("Fixed and <span>tested.</span>");
+    expect(result).toContain("Play saved check");
+    expect(result).toContain("Fixed and tested");
     expect(result).toContain("up to date, audited 1 package in 372ms\n\nfound 0 vulnerabilities");
     expect(result).toMatch(/<pre[^>]*>up to date, audited 1 package in 372ms/);
     expect(result).not.toMatch(/<pre[^>]*>[ \t]*[\r\n]/);
@@ -335,9 +335,9 @@ describe("real report pages", () => {
 
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
     expect(readPublishedReport).toHaveBeenCalledWith(report.slug);
-    expect(html).toContain("Couldn’t prove a <span>fix.</span>");
+    expect(html).toContain("Setup not fixed");
     expect(html).toContain("Missing script: compile");
-    expect(html).toMatch(/<details class="setup-disclosure"><summary>Full log<\/summary>.*?&lt;script&gt;untrusted output&lt;\/script&gt;/);
+    expect(html).toMatch(/id="report-log" hidden.*?&lt;script&gt;untrusted output&lt;\/script&gt;/);
     expect(html).not.toContain("<script>untrusted output</script>");
     expect(html).toContain("No README diff available.");
     expect(html).toContain("The check ended before a second try.");
@@ -361,13 +361,12 @@ describe("real report pages", () => {
     };
     readPublishedReport.mockResolvedValueOnce(report);
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
-    expect(html).toContain("<dt>Time</dt><dd>1 min 5 sec</dd>");
-    expect(html).toMatch(/<dt>AI cost<\/dt><dd>.*?partial.*?<\/dd>/);
+    expect(html).toContain("<dt>Total elapsed</dt><dd>1m 5s</dd>");
+    expect(html).toMatch(/<dt>OpenAI cost<\/dt><dd>.*?incomplete.*?<\/dd>/);
     expect(html).toMatch(/<details class="setup-disclosure" id="result-technical-details"><summary>Technical details<\/summary>[\s\S]*?12 input tokens/);
-    expect(html).toContain('href="https://github.com/owner/new-project#readme" target="_blank" rel="noopener noreferrer"');
-    expect(html).toContain("Open on GitHub");
+    expect(html).toContain('href="https://github.com/owner/new-project#readme">Open README');
     readPublishedReport.mockResolvedValueOnce({ ...report, verdict: "UNVERIFIED" });
     const unverified = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
-    expect(unverified).not.toContain("Open on GitHub");
+    expect(unverified).not.toContain("Open README");
   });
 });

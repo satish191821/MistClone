@@ -3,7 +3,7 @@ import { normalizeRepositoryUrl, repositoryName } from "../../../lib/presentatio
 import { proposedReadmeEdit, type ReadmeEdit } from "../../../lib/report-evidence";
 import type { RunProgress } from "../../../lib/types";
 import { CheckTotals, RunTechnicalFacts, StepTechnicalFacts, TechnicalDetails } from "../../check-timeline";
-import { CommandText } from "../../command-text";
+import { Command } from "../../command-text";
 import { SetupProof } from "../../setup-proof";
 
 const purpose: Record<string, string> = {
@@ -48,20 +48,20 @@ export function CheckStepEvidence({ stage, progress, sample, active, verified, o
         {stage.id === "ai-fix" && failure && baseline && (
           <dl className="check-fix-facts">
             <div><dt>Error on README line {lineRange(failure.readmeLines)}</dt>
-              <dd><code><CommandText command={stepText(failure)} /></code><p>{failureReason(failure, baseline, progress.output, diagnosis, progress.phase === "DIAGNOSING")}</p></dd>
+              <dd>{failure.command ? <Command command={failure.command} /> : stepText(failure)}<p>{failureReason(failure, baseline, progress.output, diagnosis, progress.phase === "DIAGNOSING")}</p></dd>
             </div>
             {diagnosis && <div><dt>{certainty === "likely" ? "Likely cause" : certainty === "uncertain" ? "Uncertain cause" : "Diagnosis"}</dt><dd>{diagnosis}</dd></div>}
             {edit && (
               <div><dt>{edit.kind === "insert" ? "Added before" : "Changed"} line {edit.line} in {edit.file}</dt>
                 <dd className="check-fix-lines">
-                  {edit.kind === "replace" && <del><code>{edit.original}</code></del>}
-                  <ins><code>{edit.added}</code></ins>
+                  {edit.kind === "replace" && <del><Command command={edit.original} change="removed" /></del>}
+                  <ins><Command command={edit.added} change="added" /></ins>
                 </dd>
               </div>
             )}
           </dl>
         )}
-        {stage.id === "ai-fix" && readmeDiff && !edit && <pre aria-label="Exact README diff">{readmeDiff}</pre>}
+        {stage.id === "ai-fix" && readmeDiff && !edit && <pre className="terminal-output" aria-label="Exact README diff">{readmeDiff}</pre>}
         {stage.id === "report" && (
           <>
             {verified && <p><strong>Fix tested.</strong> All {verification?.steps.length} steps passed from the start.</p>}
@@ -95,7 +95,7 @@ export function CheckStepEvidence({ stage, progress, sample, active, verified, o
               <p className="timeline-message">{usage.cachedInputTokens} cached input tokens · {usage.cacheWriteTokens} cache write tokens.
                 Cost is estimated from the reported tokens.</p>
             )}
-            {stage.id === "ai-fix" && edit && <pre aria-label="Exact README diff">{readmeDiff}</pre>}
+            {stage.id === "ai-fix" && edit && <pre className="terminal-output" aria-label="Exact README diff">{readmeDiff}</pre>}
           </TechnicalDetails>
         </div>
       )}

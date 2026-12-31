@@ -8,7 +8,7 @@ import { checkTabLabel } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
 import { SetupLog } from "../../setup-log";
 import { SetupSelection } from "../../setup-selection";
-import { CommandText } from "../../command-text";
+import { Command } from "../../command-text";
 import { CheckStepEvidence } from "./check-step-evidence";
 import "./check-workspace.css";
 
@@ -117,13 +117,13 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
             {verified ? (
               <>
                 <strong>Verified fix</strong>
-                <p>{verified.kind === "insert" ? <>Added <code><CommandText command={verified.added} /></code> before README line {verified.line}.</> : <>Changed README line {verified.line} to <code><CommandText command={verified.added} /></code>.</>} Every required step passed in a fresh sandbox.</p>
+                <p>{verified.kind === "insert" ? <>Added <Command command={verified.added} change="added" /> before README line {verified.line}.</> : <>Changed README line {verified.line} to <Command command={verified.added} change="added" />.</>} Every required step passed in a fresh sandbox.</p>
               </>
             ) : failed && (
               <>
                 <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed</strong>
-                <code className="check-outcome-command"><CommandText command={stepText(failed)} /></code>
-                {error && <pre>{error}</pre>}
+                {failed.command ? <Command command={failed.command} /> : <p>{stepText(failed)}</p>}
+                {error && <pre className="terminal-output">{error}</pre>}
                 {reason && reason !== error && <p>{reason}</p>}
               </>
             )}

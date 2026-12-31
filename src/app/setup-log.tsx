@@ -2,23 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { LogEntry } from "../lib/check-display";
+import { CommandText } from "./command-text";
 
 export function logClockTime(value: string | null, formatter?: Intl.DateTimeFormat) {
   if (!value) return "";
   const time = new Date(value);
   if (!Number.isFinite(time.getTime())) return "";
   return formatter ? formatter.format(time) : time.toISOString().slice(11, 19);
-}
-
-function TerminalText({ text }: { text: string }) {
-  return text.split(/(^[>$][ \t]+[^\n]*)/m).map((line, lineIndex) => {
-    if (lineIndex % 2 === 0) return line;
-    return line.split(/(^\$|(?<!\S)(?:npm|node)(?=\s|$)|(?<!\S)--?[\w][\w-]*(?=[=\s]|$))/g).map((part, tokenIndex) => {
-      if (tokenIndex % 2 === 0) return part;
-      const token = part === "$" ? "prompt" : part.startsWith("-") ? "option" : "program";
-      return <span className={`setup-log-${token}`} key={`${lineIndex}-${tokenIndex}`}>{part}</span>;
-    });
-  });
 }
 
 export function SetupLog({ entries, live = false, active = false, paused = false, autoFollow = true, stageId, onInspect }: {
@@ -83,7 +73,7 @@ export function SetupLog({ entries, live = false, active = false, paused = false
           <div className="setup-log-entry" data-tone={entry.tone} id={`log-${entry.id}`} key={entry.id} tabIndex={-1}>
             {entry.time && <time dateTime={entry.time} title={clock?.resolvedOptions().timeZone ?? "UTC"}>{logClockTime(entry.time, clock)}</time>}
             <pre>
-              {entry.tone === "output" ? entry.text : <TerminalText text={entry.text} />}
+              {entry.tone === "command" ? <CommandText command={entry.text} /> : entry.text}
               {live && active && entry.running && <span className="setup-log-cursor" aria-hidden="true" />}
             </pre>
           </div>

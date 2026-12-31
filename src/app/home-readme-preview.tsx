@@ -82,7 +82,7 @@ export function HomeReadmePreview({ diff, id = "home-readme", copyCommand, anima
           <label htmlFor={`${id}-fixed`}>Fixed README</label>
         </fieldset>
       </div>
-      <pre id={`${id}-code`} aria-label={contentLabel}>
+      <pre className="terminal-diff" id={`${id}-code`} aria-label={contentLabel}>
         <code>{lines.map((line, index) => {
           const tone = showingChange && (copyCommand || index >= 3) && (line.startsWith("-") ? "tone-broken" : line.startsWith("+") ? "tone-fix" : undefined);
           return <span className={tone || undefined} key={index}><CommandText command={line} />{finalNewline || index < lines.length - 1 ? "\n" : ""}</span>;
