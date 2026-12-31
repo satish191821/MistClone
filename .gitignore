@@ -3,9 +3,16 @@
 .env.*
 !.env.example
 !.env.*.example
+.vercel/
+fixtures/live-demos/
+supabase/.temp/
 
 # Local dependencies and generated output
 node_modules/
+.next/
+.npm-cache/
+next-env.d.ts
+*.tsbuildinfo
 coverage/
 *.log
 

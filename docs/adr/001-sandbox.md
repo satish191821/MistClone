@@ -1,4 +1,22 @@
-# ADR 001 — Run README setup in fresh E2B sandboxes
+# ADR 001 — Run README setup in fresh Vercel sandboxes
+
+Accepted on 29 December 2026 for Stage 3.4. The live installation, egress and reconnect proof passed. [Stage 3.4 evidence](../stages/03.md#stage-34-real-run-1).
+
+## Current decision
+
+Use one disposable Vercel Sandbox session per attempt. The participant reported that E2B required a non-refundable US$5 payment before use. Vercel Sandbox uses the existing Vercel project and its Hobby session limit accommodates MistClone's ten-minute attempt budget. Admit up to 5 checks per visitor per rolling hour and 30 checks site-wide per rolling 24 hours. Track actual usage during the demo. [Vercel Sandbox pricing and quotas](https://vercel.com/docs/sandbox/pricing).
+
+Before executing repository code, configure the provider firewall to allow only `registry.npmjs.org`, with no public ingress or access to private services or metadata. Stage the pinned checkout from the application server and keep application credentials server-side. Prove the policy with a locked npm install, a blocked request to a second public hostname, and a reconnect to a running command in the original session before starting app integration. Stop integration if any proof check fails. [Vercel Sandbox firewall](https://vercel.com/docs/sandbox/concepts/firewall), [JavaScript SDK](https://vercel.com/docs/sandbox/sdk/javascript).
+
+The open run page drives short requests. Supabase leases and persisted launch intent protect against duplicate launches. Reconnect to the original session and detached command by ID, with a fixed expiry. An unresolved launch is incomplete. Stop the session when the attempt ends. A provider network block is **Not supported here** and a deadline is **Timed out** or **Incomplete**, as specified in the design. Keep both separate from README failures. [V1 design](../design.md).
+
+The ordered setup scope, 60-second loopback readiness check, 30-day report retention, five permanent examples and fresh-sandbox verification rule carry forward from the original decision below. Stage 3.4 introduced the baseline run. Stage 3.5 added the clean verification run.
+
+## Fallback
+
+[SandBase](https://www.sandbase.ai/sandbox) is a candidate fallback. Its public documentation says network controls depend on the provider and template. Before adopting it, verify deny-by-default egress with the npm allowlist, blocked external and internal destinations, and reconnect behavior on the exact template. [Roadmap](../roadmap.md).
+
+## Historical decision — E2B, 24 December 2026
 
 Accepted for V1 on 24 December 2026. Implementation and live isolation checks are pending.
 

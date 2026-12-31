@@ -1,0 +1,185 @@
+{
+  "slug": "a0d1cb45-20ef-47f5-bf10-71739addcdc5",
+  "repositoryUrl": "https://github.com/satish191821/mistclone-demo-missing-build",
+  "commitSha": "a9890803f1744896ec2211f78583790cda73b9ae",
+  "baseline": {
+    "steps": [
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm ci",
+        "message": null,
+        "exitCode": 0,
+        "position": 1,
+        "required": true,
+        "startedAt": "2026-12-30T19:43:15.858+00:00",
+        "finishedAt": "2026-12-30T19:43:23.961+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          8,
+          8
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "COMMAND",
+        "status": "FAILED",
+        "command": "npm test",
+        "message": "The setup command returned a nonzero exit code.",
+        "exitCode": 1,
+        "position": 2,
+        "required": true,
+        "startedAt": "2026-12-30T19:43:29.945+00:00",
+        "finishedAt": "2026-12-30T19:43:38.511+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          9,
+          9
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      }
+    ],
+    "status": "FAILED",
+    "attempt": "BASELINE",
+    "profile": {
+      "vcpus": 1,
+      "limitsId": "v1-stage-3.4",
+      "memoryMiB": 2048,
+      "npmVersion": "11.21.3",
+      "nodeVersion": "24.24.0",
+      "imageRevision": "vercel/sandbox/universal@sha256:78064682bc28570147a4a9fb0f16cab97ae260cee2bfc94c82ed03a3f5827a3b",
+      "networkPolicyId": "npm-registry-only-v1"
+    },
+    "commitSha": "a9890803f1744896ec2211f78583790cda73b9ae",
+    "startedAt": "2026-12-30T19:43:09.12+00:00",
+    "finishedAt": "2026-12-30T19:43:38.511+00:00",
+    "firstFailurePosition": 2
+  },
+  "verification": {
+    "steps": [
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm ci",
+        "message": null,
+        "exitCode": 0,
+        "position": 1,
+        "required": true,
+        "startedAt": "2026-12-30T19:44:24.31+00:00",
+        "finishedAt": "2026-12-30T19:44:31.646+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          8,
+          8
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm run build",
+        "message": null,
+        "exitCode": 0,
+        "position": 2,
+        "required": true,
+        "startedAt": "2026-12-30T19:44:36.357+00:00",
+        "finishedAt": "2026-12-30T19:44:42.915+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          9,
+          9
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm test",
+        "message": null,
+        "exitCode": 0,
+        "position": 3,
+        "required": true,
+        "startedAt": "2026-12-30T19:44:47.169+00:00",
+        "finishedAt": "2026-12-30T19:44:52.174+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          10,
+          10
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      }
+    ],
+    "status": "PASSED",
+    "attempt": "VERIFICATION",
+    "profile": {
+      "vcpus": 1,
+      "limitsId": "v1-stage-3.4",
+      "memoryMiB": 2048,
+      "npmVersion": "11.21.3",
+      "nodeVersion": "24.24.0",
+      "imageRevision": "vercel/sandbox/universal@sha256:78064682bc28570147a4a9fb0f16cab97ae260cee2bfc94c82ed03a3f5827a3b",
+      "networkPolicyId": "npm-registry-only-v1"
+    },
+    "commitSha": "a9890803f1744896ec2211f78583790cda73b9ae",
+    "startedAt": "2026-12-30T19:44:18.009+00:00",
+    "finishedAt": "2026-12-30T19:44:52.174+00:00",
+    "firstFailurePosition": null
+  },
+  "diagnosis": "The test cannot find dist/message.js, likely because the setup skips the build. Running npm run build before npm test should generate the missing file.",
+  "diagnosisStarted": true,
+  "diagnosisModel": "gpt-6.2-sol",
+  "certainty": "likely",
+  "readmeDiff": "--- a/README.md\n+++ b/README.md\n@@ -8,0 +9,1 @@\n+npm run build\n",
+  "modelUsage": [
+    {
+      "model": "gpt-6.2-sol",
+      "inputTokens": 858,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 80,
+      "costUsd": 0.002516
+    }
+  ],
+  "elapsedMs": 113082,
+  "output": [
+    {
+      "cursor": 1,
+      "attempt": "BASELINE",
+      "stepPosition": 1,
+      "text": "\nup to date, audited 1 package in 378ms\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "cursor": 2,
+      "attempt": "BASELINE",
+      "stepPosition": 2,
+      "text": "\n> mistclone-demo-missing-build@1.0.0 test\n> node test.js\n\nnode:internal/modules/cjs/loader:1580\n  throw err;\n  ^\n\nError: Cannot find module './dist/message.js'\nRequire stack:\n- /workspace/checkout/test.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\n    at Module._load (node:internal/modules/cjs/loader:1343:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1686:12)\n    at require (node:internal/modules/helpers:157:16)\n    at Object.<anonymous> (/workspace/checkout/test.js:2:17)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/workspace/checkout/test.js' ]\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "cursor": 3,
+      "attempt": "VERIFICATION",
+      "stepPosition": 1,
+      "text": "\nup to date, audited 1 package in 366ms\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "cursor": 4,
+      "attempt": "VERIFICATION",
+      "stepPosition": 2,
+      "text": "\n> mistclone-demo-missing-build@1.0.0 build\n> node build.js\n\n"
+    },
+    {
+      "cursor": 5,
+      "attempt": "VERIFICATION",
+      "stepPosition": 3,
+      "text": "\n> mistclone-demo-missing-build@1.0.0 test\n> node test.js\n\nBuilt output is ready.\n"
+    }
+  ],
+  "verdict": "VERIFIED_FIX",
+  "message": null,
+  "createdAt": "2026-12-30T19:42:59.092959+00:00",
+  "expiresAt": null
+}

@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/02-design` (verified locally) |
+| Current branch | `stage/03-build` (verified locally) |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -21,13 +21,63 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 **Verification rule:** Apply the exact README diff to a temporary copy of the same pinned commit. Start a second clean sandbox with the same runtime profile and no state carried over. Show **Verified fix** only when the full amended setup passes from step one. Required steps that fail, are skipped, or do not complete leave the fix unverified.
 
-**Selected stack:** Next.js and TypeScript on Vercel, E2B for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
+**Selected stack:** Next.js and TypeScript on Vercel, Vercel Sandbox for sandbox runs, Supabase for run and report data, and the OpenAI API. The planned application models are `gpt-6-luna` for classifying README steps and `gpt-6.2-sol` for explaining failures and fixes. Verify both model IDs and access with the deployment account before live integration.
 
 ## Current stage and next task
 
-Stage 2 **Design** closeout is on `stage/02-design`. Stage 2.7 made lifecycle agent lists optional, audited Markdown, and consolidated the model usage evidence. [Checklist](docs/stages/02.md#checklist), [usage summary](CODEX_EVIDENCE_PACK.md#stage-2-model-usage). The [design](docs/design.md) defines the pages, API, data and build order. It sets 30-second requests, 40-second writer leases, 10-minute attempts and 5-minute ordinary commands. Anonymous limits are 3 new runs per visitor per rolling hour and 30 site-wide per rolling 24 hours. V1 stores no raw IP addresses. [ADR 001](docs/adr/001-sandbox.md) records the 60-second readiness check, 30-day report retention and five permanent examples.
+Stage 2 **Design** was merged and tagged `v0.2-design`. Stage 3.1 added sample submission, playback, and reports on `stage/03-build`. Stage 3.2 adds the participant-approved marked README, responsive run comparison, and site navigation. Run `npm ci` and `npm run dev` to start the local prototype. [Stage 3 notes](docs/stages/03.md#stage-32-website-design).
 
-Codex completed item 12 and reported no findings on `62ce2f0`. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). Item 18 remains open until the maintainer merges and tags `v0.2-design`. Verify account access and test isolation, reconnect, and enforcement of the documented report retention policy during live integration. The clean run of MistClone's own README belongs to Stage 4.
+Stage 3.3 linked the `mistclone` Vercel Hobby project, created the `mistclone` Supabase Free project in Mumbai, and published the sample site. `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are in the ignored local environment file and in Vercel production as sensitive server variables. The public sample site uses fixtures. [Public sample site](https://mistclone.vercel.app), [Stage 3.3 notes](docs/stages/03.md#stage-33-vercel-and-supabase).
+
+Stage 3.4 selected Vercel Sandbox and lowered the site-wide limit to 15 checks per rolling day. Real Run 1, the redaction and evidence fixes, and the production rendering fix are live. Both demo reports show the expected outcomes. [Stage 3.4 notes](docs/stages/03.md#stage-34-real-run-1), [production checks](docs/stages/03.md#stage-34-production-rendering-fix), [passing demo](https://mistclone.vercel.app/reports/ad36ddd3-4f5f-484f-b870-6483f65b644a), [broken demo](https://mistclone.vercel.app/reports/f891c48a-0217-4ba2-b8e7-db0ca9ab96a8).
+
+Stage 3.5 implements OpenAI diagnosis, an exact README replacement or prerequisite insertion, fresh replay with the baseline image digest and settings, and a shareable report with model usage. Both local model probes passed. The updated broken demo and Supabase migration are published. Commit `b9fae27` is pushed and live with a sensitive production key. Both production demos completed after the quota reset. The broken demo earned Verified fix and completed checklist items 3–5. It used one Sol call costing $0.002144. The passing demo used no model. [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf), [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d). [Stage 3.5 notes](docs/stages/03.md#stage-35-readme-fix-and-second-run).
+
+Stage 3.6 updates the home page, persistent theme, and live and saved evidence timelines on `stage/03-build`. Stage 3.7 refines the home copy, entry form and color palette; its local preview is at [127.0.0.1:3110](http://127.0.0.1:3110). No push or deployment was done for Stage 3.7. [Stage 3.6 notes](docs/stages/03.md#stage-36-design-update), [follow-up](docs/stages/03.md#stage-36-plain-language-follow-up), [Stage 3.7 notes](docs/stages/03.md#stage-37-clearer-home-page-intro).
+
+Stage 3.8 shortens the home page below the hero and matches the participant-supplied external layout reference using MistClone components. The reference file is outside the repository. The two real reports lead the examples list, fixtures are marked as samples, support wording is aligned across the home and support page, and the new README badge and `npx mistclone` are marked “Not available yet.” The home menu links to its sections, and the old pages remain available. The preview is [127.0.0.1:3110](http://127.0.0.1:3110). No push or deployment was done for Stage 3.8. [Stage 3.8 notes](docs/stages/03.md#stage-38-shorter-home-page).
+
+The Stage 3.8 color follow-up restored only the global color tokens from commit `ff4831e`, keeping the shorter layout. The local preview and live site match in light and dark mode. Tests, lint and typecheck passed; no push or deployment was done. [Palette restoration notes](docs/stages/03.md#stage-38-live-palette-restoration).
+
+Stage 3.9 follows the participant’s reference for the split README and live log and the result’s fix, proof and totals. The local preview uses saved evidence. [Check preview](http://127.0.0.1:3110/runs/verified-setup), [result preview](http://127.0.0.1:3110/reports/verified-setup), [Stage 3.9 notes](docs/stages/03.md#stage-39-check-and-result-screens).
+
+The Stage 3.9 follow-up restores the shared home header on the check and result, polishes the terminal, and keeps verified reports focused on the cause and successful replay. [Follow-up notes](docs/stages/03.md#stage-39-screen-polish).
+
+Stage 3.10 removes leading blank lines from displayed logs. The home form links to a quota-free replay of the real broken demo, with its public report saved in the repository. The participant confirmed that palette commit `b295af1` used `gpt-6-luna` xhigh. [Stage 3.10 notes](docs/stages/03.md#stage-310-saved-replay-and-log-hydration).
+
+Stage 3.11 adds six named check stages with log jumps and summaries from saved evidence. The bundled broken demo is labeled “Replay of a real check,” and the log displays times in the visitor's time zone. [Stage 3.11 notes](docs/stages/03.md#stage-311-check-progress-and-local-time).
+
+Stage 3.12 turns those stages into a walkthrough. The evidence pane follows live progress until the visitor picks a step. Back, Next and arrow keys navigate the stages, and the log scrolls to the end when the run finishes. [Stage 3.12 notes](docs/stages/03.md#stage-312-check-walkthrough).
+
+The Stage 3.12 status-tag follow-up gives the selected step a yellow fill, completed and failed steps green and red labels, clearer muted waiting text, square corners and larger status words. The branch task is recorded in the [ledger](docs/evidence/ledger.md#stage-312-status-tags).
+
+Stage 3.13 adds three public demo repositories and permanently archives their live reports alongside the existing two real reports. `/examples` shows all five real reports before the five practice reports. The build-step case earned Verified fix, the server answered HTTP 200, and the code syntax error remained Unverified with no README diff. The five reports record $0.006652 total AI cost. [Stage 3.13 notes](docs/stages/03.md#stage-313-permanent-real-reports), [ledger](docs/evidence/ledger.md#stage-313-permanent-real-reports).
+
+Stage 3.14 makes the home page README preview replay its animation, pause on hover, highlight checked lines in yellow, and respect reduced-motion preferences. Passed, Failed and fixed line labels now use colored tags. Tests, lint, typecheck and whitespace checks passed; the branch push is recorded in the [ledger](docs/evidence/ledger.md#stage-314-home-readme-animation-and-status-tags). No deployment was made.
+
+Stage 3.15 restores blue underlined text links, fixes report action hover contrast, highlights the current home section in the yellow menu, and adds a GitHub menu button. The branch push and checks are recorded in the [ledger](docs/evidence/ledger.md#stage-315-links-button-contrast-and-navigation). No deployment was made.
+
+Stage 3.16 strengthens the light-mode home README labels and stamp, softens and shortens its replay, gives the five real examples clear cards above quieter practice reports, matches the home result tags, adds contextual Back links, and places “© 2026 Satish” beside GitHub in the footer. Both themes and a narrow layout were checked locally. [Stage 3.16 notes](docs/stages/03.md#stage-316-readme-examples-and-inner-page-navigation), [ledger](docs/evidence/ledger.md#stage-316-readme-examples-and-inner-page-navigation). No deployment was made.
+
+Stage 3.17 makes inner-page navigation go to Home or All examples, adds replay and real-check retry actions, and uses the archived missing-build report for “Try a broken README.” The result now explains the README, failure, edit and clean proof in plain language. [Stage 3.17 notes](docs/stages/03.md#stage-317-navigation-replay-and-report-story), [ledger](docs/evidence/ledger.md#stage-317-navigation-replay-and-report-story). No deployment was made.
+
+Stage 3.18 slows and adds visibility-aware controls to both home README animations. The report preview cycles through the README change, Fixed README and Verified fix stamp; reduced-motion users see still previews. [Stage 3.18 notes](docs/stages/03.md#stage-318-home-readme-replay-controls), [ledger](docs/evidence/ledger.md#stage-318-home-readme-replay-controls). No deployment was made.
+
+Stage 3.19 shows the saved source-code diagnosis and plain-language syntax error on the report and check screens, hides the report time when no duration is saved, and makes a click on the home README preview reveal the complete marked state. [Stage 3.19 notes](docs/stages/03.md#stage-319-report-diagnosis-and-readme-completion), [ledger](docs/evidence/ledger.md#stage-319-report-diagnosis-and-readme-completion). No deployment was made.
+
+Stage 3.20 makes saved diagnoses the check failure text, removes the demo-specific source error rule, lists all five real reports on the home page, and clarifies Linux and npm support. It tightens home spacing, aligns check and report widths with the menu, and improves the phone README tags. [Stage 3.20 notes](docs/stages/03.md#stage-320-saved-diagnosis-and-clearer-examples), [ledger](docs/evidence/ledger.md#stage-320-saved-diagnosis-and-clearer-examples). No deployment was made.
+
+Stage 3.21 hides failure banners on proven reports, keeps them available from Sandbox 1 and AI fix, uses short diagnosis-waiting copy, and limits phone README marks to symbols. It also records corrected reference authorship and archived token totals for Stages 3.7–3.12. [Stage 3.21 notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks). No deployment was made.
+
+Stage 3 closeout raises live Supabase admission to 5 checks per visitor per rolling hour and 30 site-wide per rolling day. The Build branch has the matching messages. The PR review surfaced four issues in setup selection, HTTP readiness and classification retries, all fixed and checked on the branch. The app release follows maintainer review. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [Stage 3 Build PR](https://github.com/satish191821/MistClone/pull/3).
+
+Stage 3.22 refines the home input and examples, adds the badge and terminal previews, footer and Back to top link, and moves square report retry buttons beside the verdict. Checked both themes and phone-width layouts using saved replays. [Stage 3.22 notes](docs/stages/03.md#stage-322-home-and-report-polish), [ledger](docs/evidence/ledger.md#stage-322-home-and-report-polish).
+
+The Stage 3.22 follow-up adds four report rows and an in-flow check outcome box. Home and Examples open a short saved replay with Skip to result, and inspection pauses playback. Shared report links and reduced-motion visits go straight to the result. [Stage notes](docs/stages/03.md#stage-322-replay-and-check-outcomes), [ledger](docs/evidence/ledger.md#stage-322-replay-and-check-outcomes).
+
+The Stage 3.22 footer and diagnosis follow-up brings back the saved cause under the report's error, gives unverified reports an explanation and a next step, and keeps the footer compact. [Stage notes](docs/stages/03.md#stage-322-minimal-footer-and-report-diagnoses), [ledger](docs/evidence/ledger.md#stage-322-minimal-footer-and-report-diagnoses).
+
+Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.
 
@@ -46,4 +96,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, and `CODEX_EVIDENCE_PACK.md` first. For Stage 2 closeout on `stage/02-design`, check the live PR and the remaining checklist items before moving to Build. Use `$mistclone-design` and update stage evidence and the evidence pack with the prompt, main model and effort, agent models and efforts, tools, work, and actual checks. Do not claim live hook capture has been verified. Use the helper for grouped small edits in Build.
+> Continue MistClone in `D:\MistClone` on `stage/03-build`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/design.md`. Use `$mistclone-build`. Start from the approved Stage 3.2 website design. Update the stage notes and evidence pack with the prompt, models and efforts, work, and actual checks.

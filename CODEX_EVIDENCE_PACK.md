@@ -20,6 +20,23 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Working Result and Engineering Craft | 15 | [Acceptance criteria](REQUIREMENTS.md#core-flow-and-acceptance-criteria). Application runs and release evidence are pending. |
 | Problem Worth Solving and Originality | 10 | [Problem, audience, and competitor comparison](docs/problem.md). |
 
+## Services and tools
+
+| Name | Purpose | First stage | Who set it up | Free or paid | What runs automatically |
+| --- | --- | --- | --- | --- | --- |
+| Codex and MistClone lifecycle skills | Build, review, and record task evidence | 1 Understand | Participant directed setup. Codex created the project skills and configured project roles. | Codex plan cost unknown. Project skills are free. | Codex records local tool and run metadata. Skills run when selected. |
+| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Design for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | No project GitHub Actions recorded. |
+| Codex Review on GitHub | Review MistClone pull requests | 2 Design | The participant enabled automatic reviews. | Codex plan cost unknown. | Codex automatically reviews pull requests. |
+| AgentTrace plugin and CLI | Capture local agent activity | 1 Understand | Codex installed it at the participant's request. The participant approved the hooks. | Free tool. | Hooks are configured. Live capture remains unverified. |
+| Context7 MCP and official documentation search | Verify service, CLI, and framework behavior | 2 Design | Codex configured Context7 at the participant's request. | Context7 plan unknown. Public documentation is free. | Fetches documentation when called. |
+| Addy Agent Skills | Provide the five allowed engineering workflows | 2 Design | Codex installed the plugin at the participant's request. | Free skills. | Runs when a skill is selected. |
+| PowerShell, Node.js, npm, and npx | Edit and inspect files, run project checks, invoke CLIs | 1 Understand for PowerShell. 3 Build for the Node.js project toolchain. | PowerShell was available. Codex set up the project scripts. | Free tools. | Vercel installs dependencies and runs the build during deployment. |
+| Built-in browser, Computer Use, and Chrome | Check layouts, run submissions, and handle sign-in | 3 Build | Codex used the browser tools. The participant handled provider sign-in. | Tool access cost unknown. Chrome is free. | Checks run when invoked. |
+| Vercel Hosting and Vercel CLI | Publish the app and serve server routes | 3.3 Build | Codex created and linked the project. The participant approved device sign-in. | Hobby, free within plan limits. | Vercel builds on deployment and serves requests. |
+| Supabase and Supabase CLI | Store runs and reports, apply migrations | 3.3 Build | The participant signed in and confirmed the plan. Codex created the project and applied the Stage 3.4 migrations. | Free plan. | Supabase Cron sweeps expired records every minute. |
+| Vercel Sandbox | Run public README setup in disposable sessions | 3.4 Build | The participant chose the provider. Codex proved the runner and integrated it. | Hobby, free within included usage. | Live run requests advance the setup and the session has a fixed expiry. |
+| OpenAI API | Classify unclear README setup and diagnose the first failure | 1 Understand for selection. 3.5 Build for integration and access probes. | The participant personally added $5 credit and approved two local access probes. | Paid by token usage. | One Luna call when step rules need classification and one Sol call after a qualifying baseline failure. The participant approved production configuration and live demo checks. |
+
 ## Lifecycle stages
 
 We use these eight stage names and will rename them if the official list differs.
@@ -27,8 +44,8 @@ We use these eight stage names and will rename them if the official list differs
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
-| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Closeout in progress |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | Planned |
+| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [PR open and review fixes checked](https://github.com/satish191821/MistClone/pull/3) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
@@ -139,7 +156,7 @@ Totals are summed from available local Codex usage records. These summaries cont
 
 - Updated the eight lifecycle skills to list agent options and start only the agents each task needs. Updated the contributor guide to allow Astra for major design work and route documentation reviews to the Luna documenter.
 - The participant switched the main chat to `gpt-6-luna` medium for speed during the documentation review. `gpt-6.2-sol` medium finished the repository audit and log reconciliation. The scribe (`gpt-6-luna` low) checked usage metadata. The reviewer (`gpt-6.3-astra` medium) identified three stale documentation claims, which were corrected.
-- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Codex completed item 12 with a review of `62ce2f0` and reported no findings. Item 18 remains open until the maintainer merges and tags. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
+- Audited 24 tracked Markdown files, checked local links and anchors and external page reachability, and reviewed the documentation diff. Codex completed item 12 with a review of `62ce2f0` and reported no findings. Stage 3.1 confirmed the maintainer merge and tag and checked item 18. [Review receipt](https://github.com/satish191821/MistClone/pull/2#issuecomment-8025889340). [Stage notes](docs/stages/02.md#close-stage-2), [task ledger](docs/evidence/ledger.md#close-stage-2).
 
 ### Stage 2 model usage
 
@@ -161,3 +178,236 @@ This closeout snapshot includes MistClone chats started after 01:00 IST on 24 De
 | scribe | `gpt-6-luna` | low | 5 | 2,174,483 |
 
 **Scribe before and after.** With copied parent chat history, the stage checklist closeout scribe used **1,016,339 tokens**. With no inherited chat history, the Stage 2 helper and docs scribe used **237,096 tokens**. Both used `gpt-6-luna` at low effort. The two ledger tasks were similar and differed in scope.
+
+### Stage 3.1 sample UI
+
+- **Participant request.** Start from the tagged Design merge. Set up Next.js, TypeScript, ESLint, and Vitest, implement the submission, live, and report screens with five saved examples, and preview the work locally before committing.
+- **Tools and decisions.** The main chat used `gpt-6.2-sol` medium for implementation and verification. A `gpt-6-luna` low helper wrote only the sample fixtures. Git confirmed the tag and branch base. Context7 supplied current Next.js and Vitest documentation. Valid repository links start sample playback, with the verified example as the default for links outside the fixture list. [Implementation and checks](docs/stages/03.md#stage-31-sample-ui), [task ledger](docs/evidence/ledger.md#stage-31-sample-ui).
+- **Browser checks.** The built-in browser tested local MistClone at `127.0.0.1:3000` on desktop and at 390 px. It checked URL validation and submission, playback and cancellation, the exact diff, and verdicts for all five examples. [Stage notes](docs/stages/03.md#stage-31-sample-ui).
+
+### Stage 3.2 website design
+
+- **Participant request.** On `stage/03-build`, turn the sample UI into a distinct website built around an examiner-marked README. Animate the home sheet once, put the exact edit between both runs, add navigation and honest coverage limits, and wait for approval before committing.
+- **Implementation and checks.** The main chat used `gpt-6.2-sol` medium for implementation and verification. The UI Finish-Gate Reviewer ran once with `gpt-6.2-sol` medium. The review led to traceable command line annotations, vertically rendered diff rows, and clearer sample fallback copy. The 31 tests, lint, typecheck, and build passed. [Stage notes](docs/stages/03.md#stage-32-website-design).
+- **Browser and Computer Use.** The built-in browser timed out on local port 3000 and verified the responsive layouts, navigation, sample flow, and final refinements on port 3012. The main chat also used Computer Use in the participant's Google Chrome window to troubleshoot the local preview and inspect the desktop and 390 px layouts. The reviewer attempted headless Chrome with a temporary profile for an isolated visual check. Its local connection and DevTools endpoint were unavailable, so the review findings came from source. [Browser results](docs/stages/03.md#stage-32-website-design), [task ledger](docs/evidence/ledger.md#stage-32-website-design).
+
+### Stage 3.3 Vercel and Supabase
+
+- **Participant request.** On `stage/03-build`, use `mistclone-build` and `npx` to configure free Vercel and Supabase projects named `mistclone`, store the Supabase server credentials privately, and publish the sample site. The participant handles sign-in in Chrome and requested approval before committing.
+- **Tools and decisions.** The local Codex log identifies the main chat as `gpt-6.2-sol` medium and recorded 8,677,804 cumulative tokens at the final evidence check. Context7 and the official provider docs supplied current CLI, authentication, and region guidance. The main chat used PowerShell and Git for the setup and checks. No subagents were used.
+- **Authentication and provisioning.** The participant approved Vercel device login, signed in to Supabase from their terminal after the Codex CLI attempt was blocked, and confirmed the organization's Free plan. Codex created and linked the Hobby Vercel project, created the Free Supabase project in Mumbai, and verified both sensitive production variables by name and type. A read-only authenticated Supabase API check returned HTTP 200.
+- **Publication and checks.** Vercel built the sample application from the tracked source archive. The production home page and one saved report returned HTTP 200 without sign-in. Git confirmed the private local configuration and CLI metadata are ignored. All 31 tests, lint, typecheck, and the local production build passed. [Public sample site](https://mistclone.vercel.app), [stage notes](docs/stages/03.md#stage-33-vercel-and-supabase), [task ledger](docs/evidence/ledger.md#stage-33-vercel-and-supabase).
+
+### Stage 3.4 sandbox decision
+
+- **Participant request.** On `stage/03-build`, record the switch to Vercel Sandbox, lower the site-wide limit to 15 checks per day, keep E2B as decision history, and commit the docs before proving the runner. Real Run 1 follows the proof.
+- **Tools and decisions.** The local Codex log identifies `gpt-6.2-sol` medium. Used `mistclone-build`, Context7 and official provider documentation to review the firewall, detached commands and session limits. Used Git to check the documentation diff. Live qualification is a separate step. [Stage notes](docs/stages/03.md#stage-34-sandbox-decision), [task ledger](docs/evidence/ledger.md#stage-34-sandbox-decision).
+
+### Stage 3.4 real Run 1
+
+- **Participant request.** Prove the Vercel runner before app code. Implement the pinned baseline only with live output and first-failure stopping. Use server-only Supabase storage, keep policy blocks and timeouts distinct from README failures, publish two fixtures after approval, and have an Astra reviewer check isolation and credentials without inheriting chat history.
+- **Tools and decisions.** The main chat used `mistclone-build`, Context7, official provider docs, CLI tools, Git, and local Codex log metadata. The log identifies `gpt-6.2-sol` medium and recorded 11,361,696 cumulative tokens at the original evidence check. Three general agents used `gpt-6.2-sol` medium for GitHub intake, persistence, and live UI. A fourth general agent used `gpt-6.3-astra` medium for the security review. All four started without inherited chat history. [Task ledger](docs/evidence/ledger.md#stage-34-real-run-1).
+- **Checks.** Vercel ran a locked npm install, blocked a second hostname and recovered a detached command. The built-in browser `mcp__cua_repl.js` verified local MistClone on port 3014. It observed the initial incomplete preparation, then both successful end-to-end demonstrations after the policy correction. The passing README ran both commands. The broken README report showed the missing script and its later unrun step. The manual Supabase permission query, fake-only tests, lint, typecheck and production build verified the slice. [Stage notes](docs/stages/03.md#stage-34-real-run-1).
+
+### Stage 3.4 Run 1 fixes and tool records
+
+- **Participant request.** Restore the unchecked checklist item, correct the agent records, fix long-line secret redaction, expand tool evidence, and put both demos on the live site after commit approval. The participant first sent the request in the original Stage 3.4 chat on `gpt-6.2-sol` high. That attempt stopped at the usage limit.
+- **Tools and result.** Used `mistclone-build` with `gpt-6.2-sol` medium and no subagents. PowerShell and local Codex logs confirmed the four prior general-agent launches. Git verified the branch and recovered the original checklist text. Node.js and npm verified the redaction fix and application. The participant confirmed the OpenAI API credit purchase. [Stage notes](docs/stages/03.md#stage-34-run-1-fixes-and-tool-records), [task ledger](docs/evidence/ledger.md#stage-34-run-1-fixes-and-tool-records).
+- **Checks.** One local 65,524-byte line took 1,360 ms before the redaction fix and 2.1 ms after. All 86 tests, lint, typecheck, production build, and Git whitespace checks passed. The participant approved the commit, push, production deployment, and two live demo submissions.
+
+### Stage 3.4 production rendering fix
+
+- Git pushed the approved fixes. Context7 supplied the deployment command reference, the Vercel MCP confirmed the existing project, and the Vercel CLI built and aliased the production site. The built-in browser `mcp__cua_repl.js` discovered a production rendering error after submitting the passing demo.
+- The follow-up used `gpt-6.2-sol` medium without subagents. Context7 supplied the Next.js rendering options. Both dynamic page families now render on request. [Stage notes](docs/stages/03.md#stage-34-production-rendering-fix), [task ledger](docs/evidence/ledger.md#stage-34-production-rendering-fix).
+- All 87 tests, lint, typecheck, production build and Git whitespace checks passed. A local production server returned 200 for the saved examples and 404 for unknown run and report URLs. On production, the passing demo completed both steps. The broken demo passed install, reproduced the missing script and left its last step unrun. The browser retry had hit the hourly quota, so the broken demo completed through the public API from a disposable Vercel smoke-test client. [Passing demo report](https://mistclone.vercel.app/reports/ad36ddd3-4f5f-484f-b870-6483f65b644a), [broken demo report](https://mistclone.vercel.app/reports/f891c48a-0217-4ba2-b8e7-db0ca9ab96a8).
+
+### Stage 3.5 README fix and second run
+
+- **Participant request.** Diagnose the first failure once, propose an exact README-only edit, and replay from step one in a new sandbox with the same pinned commit and runtime. Report the cause, certainty, diff, both runs, and measured model usage. The participant approved one added prerequisite when its script is present in the pinned manifest, while retaining every original required step.
+- The broken demo and hosted schema were updated with approval. The code and PostgreSQL checks accepted an exact replacement and one added prerequisite, and rejected removed or skipped steps. The participant approved the production key, deployment and Stage 3.5 demo submissions. The live broken demo verified the fix and completed checklist items 3–5. [Stage notes](docs/stages/03.md#stage-35-readme-fix-and-second-run), [ledger](docs/evidence/ledger.md#stage-35-readme-fix-and-second-run).
+
+| Codex role | Model | Effort | Tokens recorded |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | Medium at intake, then high | 10,241,640 |
+| General agent named builder | `gpt-6.2-sol` | High | 2,439,894 |
+| General agent named reviewer | `gpt-6.3-astra` | Medium | 1,081,043 |
+| Automatic approval review | `codex-auto-review` | Low | 287,984 |
+
+These are cumulative snapshots from local Codex logs before the evidence update. They include cached input and exclude the application API usage below.
+
+### Stage 3.5 OpenAI usage and cost
+
+Probe token counts came from the Responses API. Production token counts came from MistClone's saved reports. USD amounts use standard rates for the recorded token usage. The account invoice was outside the scope of the check. [GPT-6 Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6.2 Sol rates](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+
+| Check | Model | Calls | Input tokens | Cached input | Cache writes | Output tokens | Cost (USD) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local access probe | `gpt-6-luna` | 1 | 17 | 0 | 0 | 5 | $0.0000042 |
+| Local access probe | `gpt-6.2-sol` | 1 | 17 | 0 | 0 | 5 | $0.0000840 |
+| Probe total | | 2 | 34 | 0 | 0 | 10 | $0.0000882 |
+| Initial passing demo submission, blocked by hourly limit | None | 0 | 0 | 0 | 0 | 0 | $0.00 |
+| [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf) | `gpt-6.2-sol` | 1 | 632 | 0 | 0 | 88 | $0.002144 |
+| [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d) | None | 0 | 0 | 0 | 0 | 0 | $0.00 |
+| **Total, all Stage 3.5 calls** | | **3** | **666** | **0** | **0** | **98** | **$0.0022322** |
+
+### Stage 3.5 production rollout
+
+- The participant approved the commit, push, sensitive Vercel key, production deployment and demo checks. The corrected agent record identifies the two prior general agents by launch name. The main chat used `gpt-6.2-sol` high and no further subagents. The available Codex log snapshot reached 20,537,760 cumulative tokens for the main chat, including the build turn.
+- Git pushed the approved build commit. The Vercel CLI received the approved key via Node's standard-input pipe, stored it as a sensitive Production variable, built an archive of the committed app files and aliased the Ready deployment. The built-in browser submitted the passing demo. The site reported the hourly visitor limit and supplied a retry time of 11:52 a.m. local time on 30 December 2026. The submission was rejected before any OpenAI call. After the reset, the browser ran the broken demo first, then the passing demo. The broken report showed Verified fix and matched commit and runtime across both runs. The passing report showed Passed with zero model calls. Codex checked both public report payloads for exact usage and cost, then checked off items 3–5. [Broken demo report](https://mistclone.vercel.app/reports/0456c325-e17f-4fa5-b89f-b5f13827afcf), [Passing demo report](https://mistclone.vercel.app/reports/8b53d631-4bb6-4e91-81bb-1b76b7966b2d). [Commit](https://github.com/satish191821/MistClone/commit/b9fae27), [stage notes](docs/stages/03.md#stage-35-production-rollout).
+
+### Stage 3.6 design update
+
+- The participant requested a home-first redesign with dark mode and a shared timeline grounded in saved evidence. They reviewed the initial screenshots, requested a roomier home layout and refined the README switch, copy behavior and GitHub link. The production preview was built locally and left open in the built-in browser. [Design](docs/design.md#pages), [stage checks](docs/stages/03.md#stage-36-design-update), [ledger](docs/evidence/ledger.md#stage-36-design-update).
+- The configured builder and reviewer agent types started without inherited chat context. The builder implemented the UI and tests. The reviewer found the last-line diff rendering issue, which the builder fixed. PowerShell read local Codex log metadata for the models, efforts and cumulative token snapshots below. These are Codex tokens, including cached input. The local preview incurred no application model calls.
+
+| Codex role | Model | Effort | Tokens recorded |
+| --- | --- | --- | ---: |
+| Main chat | `gpt-6.2-sol` | medium | 11,651,589 |
+| Builder | `gpt-6.2-sol` | medium | 6,186,238 |
+| Reviewer | `gpt-6.3-astra` | medium | 256,099 |
+
+### Stage 3.6 plain-language follow-up
+
+- The participant approved the design commit and branch push and asked Codex to leave deployment paused. The commit records configured builder Tesla and reviewer Faraday by their logged roles and model settings. The follow-up makes the setup outcome and next steps easier to find and puts detailed evidence behind disclosures. [Design commit](https://github.com/satish191821/MistClone/commit/7a46fed), [follow-up checks](docs/stages/03.md#stage-36-plain-language-follow-up), [ledger](docs/evidence/ledger.md#stage-36-plain-language-follow-up).
+- Builders Heisenberg and Avicenna used `gpt-6.2-sol` at medium effort for report and timeline implementation. Reviewer Hooke used `gpt-6.3-astra` at medium effort and found three ways the UI could overstate saved evidence or hide a distinct reason for failure. The fixes share one display guard and keep the recorded reason. The main chat used `gpt-6.2-sol` at medium effort according to Codex log metadata.
+
+| Codex role | Model | Effort | Cumulative tokens in the log snapshot |
+| --- | --- | --- | ---: |
+| Main chat, including the earlier design task | `gpt-6.2-sol` | medium | 33,057,132 |
+| Builder Heisenberg | `gpt-6.2-sol` | medium | 3,649,929 |
+| Builder Avicenna | `gpt-6.2-sol` | medium | 5,458,022 |
+| Reviewer Hooke | `gpt-6.3-astra` | medium | 160,279 |
+
+### Stage 3.7 clearer home page intro
+
+- **Participant request.** Refine only the listed home-page copy, form, colors and responsive URL layout; preserve the heading, fonts, animated README preview and current links. Update tests and evidence, inspect light, dark and phone layouts, commit with the requested message, and leave one local preview open without pushing or deploying.
+- **Model and tools.** The main chat used `gpt-6-luna` at medium effort, suited to the focused text, color and interface edits. Read the `mistclone-build` skill. PowerShell and Git inspected the branch, source and diff. npm/Vitest, ESLint and TypeScript performed the requested checks. The built-in browser inspected light mode, dark mode and a 390 px viewport. No subagents, service calls or deployments were used. Next.js automatically loaded the existing local `.env.local` on preview startup; no environment values were read or changed.
+- **Usage metadata.** Archived Codex thread snapshot: 4,809,294 tokens (4,785,475 input, 4,661,211 cached input, 23,819 output, including 11,283 reasoning output).
+- **Result and checks.** Updated hero copy with blue/red/green emphasis, the “Check README” button, support note, `https://github.com/owner/repo` placeholder, page/card colors and mobile input stacking. The hero spans now apply their semantic color variable. Added regression assertions in `tests/home-theme.test.ts`. All 213 tests passed again after the color and placeholder correction; lint, typecheck and `git diff --check` passed. Browser computed styles confirmed all three light and dark colors. The viewport override was reset.
+- **Preview cleanup.** A targeted listener query identified ports 3108 and 3109 as old MistClone `next start` previews. Both processes were stopped and both ports verified clear. The one final local preview is `http://127.0.0.1:3110`; no push or deployment was performed. [Stage notes](docs/stages/03.md#stage-37-clearer-home-page-intro), [task ledger](docs/evidence/ledger.md#stage-37-clearer-home-page-intro).
+
+### Stage 3.8 shorter home page
+
+- **Participant request.** Continue the home-page task with the participant’s supplied layout reference. Match the reference’s home section order, spacing, text and light/dark colors with MistClone components. Keep the hero, animated README box, font families, forms and working links; put both real reports first and label every fixture as a sample; do not add “Try a broken README.” Compare the reference and local preview in light, dark and phone layouts, run tests, lint and typecheck once, update evidence, commit as `build: shorter home page`, and leave the preview open without pushing or deploying.
+- **Reference authorship and access.** The participant supplied `D:/codex-ecc/mistclone-reference.html`, which had been made outside Codex. The participant did not make it. The file was not added to the repository. The in-app browser blocked the initial `file://` navigation. The participant served the reference at `http://127.0.0.1:3120/`; Codex inspected that home page in the built-in browser. Codex wrote the implementation with MistClone components and did not copy the reference’s code.
+- **Model and tools.** Archived `turn_context` entries record `gpt-6-luna` high for the first turn and xhigh for later turns. No subagents were used. Thread snapshot: 27,368,646 tokens (27,266,130 input, 26,880,799 cached input, 102,516 output, including 68,016 reasoning output). Read `mistclone-build`. PowerShell and Git checked the branch, current changes and diffs. npm ran Vitest, ESLint and TypeScript. The built-in browser compared the supplied reference and local page in light and dark themes and at 390 px. A local listener check found the existing preview on port 3110. An attempted `npm run dev -- --port 3112` reported that the 3110 server was already running and exited; Next.js automatically loaded the existing `.env.local`, whose values were not inspected or changed. No service APIs were called.
+- **Result and checks.** Replaced repeated lower-page copy with the five reference sections, changed the workflow to four concise rows, compacted the shareable report preview and kept its Change/Fixed README switch and copy control, put the two live reports first and marked the fixture reports Sample, matched the support page scope, and added the two not-yet-available feature callouts. The menu links to all five home sections; existing route pages remain in place. Did not add “Try a broken README.” The hero, `MarkedReadme` animation, font families and submission form behavior remain. `npm test` passed 217 tests across 12 files; lint, typecheck and `git diff --check` passed. Browser review covered light, dark and phone layouts. The temporary viewport override was reset.
+- **Preview.** Left the existing local preview open at `http://127.0.0.1:3110`. No push or deployment. [Stage notes](docs/stages/03.md#stage-38-shorter-home-page), [task ledger](docs/evidence/ledger.md#stage-38-shorter-home-page).
+
+### Stage 3.8 live palette restoration
+
+- **Participant request.** Restore only the colors from commit `ff4831e` in `globals.css`, keep the current layout, compare the local page against the live site in dark and light mode, then commit without pushing.
+- **Model and tools.** The participant later confirmed `gpt-6-luna` xhigh for palette commit `b295af1`. The original commit trailer still records `unknown unknown`. Read `mistclone-build`. Used PowerShell and Git for source and diff checks, npm/Vitest, ESLint and TypeScript for project checks, and the built-in browser for the local/live theme comparison. No subagents or service API calls.
+- **Result and checks.** Replaced only the global color token values from `ff4831e`. The light background, sheet and ink matched between local and live at `rgb(238, 240, 242)`, `rgb(252, 252, 250)` and `rgb(23, 25, 28)`. Dark values matched at `rgb(25, 28, 32)`, `rgb(34, 38, 43)` and `rgb(241, 242, 243)`. `npm test` passed 217 tests; lint, typecheck and `git diff --check` passed. Local preview remains at `http://127.0.0.1:3110`. No push or deployment. [Stage notes](docs/stages/03.md#stage-38-live-palette-restoration), [task ledger](docs/evidence/ledger.md#stage-38-live-palette-restoration).
+
+### Stage 3.9 check and result screens
+
+- The participant asked to follow their local reference for the check and result screens while retaining MistClone’s palette and home page. The check now pairs README lines with a live log. The result shows the verified edit, both attempts, time and cost, and disclosures for full output and technical evidence.
+- The main chat used `gpt-6.2-sol` medium, the configured builder updated regression tests on `gpt-6.2-sol` medium, and the configured reviewer checked the UI and evidence on `gpt-6.3-astra` medium. Local Codex logs confirm each selection.
+- Compared both screens with the reference in the built-in browser and checked replay controls, result disclosures, both themes and the phone layout. All 222 tests, lint, typecheck and whitespace checks passed. Preview runs locally from saved evidence. [Stage notes and tool records](docs/stages/03.md#stage-39-check-and-result-screens), [task ledger](docs/evidence/ledger.md#stage-39-check-and-result-screens).
+
+### Stage 3.9 screen polish
+
+- The participant requested softer terminal styling, a shorter verified result explanation, the home header across pages, and a proof heading that stays on one line. They authorized a branch push and held deployment.
+- The main chat used `gpt-6.2-sol` medium directly. Archived task snapshot: 1,952,925 cumulative tokens, including cached input. All 224 tests, lint, typecheck and whitespace checks passed. The built-in browser checked the saved replay, result summary and shared menu. [Stage notes](docs/stages/03.md#stage-39-screen-polish), [task ledger](docs/evidence/ledger.md#stage-39-screen-polish).
+
+### Stage 3.10 saved replay and log hydration
+
+- The participant requested a result hydration fix, the blue “Try a broken README” home link to a quota-free replay of a real check, and corrected model attribution for `b295af1`. The public snapshot now ships with the app and the result keeps the original share URL.
+- The main chat used `gpt-6.2-sol` medium without subagents. Archived task snapshot: 2,160,276 cumulative tokens; the latest thread snapshot was 2,787,883 (2,777,741 input, 2,677,186 cached input, 10,142 output, including 514 reasoning output). The built-in browser followed the replay to the result and found zero console errors after a direct reload. All 225 tests, lint, typecheck and whitespace checks passed. The participant authorized a branch push and held deployment. [Stage notes and tool results](docs/stages/03.md#stage-310-saved-replay-and-log-hydration), [task ledger](docs/evidence/ledger.md#stage-310-saved-replay-and-log-hydration).
+
+### Stage 3.11 check progress and local time
+
+- The participant requested named check stages with log jumps, a vertical mobile layout, short summaries backed by evidence, a real replay label and local time. They specified `gpt-6.2-sol` medium and direct work without subagents, and authorized a branch push with deployment held.
+- The check now shows when the repo has been pinned, when README and sandbox work is underway, and the result of each stage. Saved details include the actual pin, recognized network policy, recorded model usage and estimated cost. Archived task snapshot: 3,896,477 tokens; the turn later ended at 5,063,159. Codex used `mistclone-build`, PowerShell, patch editing, the Computer Use skill and the built-in browser. Browser validation used the existing real-check snapshot on an isolated local preview. npm/Vitest passed 230 tests, and ESLint, TypeScript and Git whitespace checks passed. Git covers the scoped commit and branch push. [Stage notes and tool results](docs/stages/03.md#stage-311-check-progress-and-local-time), [task ledger](docs/evidence/ledger.md#stage-311-check-progress-and-local-time).
+
+### Stage 3.12 check walkthrough
+
+- The participant asked for step-by-step navigation that follows live progress until a manual selection, with recorded evidence for each stage, a shorter failure banner and the last log line visible at completion. They requested no agents, a branch push and no deployment.
+- Codex used `gpt-6.2-sol` medium, `mistclone-build`, PowerShell, patch editing and the built-in browser. Archived task snapshot: 9,205,583 tokens; the task turn ended at 7,949,953. The saved real check verified the stage controls, timed sandbox rows, diagnosis, exact edit and usage, mobile fit and final log behavior. npm/Vitest passed 232 tests and ESLint, TypeScript and Git whitespace checks passed. [Stage notes and tool results](docs/stages/03.md#stage-312-check-walkthrough), [task ledger](docs/evidence/ledger.md#stage-312-check-walkthrough).
+
+### Stage 3.12 status tags
+
+- The participant requested a yellow selected step, green completed tag, red failed tag, muted waiting text, square corners and larger status words in light and dark themes. They specified `gpt-6-luna` high, no agents, a branch push and no deployment.
+- Used `mistclone-build`, PowerShell, Git and `apply_patch`; npm/Vitest, ESLint, TypeScript and Git whitespace checks verified the change. Reused the global home-page tone tokens and added a muted waiting tone. Archived Codex snapshot: 1,200,711 tokens (1,192,350 input, 1,121,576 cached input, 8,361 output, including 3,468 reasoning output). No browser or service API was used; no deployment occurred. [Stage notes](docs/stages/03.md#stage-312-status-tags), [task ledger](docs/evidence/ledger.md#stage-312-status-tags).
+
+### Stage 3.13 permanent real reports
+
+- The participant asked for three public demo repositories covering a missing build prerequisite, a responding server and a source bug that a README edit cannot fix. They asked for preflight before exactly three live checks, permanent snapshots for all five real reports, AI costs in notes, project tests, a branch push and no deployment. They selected `gpt-6-luna` high and no agents.
+- Created and pushed [missing-build](https://github.com/satish191821/mistclone-demo-missing-build), [server-ready](https://github.com/satish191821/mistclone-demo-server-ready) and [code-bug](https://github.com/satish191821/mistclone-demo-code-bug). `npm` regenerated all three lockfiles. Every source file was checked before the initial commit; the public commits contain no PowerShell error text. Disposable Vercel Sandboxes preflighted each README. The first setup failed at `npm test` until `npm run build` was added; a separate clean sandbox then passed all steps. The server returned HTTP 200. The code bug failed on an extra `}` in `src/index.js`.
+- Spent one live check on each repo: [Verified fix, $0.002516](https://mistclone.vercel.app/reports/a0d1cb45-20ef-47f5-bf10-71739addcdc5), [Passed, $0](https://mistclone.vercel.app/reports/b1745b8a-24b0-48a2-8341-c45391645829), and [Unverified, $0.001992](https://mistclone.vercel.app/reports/2f45f21a-5305-4e2f-961f-121c7102adfc). The unverified diagnosis says the source needs fixing and provides no README diff. Archived those reports and the existing passing report as JSON; the earlier broken-README report is already bundled. All five real snapshots are permanent. Their recorded AI costs sum to $0.006652.
+- Updated the report page and JSON API to serve archived reports from the repo, and the examples page to list five real reports before five practice reports. Used `mistclone-build`, GitHub browser, Git, Vercel Sandbox and live-site tools, PowerShell, `apply_patch`, Vitest, ESLint and TypeScript. GitHub MCP writes returned 403; network-enabled Git push succeeded. The first sandbox archive extraction was rejected before writing; retry after creating its directory succeeded. An early local test found an escaped newline in archived JSON, and lint caught the intentionally broken demo sources; both were corrected with a fixture lint exclusion. No deployment. Codex token totals are unavailable. [Stage notes](docs/stages/03.md#stage-313-permanent-real-reports), [task ledger](docs/evidence/ledger.md#stage-313-permanent-real-reports).
+
+### Stage 3.14 home README animation and status tags
+
+- The participant asked for a slower repeating animation on the home README preview, hover pause, yellow line highlights, reduced-motion support, and readable Passed, Failed and fixed tags. They specified `gpt-6-luna` high, no agents, a branch push and no deployment.
+- Updated `marked-readme.tsx` and `globals.css`; `page.tsx` required no change. The preview restarts every 9.75 seconds, around six seconds after the stamp, pauses over the figure, and uses the existing green, red and yellow theme tokens. No stage checklist item changed.
+- Read `mistclone-build`; used PowerShell, `apply_patch`, Git, npm/Vitest, ESLint and TypeScript. No browser or service tools, agents or deployment. The first test run found a markup class assertion; preserving `.sheet-revision` resolved it. Final checks passed: 236 tests in 13 files, lint, typecheck and whitespace.
+- Local Codex log metadata records `gpt-6-luna` high and 1,108,278 cumulative thread tokens at the captured snapshot: 1,098,524 input, 1,026,482 cached input, and 9,754 output. [Stage notes](docs/stages/03.md#stage-314-home-readme-animation-and-status-tags), [task ledger](docs/evidence/ledger.md#stage-314-home-readme-animation-and-status-tags).
+
+### Stage 3.15 links, button contrast and navigation
+
+- The participant requested readable text links, report button hover contrast, yellow active and hover navigation, and a GitHub icon button on desktop and phones. No agents or deployment were requested.
+- Local Codex settings confirm `gpt-6-sol` medium. The log snapshot records 1,045,271 cumulative tokens: 1,038,699 input, 903,601 cached input and 6,572 output. Read `mistclone-build`; used PowerShell, patch editing, Git, npm/Vitest, ESLint and TypeScript. No service, browser or computer control tools were used.
+- The global theme blue now marks text links, report secondary buttons retain contrast on hover, and the menu tracks the current home hash. All 236 tests, lint, typecheck and whitespace checks passed. The Stage 3 checklist is unchanged. [Stage notes](docs/stages/03.md#stage-315-links-button-contrast-and-navigation), [task ledger](docs/evidence/ledger.md#stage-315-links-button-contrast-and-navigation).
+
+### Stage 3.16 README, examples and inner-page navigation
+
+- The participant requested stronger light-mode README labels and green stamp, a roughly three-second pause before the softer replay, five clear real-report cards, quieter practice reports, matching home tags, an inner-page Back link and footer credit. They requested no agents, dark and light checks, a branch push and no deployment.
+- Local Codex log metadata identifies `gpt-6-sol` medium. Snapshot at 2026-12-30 20:40 UTC: 5,736,865 cumulative tokens (5,718,520 input, 5,589,196 cached input, 18,345 output, including 5,114 reasoning output). Used `mistclone-build`, PowerShell, patch editing, Git, npm/Vitest, ESLint, TypeScript, Next.js build and the built-in browser. No agents or service API calls. Next automatically loaded the ignored local environment file during preview and build; no values were inspected or changed. A stale development lock blocked `next dev`, so a production build and local `next start` served the browser.
+- The README restarts after seven seconds, the example index has five real cards above quieter practice rows, home examples share verdict tags, and inner pages have a contextual Back link and footer credit. The browser checked both themes, a narrow layout, Back from report to examples, direct-page home fallback and zero console errors. Tests, lint, typecheck, build and Git whitespace passed. No stage checklist item changed and no deployment occurred. [Stage notes](docs/stages/03.md#stage-316-readme-examples-and-inner-page-navigation), [task ledger](docs/evidence/ledger.md#stage-316-readme-examples-and-inner-page-navigation).
+
+### Stage 3.17 navigation, replay and report story
+
+- The participant requested one-level navigation, clear step labels, Play again and Run again, a prefilled repository URL for real retries, and a plain-language result using the archived missing-build report for the home replay. They requested no agents, a branch push and no deployment.
+- The local Codex log records `gpt-6-sol` medium and 2,250,404 cumulative thread tokens at the documentation snapshot (2,238,910 input, 2,145,067 cached input, 11,494 output, including 2,675 reasoning output). Used `mistclone-build`, PowerShell, Git, `apply_patch`, Context7 for Next.js search parameters, npm/Vitest, ESLint, TypeScript, Next.js build and Codex log metadata. No agents, browser, service API or deployment tools. The build loaded ignored `.env.local` automatically; its values were not read or changed.
+- The check and result navigation, retry paths, real missing-build replay and four-part report story are covered by automated tests. The Stage 3 checklist is unchanged. [Stage notes](docs/stages/03.md#stage-317-navigation-replay-and-report-story), [ledger](docs/evidence/ledger.md#stage-317-navigation-replay-and-report-story).
+
+### Stage 3.18 home README replay controls
+
+- The participant requested slower hero replay, a separate looping report preview, viewport and hover pause, click to hold, reduced-motion support, light and dark review, full checks, a branch push and no deployment. No agents.
+- Local Codex JSONL metadata confirms `gpt-6-luna` high and 3,637,928 cumulative tokens at the snapshot (3,625,236 input, 3,504,662 cached input, 12,692 output, including 5,872 reasoning output). Used `mistclone-build`, PowerShell, `apply_patch`, Git, npm/Vitest, ESLint, TypeScript, local Codex JSONL metadata and the built-in browser. The initial port 3113 was occupied by the existing Next dev server on 3110; visual checks used 3110. Next loaded ignored `.env.local` automatically; no values were read or changed. No service API or deployment tools were used.
+- Scaled the hero README animations by 1.5× with a 1.5 second post-stamp pause. The shareable report preview loops the old and new README lines, Fixed README selection and Verified fix stamp. Both previews pause offscreen and on hover, stop on click and remain still for reduced motion. The check timeline remains manual. Final `npm test` passed 246 tests in 14 files; lint and typecheck passed. The branch push is recorded in [stage notes](docs/stages/03.md#stage-318-home-readme-replay-controls) and the [task ledger](docs/evidence/ledger.md#stage-318-home-readme-replay-controls).
+
+### Stage 3.19 report diagnosis and README completion
+
+- The participant requested the saved explanation and exact source syntax error for the archived code-bug report, plain-language check failure text, removal of generic “fix the problem before trying again” advice, hiding absent time data, and click-to-finish behavior on the home README preview. They requested tests, one final full check pass, a commit and branch push, no deployment and no agents.
+- Local Codex JSONL metadata confirms `gpt-6-luna`. No reasoning-effort field is recorded; effort is unknown. Precommit snapshot: 2,756,997 tokens (2,742,609 input, 2,632,352 cached input, 14,388 output, including 4,978 reasoning output). No agents. Read `mistclone-build`; used PowerShell, `apply_patch`, Git, npm/Vitest, ESLint, TypeScript and local Codex JSONL metadata. No browser, service APIs or deployment.
+- The report displays the saved diagnosis that `src/index.js` has a syntax error at line 6, recommends fixing code, and omits the missing Time row. The check page turns the recorded extra closing brace into a short explanation. Clicking the home marked README now stops on the complete state with all marks and the stamp. [Stage notes](docs/stages/03.md#stage-319-report-diagnosis-and-readme-completion), [ledger](docs/evidence/ledger.md#stage-319-report-diagnosis-and-readme-completion).
+- Final `npm test` passed 249 tests across 14 files; lint, typecheck and `git diff --check` passed. The first full pass found an overbroad code-fix recommendation for an uncertain diagnosis; the copy now remains cautious for uncertain causes. No deployment.
+
+### Stage 3.20 saved diagnosis and clearer examples
+
+- The participant asked to remove the demo-specific source error special case and show each saved diagnosis in the check failure box, with the step message as fallback. They also asked to test missing-build report `a0d1cb45`, simplify support wording, list all five real reports on Home, tighten section spacing, align check/report widths with the menu and improve mobile README tags. They requested no agents, one standalone commit, one final full check pass, a branch push and no deployment.
+- Local Codex JSONL `turn_context` records `gpt-6-luna` high. The model and effort fit a focused UI and display behavior change with fixture coverage. No agents. Read `mistclone-build`; used PowerShell, `apply_patch`, Git, npm/Vitest, ESLint, TypeScript and local Codex JSONL metadata. No browser, service APIs or deployment.
+- Saved diagnoses now feed both red failure displays. The special case was removed and tests cover code-bug and missing-build reports plus the no-diagnosis fallback. Home examples list the five real reports without samples. Support text explains Linux commands in plain language. Layout and phone tag rules were adjusted.
+- The precommit Codex snapshot was 3,726,857 tokens: 3,705,162 input, 3,577,626 cached input, 21,695 output, including 7,229 reasoning output. `npm test` passed 252 tests across 14 files; lint, typecheck and `git diff --check` passed. The first test run caught three stale or incomplete assertions and that a verified replay hid its diagnosis banner; those were corrected before the passing full check. [Stage notes](docs/stages/03.md#stage-320-saved-diagnosis-and-clearer-examples), [task ledger](docs/evidence/ledger.md#stage-320-saved-diagnosis-and-clearer-examples).
+
+### Stage 3.21 verified banner and mobile README marks
+
+- The participant requested hiding the diagnosis banner on proven reports except in Sandbox 1 or AI fix, short waiting copy during diagnosis, symbol-only marks on phone, corrected Stage 3.8 reference authorship, archived token totals for Stages 3.7–3.12, and a 31 December date for the Stage 3.12 status-tags row. They specified no agents, one full check pass, a `build:` commit, branch push and no deployment.
+- Updated `CheckWorkspace`, `failureReason`, AI-fix evidence and the mobile marked-README CSS. Regression coverage checks verified-report suppression, diagnosis waiting copy and the saved failure explanations. Updated the historical model, reference and token notes from archived Codex JSONL logs.
+- Local Codex `turn_context` confirms `gpt-6-luna` high. Precommit snapshot: 10,978,965 tokens (10,918,855 input, 10,695,953 cached input, 60,110 output, including 24,118 reasoning output). `npm test` passed 254 tests across 14 files; lint and typecheck passed. The first test pass caught the time-zero fixture state and was corrected before the passing full check. `git diff --check` passed. [Stage notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [task ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks).
+
+### Stage 3.22 home and report polish
+
+- The participant requested a clearer home hero and repo focus ring, named examples, coming-soon previews, a footer and Back to top link, square buttons and report retry placement. The change was limited to the requested UI surfaces and their existing tests.
+- Local Codex metadata records `gpt-6.2-sol` medium. Precommit log snapshot: 1,211,212 total tokens, with 1,202,013 input (1,123,319 cached), 9,199 output (1,064 reasoning), and zero cache-write tokens. Used the MistClone Build skill, PowerShell, `apply_patch`, the built-in browser, npm/Vitest, Python unittest, ESLint, TypeScript, Next.js and Git. No agents or deployment.
+- 260 Vitest tests, four Python tests, lint, typecheck, local production build and Git whitespace checks. Built-in browser confirmed light and dark modes, desktop and phone-width layouts, the example hover, keyboard and click return to top, and repo prefill from the archived report. [Stage notes](docs/stages/03.md#stage-322-home-and-report-polish), [ledger](docs/evidence/ledger.md#stage-322-home-and-report-polish).
+
+### Stage 3.22 replay and check outcomes
+
+- The participant requested shorter report rows, inline failure and verified feedback above check steps, six-second saved example replays with skip and pause, reduced-motion handling, and short repo names. Shared report URLs still load results directly.
+- Local Codex metadata records `gpt-6.2-sol` medium. Local log snapshot for this follow-up was 3,931,506 tokens (3,915,198 input, 3,857,797 cached input, 16,308 output, including 2,742 reasoning output, and zero cache-write tokens). The cumulative chat counter was 5,877,692. Used MistClone Build, PowerShell, apply_patch, the built-in browser, Vitest, Python unittest, ESLint, TypeScript, Next.js, Git and local Codex JSONL. No agents, merge or deployment.
+- 268 Vitest tests across 15 files, four Python tests, lint, typecheck, local production build and Git whitespace checks. The built-in browser covered fixed, passing and unverified reports in light and dark modes, a stacked phone layout, one-line home repo names, red-to-green check feedback, automatic result navigation, step/log pause, keyboard skip and direct report navigation. The fixed replay opened its report about 6.6 seconds after the check view appeared. Reduced-motion link handling was covered by a deterministic matchMedia test. [Stage notes](docs/stages/03.md#stage-322-replay-and-check-outcomes), [ledger](docs/evidence/ledger.md#stage-322-replay-and-check-outcomes).
+
+### Stage 3.22 minimal footer and report diagnoses
+
+- The participant requested a minimal footer and restoration of saved report diagnoses, with the reason for an unchanged README and the next step inside the report rows. The footer reuses the header's GitHub icon. The report uses saved evidence for every repository.
+- Local Codex metadata records `gpt-6.2-sol` medium. The follow-up used 3,256,476 tokens at the precommit snapshot (3,246,592 input, 3,214,936 cached input, 9,884 output, including 2,014 reasoning output, and zero cache-write tokens). The cumulative chat counter was 9,919,354. Used MistClone Build, PowerShell, apply_patch, the built-in browser, Vitest, Python unittest, ESLint, TypeScript, Next.js, Git and local Codex JSONL.
+- 270 Vitest tests across 15 files, four Python tests, lint, typecheck, the local production build and Git whitespace checks. The built-in browser showed fixed, passed and unverified reports in dark and light mode. At 313 CSS pixels the footer used two rows and cleared Back to top. The desktop footer fit one row and matched the page background. [Stage notes](docs/stages/03.md#stage-322-minimal-footer-and-report-diagnoses), [ledger](docs/evidence/ledger.md#stage-322-minimal-footer-and-report-diagnoses).
+
+### Stage 3 closeout and check limits
+
+- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.
+- Local metadata confirms `gpt-6.2-sol` medium and 2,083,424 total tokens in the precommit snapshot. No agents. The full pass recorded 257 tests, lint, typecheck and the local production build. Git whitespace passed. Checked 25 tracked Markdown files and repaired five missing ledger anchors. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [task ledger](docs/evidence/ledger.md#stage-3-closeout-and-check-limits).
+- The GitHub Codex review reported four findings. The follow-up rejects unclear required fences, waits for a final HTTP status within the readiness window, and saves accepted classification before archive download. The final pass recorded 260 Vitest tests, four Python tests, lint, typecheck, build and Git whitespace checks. The follow-up Codex log snapshot recorded 7,474,245 cumulative tokens. [Review and checks](docs/stages/03.md#pull-request-review).

@@ -1,0 +1,86 @@
+{
+  "slug": "8b53d631-4bb6-4e91-81bb-1b76b7966b2d",
+  "repositoryUrl": "https://github.com/satish191821/mistclone-demo-pass",
+  "commitSha": "377954e8f13e58b06271af02361771e65a18b3c5",
+  "baseline": {
+    "steps": [
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm ci",
+        "message": null,
+        "exitCode": 0,
+        "position": 1,
+        "required": true,
+        "startedAt": "2026-12-30T07:19:12.756+00:00",
+        "finishedAt": "2026-12-30T07:19:19.248+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          8,
+          8
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      },
+      {
+        "kind": "COMMAND",
+        "status": "PASSED",
+        "command": "npm test",
+        "message": null,
+        "exitCode": 0,
+        "position": 2,
+        "required": true,
+        "startedAt": "2026-12-30T07:19:23.365+00:00",
+        "finishedAt": "2026-12-30T07:19:29.406+00:00",
+        "httpStatus": null,
+        "readmeLines": [
+          9,
+          9
+        ],
+        "outputTruncated": false,
+        "readinessEndpoint": null
+      }
+    ],
+    "status": "PASSED",
+    "attempt": "BASELINE",
+    "profile": {
+      "vcpus": 1,
+      "limitsId": "v1-stage-3.4",
+      "memoryMiB": 2048,
+      "npmVersion": "11.21.3",
+      "nodeVersion": "24.24.0",
+      "imageRevision": "vercel/sandbox/universal@sha256:78064682bc28570147a4a9fb0f16cab97ae260cee2bfc94c82ed03a3f5827a3b",
+      "networkPolicyId": "npm-registry-only-v1"
+    },
+    "commitSha": "377954e8f13e58b06271af02361771e65a18b3c5",
+    "startedAt": "2026-12-30T07:19:06.712+00:00",
+    "finishedAt": "2026-12-30T07:19:29.406+00:00",
+    "firstFailurePosition": null
+  },
+  "verification": null,
+  "diagnosis": null,
+  "diagnosisStarted": false,
+  "diagnosisModel": null,
+  "certainty": null,
+  "readmeDiff": null,
+  "modelUsage": [],
+  "elapsedMs": 30818,
+  "output": [
+    {
+      "cursor": 1,
+      "attempt": "BASELINE",
+      "stepPosition": 1,
+      "text": "\nup to date, audited 1 package in 397ms\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "cursor": 2,
+      "attempt": "BASELINE",
+      "stepPosition": 2,
+      "text": "\n> mistclone-demo-pass@1.0.0 test\n> node --test\n\n✔ setup fixture (0.768126ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 70.550376\n"
+    }
+  ],
+  "verdict": "PASSED",
+  "message": null,
+  "createdAt": "2026-12-30T07:18:58.588921+00:00",
+  "expiresAt": null
+}
