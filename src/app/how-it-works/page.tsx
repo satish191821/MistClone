@@ -2,6 +2,7 @@ import Link from "next/link";
 import { statusLabel } from "../../lib/presentation";
 import { sampleReports } from "../../lib/sample-reports";
 import { PinnedCommit, VerdictMark } from "../evidence";
+import { ScrollStamp } from "../scroll-stamp";
 
 export const metadata = { title: "How it works" };
 
@@ -33,7 +34,7 @@ export default function HowItWorksPage() {
     { title: "Try the fix from the start", description: "Make the exact README change on a temporary copy of the same version. Run every step from the start in a fresh sandbox with the same settings. Every required step must pass to verify the fix.", excerpt: (
       <>
         <div className="excerpt-line"><span className="excerpt-line-number">{firstStep.readmeLines[0]}</span><code>{firstStep.command}</code><span className="status passed"><span aria-hidden="true">✓ </span>{statusLabel(verification.steps[0].status)}</span></div>
-        <div className="excerpt-verdict"><VerdictMark verdict={sample.verdict} /></div>
+        <div className="excerpt-verdict"><ScrollStamp><VerdictMark verdict={sample.verdict} /></ScrollStamp></div>
       </>
     ) },
   ];

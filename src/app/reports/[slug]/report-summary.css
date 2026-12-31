@@ -12,15 +12,15 @@
   line-height: 1.06;
   letter-spacing: -.045em;
 }
-.result-heading h1 > span { background: linear-gradient(transparent 69%, var(--yellow) 69% 95%, transparent 95%); }
+.result-heading h1 > .result-title-copy > span { background: linear-gradient(transparent 69%, var(--yellow) 69% 95%, transparent 95%); }
 .result-heading h1[data-result="passed"] > .result-verified-stamp { align-self: center; color: light-dark(#fff, var(--green)); background: light-dark(#216249, var(--green-wash)); border-color: light-dark(#216249, var(--green)); font-size: .32em; line-height: 1.15; }
-.result-heading h1[data-result="failed"] > span { color: var(--ink); }
+.result-heading h1[data-result="failed"] > .result-title-copy > span { color: var(--ink); }
 .report-page a:hover { background: transparent; }
 .report-page .button { border-color: currentColor; background: transparent; }
 .report-page .button:hover { background: transparent; color: var(--blue); }
 .report-page .button.primary, .report-page .button.primary:hover { border-color: var(--yellow); background: var(--yellow); color: var(--marker-ink); }
-.result-heading h1[data-result="passed"] span { color: var(--green); }
-.result-heading h1[data-result="failed"] span { color: var(--red); }
+.result-heading h1[data-result="passed"] .result-title-copy > span { color: var(--green); }
+.result-heading h1[data-result="failed"] .result-title-copy > span { color: var(--red); }
 .result-heading > p:last-child { max-width: 64ch; }
 .result-section { display: grid; gap: 10px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
 .result-section h2 { font-size: 1.24rem; line-height: 1.25; }
@@ -81,9 +81,19 @@
 .reproduce-runtime dd { margin: 2px 0 0; font-weight: 700; }
 .install-summary { padding-block-start: 10px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .result-verified-stamp { animation: stamp-in .5s .4s ease-in both; }
+}
+
 @media (max-width: 440px) {
   .result-command-heading { grid-template-columns: auto minmax(0, 1fr); }
   .result-command-line { grid-column: 2; }
   #report-log .setup-log-entry { grid-template-columns: minmax(0, 1fr); gap: 0; }
   #report-log .setup-log-entry pre { grid-column: 1; }
+}
+
+@media (max-width: 600px) {
+  .result-heading h1.result-title-verified { flex-wrap: wrap; }
+  .result-title-verified .result-title-copy { white-space: nowrap; }
+  .result-heading h1.result-title-verified > .result-verified-stamp { flex: 0 0 auto; }
 }

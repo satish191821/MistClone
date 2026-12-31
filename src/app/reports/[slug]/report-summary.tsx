@@ -58,8 +58,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
     <article className="setup-page report-page" aria-labelledby="result-title">
       <header className="result-heading">
         <p className="result-repository">{repositoryName(report.repositoryUrl)}{sample && " · Sample report"}</p>
-        <h1 id="result-title" data-result={resultTone}>
-          {title.slice(0, emphasisStart)}<span>{title.slice(emphasisStart)}</span>{checkedFix && <span className="stamp result-verified-stamp">VERIFIED FIX</span>}
+        <h1 id="result-title" className={checkedFix ? "result-title-verified" : undefined} data-result={resultTone}>
+          <span className="result-title-copy">{title.slice(0, emphasisStart)}<span>{title.slice(emphasisStart)}</span></span>{checkedFix && <span className="stamp result-verified-stamp">VERIFIED FIX</span>}
         </h1>
         {checkedFix && <p>The README change passed from step one in a fresh sandbox at the same commit, with the same settings.</p>}
         {installOnly && <p>App server testing was skipped because the README gives no supported address.</p>}

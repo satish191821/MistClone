@@ -84,6 +84,18 @@ describe("sample report pages", () => {
       expect(html).toContain("Windows-only commands won’t work");
       expect(html).not.toContain("linear Linux setup flow in fenced shell blocks");
     }
+    expect(howItWorks).toContain('class="scroll-stamp" data-visible="false"');
+  });
+
+  it("uses the paper stamp animation on each preview and when the process stamp enters view", () => {
+    const styles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+    expect(styles).toContain("from { opacity: 0; transform: rotate(-14deg) scale(2.8); }");
+    expect(styles).toContain("60% { opacity: 1; transform: rotate(-4deg) scale(.92); }");
+    expect(styles).toContain("80% { transform: rotate(-4deg) scale(1.04); }");
+    expect(styles).toContain(".marked-readme .stamp { animation: stamp-in .5s 5.25s ease-in both; }");
+    expect(styles).toContain(".home-readme-animated .home-readme-stamp { animation: stamp-in .5s .2s ease-in both; }");
+    expect(styles).toContain(".scroll-stamp[data-visible=\"true\"] .stamp { animation: stamp-in .5s ease-in both; }");
+    expect(styles).toContain("@media (prefers-reduced-motion: no-preference)");
   });
 
   it("lists all five archived real reports before the practice reports", () => {

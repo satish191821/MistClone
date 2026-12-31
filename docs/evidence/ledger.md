@@ -4,6 +4,7 @@ Dates use the local Git commit date. The first four tasks landed in one baseline
 
 | Date | Stage | Task | Model | Effort | Why this model and effort | Codex features used | Result | How it was checked | Commit link |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | Document | Stamp and check outcome motion | GPT-6 | runtime default | Runtime default effort fit the scoped CSS, responsive headline, and small visibility trigger. | MistClone Document skill, PowerShell, `apply_patch`, Git, npm/Vitest, ESLint. No agents. | Added the paper stamp entrance, scroll-triggered process stamp, raised check outcome card, and phone headline layout. | The single `npm test` passed 339 tests in 17 files; lint and `git diff --check` passed. | [Locate the commit](#stamp-and-check-outcome-motion) |
 | 2026-12-23 | Understand | Write contributor guide | unknown | unknown | unknown | Workspace editing | Created `AGENTS.md` | Read the file back from the project folder | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
 | 2026-12-23 | Understand | Gather requirements and start evidence pack | `gpt-6.2-sol` | medium | unknown | Screenshot interpretation, repository inspection, workspace editing | Drafted requirements, acceptance criteria, and judging checklist | Checked the brief and challenge screenshot and verified Markdown links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
 | 2026-12-23 | Understand | Set up stage files and skills | unknown | unknown | unknown | `skill-creator`, documentation lookup, workspace editing | Created eight stage files and eight repository skills | Validated all eight skills and checked local links | [3532e47](https://github.com/satish191821/MistClone/commit/3532e4744bf0d4efed62065af1dd6079ec7f2e8e) |
@@ -344,3 +345,7 @@ Main model: GPT-6. Reasoning effort: runtime default. No agents. Exit 134 is cla
 ## Exit 134 evidence, hover contrast, and icons
 
 Main model: GPT-6. Reasoning effort: runtime default. No agents. Added exit 134 with/without heap output and exit 143 cases. Fixed report secondary hover colors and updated theme, file, and footer icon visibility. The first test run exposed an incorrect expectation about diagnosis timing; direct outcome assertions replaced it without weakening coverage. Final `npm test` passed 336 tests in 17 files; lint and `git diff --check` passed. [Stage notes](../stages/06.md#exit-134-evidence-hover-contrast-and-icons).
+
+## Stamp and check outcome motion
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Updated the stamp keyframes and specified entry timing, added an intersection-triggered stamp for How it works, restyled the check outcome card and icon, and kept the verified report headline together on phones with its stamp on the next row. The single `npm test` passed 339 tests in 17 files; lint and `git diff --check` passed. [Stage notes](../stages/06.md#stamp-and-check-outcome-motion).

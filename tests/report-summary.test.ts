@@ -51,7 +51,7 @@ describe("saved report", () => {
 
   it("shows the archived fixed run from step one, the exact insertion, and actions", async () => {
     const html = await renderPage(fixed.slug);
-    expect(html).toMatch(/Fixed and <span>tested<\/span>[\s\S]*How do I know\?[\s\S]*What now\?/);
+    expect(html).toMatch(/class="result-title-verified"[^>]*>[\s\S]*class="result-title-copy">Fixed and <span>tested<\/span>[\s\S]*How do I know\?[\s\S]*What now\?/);
     expect(html).toContain('class="stamp result-verified-stamp">VERIFIED FIX</span>');
     expect(html).toContain("at the same commit, with the same settings");
     expect(proof(html).match(/aria-label="Second try passed"/g)).toHaveLength(fixed.verification!.steps.length);
@@ -62,6 +62,15 @@ describe("saved report", () => {
     expect(html).toContain(`href="/?repositoryUrl=${encodeURIComponent(fixed.repositoryUrl)}">Run it again`);
     expect(html).toContain('class="setup-disclosure result-instructions"><summary>Run it yourself');
     expect(html).toMatch(/setup-log-program">git<\/span> checkout <span class="setup-log-option">--detach/);
+  });
+
+  it("keeps the verified headline together on phones and places its stamp below", () => {
+    const styles = readFileSync(new URL("../src/app/reports/[slug]/report-summary.css", import.meta.url), "utf8");
+    expect(styles).toContain("@media (max-width: 600px)");
+    expect(styles).toContain(".result-heading h1.result-title-verified { flex-wrap: wrap; }");
+    expect(styles).toContain(".result-title-verified .result-title-copy { white-space: nowrap; }");
+    expect(styles).toContain(".result-heading h1.result-title-verified > .result-verified-stamp { flex: 0 0 auto; }");
+    expect(styles).toContain(".result-verified-stamp { animation: stamp-in .5s .4s ease-in both; }");
   });
 
   it("shows the first failed command, real error, and diagnosis above the fresh proof", () => {

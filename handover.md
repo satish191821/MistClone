@@ -25,6 +25,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
+The current Stage 6 task updates the stamp animation, check outcome card, and verified result headline at phone widths. See [stage notes](docs/stages/06.md#stamp-and-check-outcome-motion) and [ledger](docs/evidence/ledger.md#stamp-and-check-outcome-motion). No deployment was requested.
+
 Out-of-memory classification now requires heap evidence for exit 134 and excludes 143. Report secondary button hover uses ink on mist. Theme, file, and footer icons are more visible. See [stage notes](docs/stages/06.md#exit-134-evidence-hover-contrast-and-icons) and [ledger](docs/evidence/ledger.md#exit-134-evidence-hover-contrast-and-icons).
 
 The previous Stage 6.4 visual work restored the tagged home, check, and result colors, the Copy line button, and the first failure details while keeping the new logo loader, dark live log, and result layout. `npm test` passed all 331 tests. This task rewrote the public README and retained the existing `npm` and `run` preview colors. See [Stage 6.4 notes](docs/stages/06.md#stage-64-readme-rewrite) and [task ledger](docs/evidence/ledger.md#stage-64-readme-rewrite). The branch is `stage/06-document`; no deployment was made.

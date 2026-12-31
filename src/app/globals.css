@@ -263,18 +263,27 @@ input[aria-invalid="true"] { border-color: var(--red); }
   .sheet-step-2 .sheet-revision { animation: checking-line 780ms 3.825s ease-out both; }
   .sheet-step-3 .sheet-revision { animation: checking-line 780ms 4.575s ease-out both; }
   .broken-command { animation: highlight-failure 375ms 1.425s ease-out both; }
-  .marked-readme .stamp { animation: stamp-in 825ms 5.25s ease-in-out both; }
+  .marked-readme .stamp { animation: stamp-in .5s 5.25s ease-in both; }
   .marked-readme[data-paused="true"] * { animation-play-state: paused; }
   .home-readme-animated .tone-broken { text-decoration-line: line-through; text-decoration-color: transparent; animation: readme-removal 500ms .35s ease-out both; }
   .home-readme-animated .tone-fix { animation: readme-addition 600ms 1.15s ease-out both; }
-  .home-readme-animated .home-readme-stamp { animation: stamp-in 500ms .2s ease-in-out both; }
+  .home-readme-animated .home-readme-stamp { animation: stamp-in .5s .2s ease-in both; }
   .home-readme-animated[data-paused="true"] * { animation-play-state: paused; }
 }
 .marked-readme[data-finished="true"] * { animation: none !important; }
 @keyframes pencil-mark { from { opacity: 0; } to { opacity: 1; } }
 @keyframes checking-line { 0%, 100% { background-color: transparent; } 20%, 75% { background-color: var(--yellow-wash); } }
 @keyframes highlight-failure { from { background: transparent; box-shadow: 0 0 transparent; } }
-@keyframes stamp-in { from { opacity: 0; transform: rotate(-5deg) scale(1.035); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-14deg) scale(2.8); }
+  60% { opacity: 1; transform: rotate(-4deg) scale(.92); }
+  80% { transform: rotate(-4deg) scale(1.04); }
+  to { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+.scroll-stamp { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-stamp[data-visible="true"] .stamp { animation: stamp-in .5s ease-in both; }
+}
 @keyframes readme-removal { from { text-decoration-color: transparent; } to { text-decoration-color: currentColor; } }
 @keyframes readme-addition { from { opacity: 0; } to { opacity: 1; } }
 

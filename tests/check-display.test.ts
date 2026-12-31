@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { logClockTime, SetupLog } from "../src/app/setup-log";
@@ -14,6 +15,19 @@ import { realReports } from "../src/lib/real-reports";
 const example = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
 describe("check and result evidence", () => {
+  it("styles the outcome like a raised sheet and respects reduced motion", () => {
+    const styles = readFileSync(new URL("../src/app/runs/[runKey]/check-workspace.css", import.meta.url), "utf8");
+    expect(styles).toContain("border: 2px solid var(--tone);");
+    expect(styles).toContain("border-top-width: 4px;");
+    expect(styles).toContain("background: var(--sheet);");
+    expect(styles).toContain("box-shadow: 0 10px 30px rgb(0 0 0 / .25);");
+    expect(styles).toContain("width: 28px; height: 28px;");
+    expect(styles).toContain("font-size: 1.05rem;");
+    expect(styles).toContain("check-outcome-enter .3s ease-out");
+    expect(styles).toContain("translateY(-16px)");
+    expect(styles).toContain("@media (prefers-reduced-motion: no-preference)");
+  });
+
   it.each(["2f45f21a-5305-4e2f-961f-121c7102adfc", "a0d1cb45-20ef-47f5-bf10-71739addcdc5"])("shows the saved diagnosis for real report %s", (slug) => {
     const report = realReports.find((item) => item.slug === slug)!;
     const failed = report.baseline!.steps.find(({ status }) => status === "FAILED")!;
