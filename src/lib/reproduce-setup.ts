@@ -3,6 +3,16 @@ import { normalizeRepositoryUrl } from "./presentation";
 import { recordedPass, recordedVerifiedFix } from "./report-evidence";
 import type { Report, RunProgress } from "./types";
 
+function setupOutput(saved: string | undefined) {
+  const lines = saved?.split(/\r\n?|\n/).map(line => line.trim()) ?? [];
+  const useful = lines.filter((line, index) => line && line.length <= 140
+    && !/^>\s+\S*@\S+\s+\S+/.test(line)
+    && !(line.startsWith("> ") && /^>\s+\S*@\S+\s+\S+/.test(lines[index - 1] ?? ""))
+    && !/^(?:npm (?:warn|notice)|found \d+ vulnerabilit|run `npm fund`|\d+ packages? (?:is|are) looking for funding|[$] )/i.test(line));
+  return useful.find(line => /^(?:[✓✔]|ℹ pass [1-9]|(?:added|changed|removed) \d+ packages?\b|up to date\b)|\b(?:passed|ready|built|successfully|listening)\b/i.test(line))
+    ?? useful[0];
+}
+
 export function reproducibleSetup(report: Report) {
   const { baseline, verification, verdict, commitSha } = report;
   const run = verdict === "VERIFIED_FIX" && recordedVerifiedFix(report) ? verification
@@ -17,7 +27,7 @@ export function reproducibleSetup(report: Report) {
     verification: run.attempt === "VERIFICATION" ? run : null, output: report.output });
   const steps = run.steps.map((step) => {
     const saved = log.find(({ id }) => id === run.attempt + "-" + step.position + "-output")?.text;
-    const output = saved?.split(/\r?\n/).find((line) => line.trim() && line.length <= 140);
+    const output = setupOutput(saved);
     return { ...step, output };
   });
   return { checkout, steps, profile: run.profile, commands: [...checkout, ...steps.map(({ command }) => command)].join("\n") };

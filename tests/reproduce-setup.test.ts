@@ -6,6 +6,15 @@ import type { RunProgress } from "../src/lib/types";
 const fixed = realReports.find(({ slug }) => slug === "a0d1cb45-20ef-47f5-bf10-71739addcdc5")!;
 const passing = realReports.find(({ verdict }) => verdict === "PASSED")!;
 
+it("shows saved proof after npm's script banner and omits banner-only output", () => {
+  const setup = reproducibleSetup(fixed)!;
+  expect(setup.steps.map(({ output }) => output)).toEqual([
+    expect.stringMatching(/^up to date, audited/), undefined, "Built output is ready.",
+  ]);
+  const server = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("server-ready"))!;
+  expect(reproducibleSetup(server)?.steps.at(-1)).toMatchObject({ httpStatus: 200, output: undefined });
+});
+
 it("reproduces the amended commands and takes excerpts only from the passing attempt", () => {
   const report = {
     ...fixed,

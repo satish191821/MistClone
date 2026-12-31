@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { findRealReport } from "../lib/real-reports";
+import { findRealReport, starterRepositories } from "../lib/real-reports";
 import { repositoryName, verdictLabels } from "../lib/presentation";
 import { sampleReports } from "../lib/sample-reports";
 import { ExampleReportLink } from "./example-report-link";
@@ -42,7 +42,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           <h1 id="home-title">Does your README <em>hold up?</em></h1>
           <p className="hero-copy">Paste a public <strong>Node.js repo that uses npm</strong>. We <span className="tone-running">follow the setup steps</span> in a clean cloud sandbox, find <span className="tone-broken">the line that breaks</span>, and <span className="tone-proved">test the fix</span> for you.</p>
         </div>
-        <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} />
+        <SubmitForm replaySlug={replayReport.slug} initialRepositoryUrl={typeof repositoryUrl === "string" ? repositoryUrl : ""} starterRepositories={starterRepositories} />
         <MarkedReadme report={preview} />
       </section>
 

@@ -3,6 +3,7 @@ import {
   fetchPinnedArchive,
   fetchPinnedReadme,
   normalizePublicRepositoryUrl,
+  precheckRepository,
   prepareRepository,
   UnsupportedRepositoryError,
 } from "../src/lib/server/github-repository";
@@ -22,6 +23,7 @@ function github(readme: string, overrides: Record<string, () => Response> = {}) 
     [`${api}/git/ref/heads/stable/v1`]: () => Response.json({ object: { type: "commit", sha } }),
     [`${api}/contents?ref=${sha}`]: () => Response.json(root),
     [`${api}/readme?ref=${sha}`]: () => new Response(readme),
+    [`${api}/contents/package.json?ref=${sha}`]: () => Response.json({ name: "sample" }),
     [`https://codeload.github.com/owner/project/tar.gz/${sha}`]: () => new Response(Uint8Array.from(archive)),
     ...overrides,
   };
@@ -35,6 +37,61 @@ function github(readme: string, overrides: Record<string, () => Response> = {}) 
 function code(...commands: string[]) {
   return ["## Quick Start", "", "```bash", ...commands, "```"].join("\n");
 }
+
+describe("repository pre-check", () => {
+  const signal = new AbortController().signal;
+
+  it("pins the README and manifest without downloading an archive", async () => {
+    const request = github(code("npm ci", "npm test"));
+    await expect(precheckRepository(repository, signal, request)).resolves.toEqual({ sha });
+    expect(request.mock.calls.map(([url]) => url)).toEqual([
+      api, `${api}/git/ref/heads/stable/v1`, `${api}/contents?ref=${sha}`, `${api}/readme?ref=${sha}`,
+      `${api}/contents/package.json?ref=${sha}`,
+    ]);
+  });
+
+  it("stops after GitHub cannot find a public repository", async () => {
+    const request = github("", { [api]: () => new Response(null, { status: 404 }) });
+    const result = await precheckRepository(repository, signal, request);
+    expect(result).toEqual({ checks: [{ passed: false, message: expect.stringContaining("public repository") }] });
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it("identifies missing README, package.json and npm lockfile together", async () => {
+    const request = github("", {
+      [`${api}/contents?ref=${sha}`]: () => Response.json([]),
+      [`${api}/readme?ref=${sha}`]: () => new Response(null, { status: 404 }),
+    });
+    const result = await precheckRepository(repository, signal, request);
+    expect(result).toEqual({ checks: [
+      { passed: true, message: "Public GitHub repository" },
+      { passed: false, message: expect.stringContaining("README") },
+      { passed: false, message: expect.stringContaining("package.json") },
+      { passed: false, message: expect.stringContaining("package-lock.json") },
+    ] });
+  });
+
+  it.each([
+    [code("pnpm install"), "Use npm"],
+    [code("yarn install"), "Use npm"],
+    [code("npm ci") + "\nCreate an API key before continuing.", "password or a key"],
+    [code("npm ci") + "\nSet your password before continuing.", "password or a key"],
+    [code("npm ci").replace("Quick Start", "Boilerplate"), "one clear Linux setup"],
+  ])("reports an unsupported setup", async (readme, message) => {
+    const result = await precheckRepository(repository, signal, github(readme));
+    expect(result).toMatchObject({ checks: expect.arrayContaining([{ passed: false, message: expect.stringContaining(message) }]) });
+  });
+
+  it("honors the package manager declared in the pinned manifest", async () => {
+    const request = github(code("npm ci"), {
+      [`${api}/contents/package.json?ref=${sha}`]: () => Response.json({ packageManager: "pnpm@10.0.0" }),
+    });
+    const result = await precheckRepository(repository, signal, request);
+    expect(result).toMatchObject({ checks: expect.arrayContaining([
+      { passed: false, message: expect.stringContaining("package manager other than npm") },
+    ]) });
+  });
+});
 
 describe("public repository intake", () => {
   it("normalizes case, the optional git suffix and a trailing slash", () => {

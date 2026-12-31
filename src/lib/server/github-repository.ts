@@ -1,5 +1,6 @@
 import { normalizeRepositoryUrl } from "../presentation";
 import { summarizeLockfile } from "../install-summary";
+import type { PrecheckItem } from "../repository-precheck";
 
 const metadataLimit = 512 * 1024;
 const readmeLimit = 128 * 1024;
@@ -77,7 +78,7 @@ async function readBounded(response: Response, limit: number, signal: AbortSigna
 
 type Section = "setup" | "ignored" | "unknown";
 type Fence = { language: string; start: number; section: Section; lines: string[] };
-const setupHeading = /^(?:(?:local|project|application|app)\s+)?(?:quick\s*start|getting started|set[ -]?up|install(?:ation|ing)?|build(?:ing)?|run(?:ning)?|(?:local )?development|(?:linux|ubuntu)(?: setup)?)\b/i;
+const setupHeading = /^(?:(?:local|project|application|app)\s+)?(?:quick\s*start|getting started|set[ -]?up|prerequisites|install(?:ation|ing)?|build(?:ing)?|run(?:ning)?|(?:local )?development|(?:linux|ubuntu)(?: setup)?)\b/i;
 const ignoredHeading = /^(?:usage examples?|(?:api|cli)(?: reference)?|(?:configuration )?examples?|tests?|testing|benchmark\w*|deployment|deploy(?:ing)?|production|contribut\w+|licen[cs]e|support|troubleshoot\w*|faq|optional|windows|macos)\b/i;
 const shellLanguage = /^(?:sh|bash|shell|zsh|shell-session|console|terminal)$/i;
 const outputLanguage = /^(?:output|log)$/i;
@@ -178,6 +179,11 @@ const npmAction = /^(?:ci|install|i|run|run-script|start|test|build|rebuild)$/;
 const readinessScript = /^(?:dev|start|serve|preview)$/;
 const sensitiveAssignment = /\b[\w-]*(?:token|secret|password|api[_-]?key)[\w-]*=/i;
 const interactiveFlag = /^(?:--interactive$|--ask-password$|--(?:proxy-|http-)?(?:user|password|user-password)(?:=|$)|--prompt$)/;
+class SetupRequirementError extends Error {
+  constructor(readonly requirement: "credentials" | "npm", message: string) {
+    super(message);
+  }
+}
 
 function nextDirectory(cwd: string, path: string | undefined, argc: number) {
   if (argc !== 1 || !path || !/^[\w.][\w./-]*$/.test(path) || path.split("/").some(part => part === "..")) {
@@ -201,7 +207,11 @@ function analyzeCommand(tokens: string[], startingDirectory: string) {
     if (args.some(arg => sensitiveAssignment.test(arg) || interactiveFlag.test(arg) || /^(?:proxy-)?authorization:/i.test(arg))
       || (program === "node" && (!action || args.includes("-i")))
       || (program === "curl" && args.slice(1).some(arg => /^-[uU]/.test(arg)))) {
-      throw new Error("A required setup command prompts for input or uses a credential.");
+      throw new SetupRequirementError("credentials", "A required setup command prompts for input or uses a credential.");
+    }
+    const packageTool = program === "corepack" || program === "npx" ? action : program;
+    if (/^(?:pnpm|yarn|bun)(?:@|$)/.test(packageTool)) {
+      throw new SetupRequirementError("npm", "The README setup requires a package manager other than npm.");
     }
     if (program === "cd") {
       directories[directories.length - 1] = nextDirectory(directories.at(-1)!, action, args.length - 1);
@@ -235,12 +245,14 @@ class UnclearSetupError extends Error {}
 export function readSteps(readme: string, allowUnlabeledSetup = false): SetupStep[] {
   const { fences, prose } = scanReadme(readme, allowUnlabeledSetup);
   const ambiguity = /\b(?:alternativ(?:e|ely|es)|choose|either|one of|or\s+(?:run|npm|yarn|pnpm|bun|use|install)|if\s+you\s+(?:prefer|use|are using))\b/i;
-  const credentials = /\b(?:(?:api|access) key|access token|personal access token|credentials|password|sign in|log in)\b/i;
+  const credentials = /\b(?:(?:api|access|secret|private|ssh)[ _-]keys?|access[ _-]tokens?|credentials|passwords?|sign in|log in)\b/i;
   const inlineRequiredCommand = /`(?:npm\s+(?:ci|install|i|run|start)\b|cd\s+[^`]+)[^`]*`/i;
   const unfencedCommand = /^\s*(?:\$\s+)?(?:npm|cd|npx|yarn|pnpm|bun)\s/;
-  if (prose.some(({ section, text }) => (section === "setup" || (allowUnlabeledSetup && section === "unknown")) && (
-    ambiguity.test(text) || credentials.test(text) || inlineRequiredCommand.test(text) || unfencedCommand.test(text)
-  ))) {
+  const setupProse = prose.filter(({ section }) => section === "setup" || (allowUnlabeledSetup && section === "unknown"));
+  if (setupProse.some(({ text }) => credentials.test(text))) {
+    throw new SetupRequirementError("credentials", "README setup requires credentials.");
+  }
+  if (setupProse.some(({ text }) => ambiguity.test(text) || inlineRequiredCommand.test(text) || unfencedCommand.test(text))) {
     throw new Error("README setup includes alternatives, credentials, or commands outside shell fences.");
   }
 
@@ -318,9 +330,7 @@ export function readSteps(readme: string, allowUnlabeledSetup = false): SetupSte
   return steps;
 }
 
-export async function prepareRepository(
-  url: string, signal: AbortSignal, request = fetch, classify?: SetupClassifier, pin?: RepositoryPin,
-): Promise<PreparedRepository> {
+function repositoryReader(url: string, signal: AbortSignal, request: typeof fetch) {
   const repository = normalizePublicRepositoryUrl(url);
   if (!repository) throw new UnsupportedRepositoryError("Enter a public GitHub repository URL.");
   const path = new URL(repository).pathname;
@@ -359,39 +369,125 @@ export async function prepareRepository(
     }
   }
 
-  const metadata = object(await json(api, "GitHub did not find a public repository at this URL."));
-  if (metadata?.private === true || (metadata?.visibility !== undefined && metadata.visibility !== "public")) {
-    unsupported("This repository is not public.");
-  }
-  if (metadata?.private !== false || typeof metadata.default_branch !== "string" || !metadata.default_branch) {
-    throw new Error("GitHub did not supply a public repository and default branch.");
-  }
-  const branchSegments = metadata.default_branch.split("/");
-  if (branchSegments.some(segment => !segment || segment === "." || segment === "..")) {
-    throw new Error("GitHub returned an invalid default branch.");
-  }
-  const branch = branchSegments.map(encodeURIComponent).join("/");
-  let sha = pin?.sha;
-  if (sha == null) {
+  async function resolvePin(pin?: RepositoryPin) {
+    const metadata = object(await json(api, "GitHub did not find a public repository at this URL."));
+    if (metadata?.private === true || (metadata?.visibility !== undefined && metadata.visibility !== "public")) {
+      unsupported("This repository is not public.");
+    }
+    if (metadata?.private !== false || typeof metadata.default_branch !== "string" || !metadata.default_branch) {
+      throw new Error("GitHub did not supply a public repository and default branch.");
+    }
+    const branchSegments = metadata.default_branch.split("/");
+    if (branchSegments.some(segment => !segment || segment === "." || segment === "..")) {
+      throw new Error("GitHub returned an invalid default branch.");
+    }
+    const branch = branchSegments.map(encodeURIComponent).join("/");
+    if (pin?.sha != null) {
+      if (!fullSha.test(pin.sha)) throw new Error("Invalid pinned repository.");
+      return pin.sha;
+    }
     const ref = object(await json(`${api}/git/ref/heads/${branch}`, "The public repository has no default branch commit."));
     const commit = object(ref?.object);
     if (commit?.type !== "commit" || typeof commit.sha !== "string" || !fullSha.test(commit.sha)) {
       throw new Error("GitHub did not return a full default branch commit SHA.");
     }
-    sha = commit.sha;
-    await pin?.onPinned(sha);
-  }
-  if (!fullSha.test(sha)) throw new Error("Invalid pinned repository.");
-
-  const contents = await json(`${api}/contents?ref=${sha}`, "The pinned project root is unavailable.", sha);
-  const files = Array.isArray(contents) ? contents.map(object).filter(entry => entry?.type === "file") : [];
-  const fileNames = new Set(files.map(entry => entry?.name));
-  if (!fileNames.has("package.json") || (!fileNames.has("package-lock.json") && !fileNames.has("npm-shrinkwrap.json"))) {
-    unsupported("The pinned project needs a root package.json and an npm lockfile.", sha);
+    await pin?.onPinned(commit.sha);
+    return commit.sha;
   }
 
-  const readme = await download(`${api}/readme?ref=${sha}`, "application/vnd.github.raw+json", readmeLimit,
-    "The pinned README exceeds the supported size.", "The pinned commit has no README.", sha);
+  return {
+    resolvePin,
+    async rootFiles(sha: string) {
+      const contents = await json(`${api}/contents?ref=${sha}`, "The pinned project root is unavailable.", sha);
+      if (!Array.isArray(contents)) throw new Error("GitHub returned an invalid project root.");
+      const files = contents.map(object).filter(entry => entry?.type === "file");
+      return new Set(files.map(entry => entry?.name));
+    },
+    readme: (sha: string) => download(`${api}/readme?ref=${sha}`, "application/vnd.github.raw+json", readmeLimit,
+      "The pinned README exceeds the supported size.", "The pinned commit has no README.", sha),
+    manifest: (sha: string) => download(`${api}/contents/package.json?ref=${sha}`, "application/vnd.github.raw+json", metadataLimit,
+      "The pinned package.json exceeds the supported size.", "The pinned commit has no package.json.", sha),
+    archive: (sha: string) => download(`https://codeload.github.com${path}/tar.gz/${sha}`, "application/octet-stream", archiveLimit,
+      "The pinned snapshot exceeds the supported download size.", undefined, sha),
+  };
+}
+
+function hasNpmLockfile(files: Set<unknown>) {
+  return files.has("package-lock.json") || files.has("npm-shrinkwrap.json");
+}
+
+async function precheckRead<T>(read: Promise<T>) {
+  try {
+    return await read;
+  } catch (error) {
+    if (error instanceof UnsupportedRepositoryError) return null;
+    throw error;
+  }
+}
+
+export async function precheckRepository(url: string, signal: AbortSignal, request = fetch):
+  Promise<{ sha: string } | { checks: PrecheckItem[] }> {
+  const reader = repositoryReader(url, signal, request);
+  const sha = await precheckRead(reader.resolvePin());
+  if (!sha) return { checks: [{ passed: false, message: "GitHub couldn’t find a public repository with a commit." }] };
+
+  const [files, readme] = await Promise.all([precheckRead(reader.rootFiles(sha)), precheckRead(reader.readme(sha))]);
+  if (!files) return { checks: [
+    { passed: true, message: "Public GitHub repository" },
+    { passed: false, message: "Couldn’t read the project files." },
+  ] };
+
+  let manifest: Record<string, unknown> | undefined;
+  const packageFile = files.has("package.json") ? await precheckRead(reader.manifest(sha)) : null;
+  if (packageFile) {
+    try {
+      manifest = object(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(packageFile)));
+    } catch {
+      // Invalid JSON or text is reported as an unreadable package.json.
+    }
+  }
+  const lockfile = hasNpmLockfile(files);
+  const checks: PrecheckItem[] = [
+    { passed: true, message: "Public GitHub repository" },
+    { passed: !!readme, message: readme ? "README found" : "Add a readable README." },
+    { passed: !!manifest, message: manifest ? "package.json found" : "Add a valid package.json at the project root." },
+    { passed: lockfile, message: lockfile ? "npm lockfile found" : "Add a package-lock.json or npm-shrinkwrap.json at the project root." },
+  ];
+
+  const packageManager = manifest?.packageManager;
+  const otherManager = typeof packageManager === "string" && !/^npm(?:@|$)/.test(packageManager);
+  if (otherManager) checks.push({ passed: false, message: "This project needs a package manager other than npm." });
+
+  if (readme) {
+    try {
+      readSteps(new TextDecoder("utf-8", { fatal: true }).decode(readme));
+      checks.push({ passed: true, message: "Clear setup steps in the README" });
+    } catch (error) {
+      const messages = {
+        npm: "Use npm for the README setup. MistClone can’t run pnpm, Yarn or Bun.",
+        credentials: "The README setup needs input, a password or a key.",
+      };
+      if (!(otherManager && error instanceof SetupRequirementError && error.requirement === "npm")) {
+        checks.push({ passed: false, message: error instanceof SetupRequirementError ? messages[error.requirement]
+          : "Show one clear Linux setup in shell code blocks under a Setup or Getting Started heading." });
+      }
+    }
+  }
+
+  return checks.every(({ passed }) => passed) ? { sha } : { checks };
+}
+
+export async function prepareRepository(
+  url: string, signal: AbortSignal, request = fetch, classify?: SetupClassifier, pin?: RepositoryPin,
+): Promise<PreparedRepository> {
+  const reader = repositoryReader(url, signal, request);
+  const sha = await reader.resolvePin(pin);
+  const fileNames = await reader.rootFiles(sha);
+  if (!fileNames.has("package.json") || !hasNpmLockfile(fileNames)) {
+    throw new UnsupportedRepositoryError("The pinned project needs a root package.json and an npm lockfile.", sha);
+  }
+
+  const readme = await reader.readme(sha);
   let steps: SetupStep[];
   let allowUnlabeledSetup = false;
   try {
@@ -409,8 +505,7 @@ export async function prepareRepository(
     throw new UnsupportedRepositoryError(error instanceof TypeError ? "The pinned README must be UTF-8 text." : (error as Error).message, sha);
   }
 
-  const archive = await download(`https://codeload.github.com${path}/tar.gz/${sha}`, "application/octet-stream", archiveLimit,
-    "The pinned snapshot exceeds the supported download size.", undefined, sha);
+  const archive = await reader.archive(sha);
   return { sha, archive, steps, allowUnlabeledSetup };
 }
 

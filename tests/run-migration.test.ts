@@ -64,3 +64,24 @@ describe("check limits migration", () => {
       .replace("offset 29 ", "offset 14 ")).toBe(original);
   });
 });
+
+describe("repository pre-check migration", () => {
+  const precheck = readFileSync(new URL("../supabase/migrations/20261231150000_repository_precheck.sql", import.meta.url), "utf8")
+    .replaceAll("\r\n", "\n");
+
+  it("reserves a separate rolling pre-check allowance using a transaction lock", () => {
+    const gate = precheck.split("create function public.mc_admit_checked_run")[0];
+    expect(gate).toContain("pg_advisory_xact_lock(73176, 325)");
+    expect(gate).toContain("requested_at <= checked_at - interval '1 hour'");
+    expect(gate).toMatch(/where visitor_key = p_visitor_key\s+order by requested_at desc offset 9 limit 1/);
+    expect(gate).toContain("order by requested_at desc offset 39 limit 1");
+    expect(gate).not.toContain("run_admissions");
+  });
+
+  it("adds the pin under the same transaction lock as check admission", () => {
+    const admission = precheck.split("create function public.mc_admit_checked_run")[1];
+    expect(admission).toMatch(/pg_advisory_xact_lock\(73176, 324\)[\s\S]*public.mc_admit\([\s\S]*update mistclone_private.reports set commit_sha = p_commit_sha/);
+    expect(precheck).toMatch(/revoke all on function public.mc_begin_precheck[\s\S]*from public, anon, authenticated;/);
+    expect(precheck).toMatch(/grant execute on function public.mc_begin_precheck[\s\S]*to service_role;/);
+  });
+});

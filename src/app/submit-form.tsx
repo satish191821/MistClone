@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { normalizeRepositoryUrl, repositoryLinkHelp, submissionMessage } from "../lib/presentation";
+import type { PrecheckItem } from "../lib/repository-precheck";
 
 type SubmissionResponse = {
   runKey?: string;
   runUrl?: string;
+  checks?: PrecheckItem[];
   error?: { code?: string; message?: string };
 };
 
@@ -19,43 +21,65 @@ function retryTime(header: string | null) {
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function SubmitForm({ replaySlug, initialRepositoryUrl = "" }: { replaySlug: string; initialRepositoryUrl?: string }) {
+export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepositories }: {
+  replaySlug: string;
+  initialRepositoryUrl?: string;
+  starterRepositories: { label: string; url: string }[];
+}) {
   const router = useRouter();
   const [invalidUrl, setInvalidUrl] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [checks, setChecks] = useState<PrecheckItem[] | null>(null);
+  const [limited, setLimited] = useState(false);
+  const [repositoryUrl, setRepositoryUrl] = useState(initialRepositoryUrl);
   const [submitting, setSubmitting] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
   const pending = useRef(false);
   const keys = useRef(new Map<string, string>());
+  const replayUrl = `/runs/${replaySlug}`;
+
+  function clearFeedback() {
+    setInvalidUrl(false);
+    setError(null);
+    setChecks(null);
+    setLimited(false);
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
-    setError(null);
-    const repositoryUrl = normalizeRepositoryUrl(String(new FormData(event.currentTarget).get("repositoryUrl") ?? ""));
-    if (!repositoryUrl) {
+    clearFeedback();
+    const normalizedUrl = normalizeRepositoryUrl(repositoryUrl);
+    if (!normalizedUrl) {
       setInvalidUrl(true);
-      event.currentTarget.querySelector("input")?.focus();
+      input.current?.focus();
       return;
     }
     pending.current = true;
     setSubmitting(true);
 
     try {
-      const repository = repositoryUrl.toLowerCase();
+      const repository = normalizedUrl.toLowerCase();
       const key = keys.current.get(repository) ?? crypto.randomUUID();
       keys.current.set(repository, key);
       const response = await fetch("/api/runs", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": key },
-        body: JSON.stringify({ repositoryUrl }),
+        body: JSON.stringify({ repositoryUrl: normalizedUrl }),
       });
       const data = await response.json().catch(() => null) as SubmissionResponse | null;
       if (response.ok && data?.runKey && data.runUrl === `/runs/${encodeURIComponent(data.runKey)}`) {
         router.push(data.runUrl);
         return;
       }
-      const retry = response.status === 429 ? retryTime(response.headers.get("Retry-After")) : null;
-      setError(submissionMessage(data?.error?.code, response.status, data?.error?.message, retry));
+      if (response.status === 422 && data?.checks?.length) {
+        setChecks(data.checks);
+      } else {
+        const hitLimit = response.status === 429;
+        setLimited(hitLimit);
+        const retry = hitLimit ? retryTime(response.headers.get("Retry-After")) : null;
+        setError(submissionMessage(data?.error?.code, response.status, data?.error?.message, retry));
+      }
     } catch {
       setError("Your browser couldn’t confirm the check started. Check your connection and try again.");
     }
@@ -74,24 +98,52 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "" }: { replaySl
           spellCheck={false}
           id="repository-url"
           name="repositoryUrl"
-          defaultValue={initialRepositoryUrl}
+          ref={input}
+          value={repositoryUrl}
           type="url"
           placeholder="https://github.com/owner/repo"
           aria-invalid={invalidUrl}
           aria-describedby={invalidUrl || error ? "url-error sample-help" : "sample-help"}
-          onChange={() => {
-            setInvalidUrl(false);
-            setError(null);
+          onChange={(event) => {
+            setRepositoryUrl(event.target.value);
+            clearFeedback();
           }}
           readOnly={submitting}
           required
         />
-        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Starting check…" : "Check README"} <span aria-hidden="true">→</span></button>
+        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Checking repository…" : "Check README"} <span aria-hidden="true">→</span></button>
       </div>
       {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
-      <p id="sample-help" className="form-help">No link ready? <Link href={`/runs/${replaySlug}`}>Try a broken README</Link></p>
-      <p className="form-help">Replays a real check without using your check limit.</p>
-      <p className="form-help">Works with public Node.js projects that use npm. <Link href="/support">What we support</Link>.</p>
+      {checks && (
+        <div className="precheck-result" role="status">
+          <strong>Not supported</strong>
+          <ul>{checks.map(({ message, passed }) => (
+            <li key={message}><span className={passed ? "precheck-pass" : "precheck-fail"} aria-label={passed ? "Passed" : "Missing or unsupported"}>{passed ? "✓" : "×"}</span> {message}</li>
+          ))}</ul>
+          <p>{"This didn't use one of your checks"}</p>
+        </div>
+      )}
+      {limited && <Link className="button" href={replayUrl}>Try a broken README</Link>}
+      <details className="first-check-guide">
+        <summary>First time here? Read this</summary>
+        <p>The fastest way to start is <Link href={replayUrl}>Try a broken README</Link>. It replays a real check without using your limit.</p>
+        <p>Pick a repo to fill the link box.</p>
+        <div className="starter-repositories">
+          {starterRepositories.map(({ label, url }) => (
+            <button className="button" key={label} type="button" disabled={submitting} onClick={() => {
+              setRepositoryUrl(url);
+              clearFeedback();
+              input.current?.focus();
+            }}>{label}</button>
+          ))}
+        </div>
+        <p>A check takes 1 to 3 minutes. Keep this tab open.</p>
+        <p>Each network gets 5 checks an hour, and everyone shares 30 checks a day. People on the same Wi-Fi share the hourly checks.</p>
+        <p>“Not supported” means MistClone couldn’t run this setup. “Couldn’t prove a fix” means it couldn’t show a README edit makes setup pass. Both are check results.</p>
+      </details>
+      {!limited && <p className="form-help">No link ready? <Link href={replayUrl}>Try a broken README</Link></p>}
+      {!limited && <p className="form-help">Replays a real check without using your check limit.</p>}
+      <p id="sample-help" className="form-help">Works with public Node.js projects that use npm. <Link href="/support">What we support</Link>.</p>
     </form>
   );
 }

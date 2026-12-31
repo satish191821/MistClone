@@ -8,6 +8,8 @@ import { advanceRun, toProgress, toReport, type RunState, type StateStore } from
 import { createRepairService } from "./repair-service";
 
 type Admission = { runKey: string } | { conflict: true } | { retryAfter: number; limit: "visitor" | "site" };
+type PrecheckAdmission = { allowed: true } | { runKey: string } | { conflict: true }
+  | { retryAfter: number; limit: "precheck" };
 const capabilityPattern = /^[A-Za-z0-9_-]{32,96}$/;
 
 function supabaseSecret() {
@@ -47,13 +49,23 @@ function clientAddress(request: Request) {
   }
 }
 
-export async function admitRun(request: Request, repositoryUrl: string, submissionKey: string) {
+function submissionArgs(request: Request, repositoryUrl: string, submissionKey: string) {
   const address = clientAddress(request);
   if (!address) return null;
   const visitorKey = createHmac("sha256", supabaseSecret()).update("mistclone:visitor:v1\0" + address).digest("hex");
-  return rpc<Admission>("mc_admit", {
+  return {
     p_repository_url: repositoryUrl, p_submission_key: submissionKey, p_visitor_key: visitorKey,
-  });
+  };
+}
+
+export async function beginPrecheck(request: Request, repositoryUrl: string, submissionKey: string) {
+  const args = submissionArgs(request, repositoryUrl, submissionKey);
+  return args ? rpc<PrecheckAdmission>("mc_begin_precheck", args) : null;
+}
+
+export async function admitRun(request: Request, repositoryUrl: string, submissionKey: string, sha: string) {
+  const args = submissionArgs(request, repositoryUrl, submissionKey);
+  return args ? rpc<Admission>("mc_admit_checked_run", { ...args, p_commit_sha: sha }) : null;
 }
 
 export async function readRunProgress(runKey: string, after = 0) {

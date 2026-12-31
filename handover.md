@@ -25,6 +25,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
+Stage 4.1 adds a GitHub-only pre-check ahead of run admission, a first-visit guide with three fill-in repos, and saved proof excerpts in **Run it yourself**. The approved Supabase migration is in the branch and awaits application. The built-in browser checked submissions with local fixtures and reports with saved evidence. [Stage 4.1 evidence](docs/stages/04.md#stage-41-repository-pre-check-and-visitor-guide).
+
 Stage 4 adds copyable setup instructions from passing runs, pinned lockfile counts on real reports, and status titles on the check tab. The built-in browser verified the saved fixed, server-ready, and failed cases. The separate clean Vercel Sandbox check awaits a root README. [Stage 4 evidence](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence).
 
 Stage 3.23 merged PR 3 at `bea4fdb`, tagged `v0.3-build`, and deployed clean `main` with `npx vercel deploy --prod` from the linked local checkout. The Vercel Git-source deployment failed to read the GitHub repo and returned `git_info_fail`. The fresh server-ready check passed with HTTP 200 and the fresh missing-build check earned **Verified fix**. Continue on `stage/04-test` with the separate clean-environment run of MistClone's own README. [Release and live evidence](docs/stages/04.md#stage-323-build-release-and-production-checks), [production](https://mistclone.vercel.app).

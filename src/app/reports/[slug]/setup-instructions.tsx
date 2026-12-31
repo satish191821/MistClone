@@ -26,10 +26,11 @@ export function SetupInstructions({ setup, elapsedMs }: {
               <pre><code>{command}</code></pre>
               <div>
                 <strong>You should see</strong>
-                {output ? <pre>{output}</pre> : <p>No short output line was saved.</p>}
                 {readinessEndpoint && httpStatus != null && (
                   <p><code>{readinessEndpoint}</code> answered HTTP {httpStatus}.</p>
                 )}
+                {output && <pre>{output}</pre>}
+                {!output && !(readinessEndpoint && httpStatus != null) && <p>No short output line was saved.</p>}
               </div>
             </li>
           ))}
