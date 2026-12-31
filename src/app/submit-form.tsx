@@ -137,7 +137,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
       <details className="first-check-guide">
         <summary>First time here? Read this</summary>
         <p>The fastest way to start is <Link href={replayUrl}>Try a broken README</Link>. It replays a real check without using your limit.</p>
-        <p>Pick a repo to fill the link box.</p>
+        <p>Pick one and the check starts right away. It uses one of your checks.</p>
         <div className="starter-repositories">
           {starterRepositories.map(({ label, url }) => (
             <button className="button" key={label} type="button" disabled={submitting} onClick={() => {
