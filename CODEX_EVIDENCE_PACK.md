@@ -25,11 +25,11 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 | Name | Purpose | First stage | Who set it up | Free or paid | What runs automatically |
 | --- | --- | --- | --- | --- | --- |
 | Codex and MistClone lifecycle skills | Build, review, and record task evidence | 1 Understand | Participant directed setup. Codex created the project skills and configured project roles. | Codex plan cost unknown. Project skills are free. | Codex records local tool and run metadata. Skills run when selected. |
-| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Design for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | No project GitHub Actions recorded. |
-| Codex Review on GitHub | Review MistClone pull requests | 2 Design | The participant enabled automatic reviews. | Codex plan cost unknown. | Codex automatically reviews pull requests. |
+| Git, GitHub, and GitHub CLI | Track work, host MistClone and the demos, manage PRs | 1 Understand for Git and GitHub. 2 Plan for GitHub CLI. | Participant authorized publication. Codex initialized Git and used the CLI for PRs. | Git is free. GitHub plan unknown. | No project GitHub Actions recorded. |
+| Codex Review on GitHub | Review MistClone pull requests | 2 Plan | The participant enabled automatic reviews. | Codex plan cost unknown. | Codex automatically reviews pull requests. |
 | AgentTrace plugin and CLI | Capture local agent activity | 1 Understand | Codex installed it at the participant's request. The participant approved the hooks. | Free tool. | Hooks are configured. Live capture remains unverified. |
-| Context7 MCP and official documentation search | Verify service, CLI, and framework behavior | 2 Design | Codex configured Context7 at the participant's request. | Context7 plan unknown. Public documentation is free. | Fetches documentation when called. |
-| Addy Agent Skills | Provide the five allowed engineering workflows | 2 Design | Codex installed the plugin at the participant's request. | Free skills. | Runs when a skill is selected. |
+| Context7 MCP and official documentation search | Verify service, CLI, and framework behavior | 2 Plan | Codex configured Context7 at the participant's request. | Context7 plan unknown. Public documentation is free. | Fetches documentation when called. |
+| Addy Agent Skills | Provide the five allowed engineering workflows | 2 Plan | Codex installed the plugin at the participant's request. | Free skills. | Runs when a skill is selected. |
 | PowerShell, Node.js, npm, and npx | Edit and inspect files, run project checks, invoke CLIs | 1 Understand for PowerShell. 3 Build for the Node.js project toolchain. | PowerShell was available. Codex set up the project scripts. | Free tools. | Vercel installs dependencies and runs the build during deployment. |
 | Built-in browser, Computer Use, and Chrome | Check layouts, run submissions, and handle sign-in | 3 Build | Codex used the browser tools. The participant handled provider sign-in. | Tool access cost unknown. Chrome is free. | Checks run when invoked. |
 | Vercel Hosting and Vercel CLI | Publish the app and serve server routes | 3.3 Build | Codex created and linked the project. The participant approved device sign-in. | Hobby, free within plan limits. | Vercel builds on deployment and serves requests. |
@@ -39,18 +39,18 @@ The GeeksforGeeks 1-Month Build Challenge screenshot lists a solo project across
 
 ## Lifecycle stages
 
-We use these eight stage names and will rename them if the official list differs.
+The challenge names these eight stages.
 
 | Stage | Evidence file | Codex skill | Status |
 | --- | --- | --- | --- |
-| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
-| 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
+| 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Merged and tagged. |
+| 2. Plan | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Merged and tagged. |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
-| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | [Security review and fixes](docs/stages/05.md#stage-5-security-review) |
-| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | [Result guidance and checks](docs/stages/06.md#stage-6-result-guidance) |
-| 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
-| 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Planned |
+| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | In an open pull request. |
+| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | In an open pull request. |
+| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Not finished yet. |
+| 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Not finished yet. |
 
 ## Stage notes
 
@@ -84,6 +84,11 @@ We use these eight stage names and will rename them if the official list differs
 ### Stage 6.4 README rewrite
 
 - Replaced the README with the requested product summary, current limits, 100-project pre-check results, three-step self-check, and status of all eight Codex stages. Preserved the existing blue `npm` and purple `run` home preview styling. Main model and effort are unknown in task metadata; no agents were used. The single requested `npm test` passed all 331 tests in 17 files; `git diff --check` passed. [Stage notes](docs/stages/06.md#stage-64-readme-rewrite) and [ledger](docs/evidence/ledger.md#stage-64-readme-rewrite).
+
+### Challenge stage names and roadmap
+
+- Updated lifecycle names to Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stages 1–4 are merged and tagged, stages 5–6 are in open pull requests, and stages 7–8 are not finished. Removed stage working-label lines and moved fix PR, npm package, badge, and MCP items from checklists to `docs/roadmap.md`. Stage 7 now names Vercel Sandbox. Explicitly scoped blue `npm` and purple `run` CSS in the home README preview.
+- GPT-6 with runtime default effort; no agents. `npm test` passed 331 tests in 17 files. `git diff --check` passed. Static check found one README command block, zero stage working labels, and zero old title matches in official headers/tables. [Stage notes](docs/stages/06.md#challenge-stage-names-and-roadmap).
 
 ### Stage 5 security review
 

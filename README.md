@@ -1,3 +1,5 @@
+# MistClone
+
 Test your README before your users do.
 
 [Open MistClone](https://mistclone.vercel.app) · [Watch a real check](https://mistclone.vercel.app/runs/a0d1cb45-20ef-47f5-bf10-71739addcdc5)
@@ -48,4 +50,15 @@ npm run build
 
 ## How it was built
 
-MistClone was built with Codex in eight stages. Stages 1–3 are done. Stages 4–6 are not done yet; their checklists still have open work. Stages 7–8 are planned and not done yet. See the [stage notes](docs/stages/) and the [task ledger](docs/evidence/ledger.md).
+MistClone was built with Codex in eight stages:
+
+1. [Understand](docs/stages/01.md) — merged and tagged.
+2. [Plan](docs/stages/02.md) — merged and tagged.
+3. [Build](docs/stages/03.md) — merged and tagged.
+4. [Test](docs/stages/04.md) — merged and tagged.
+5. [Review](docs/stages/05.md) — in an open pull request.
+6. [Document](docs/stages/06.md) — in an open pull request.
+7. [Ship](docs/stages/07.md) — not finished yet.
+8. [Automate](docs/stages/08.md) — not finished yet.
+
+See the [task ledger](docs/evidence/ledger.md) and [roadmap](docs/roadmap.md).

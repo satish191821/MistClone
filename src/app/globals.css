@@ -361,6 +361,8 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .home-readme-preview .terminal-diff .setup-log-program { color: var(--blue); }
 .home-readme-preview .setup-log-action { color: var(--purple); }
 .home-readme-stamp { color: light-dark(#fff, var(--green)); background: light-dark(#216249, var(--green-wash)); border-color: light-dark(#216249, var(--green)); }
+.home-readme-preview pre.terminal-diff code .setup-log-program { color: var(--blue); }
+.home-readme-preview pre.terminal-diff code .setup-log-action { color: var(--purple); }
 .home-readme-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 47px; padding: 5px clamp(9px, 2vw, 21px); border-block-start: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .home-examples li { border-block-end: 1px solid var(--line); }
 .home-examples a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 8rem 1.3rem; align-items: center; gap: 7px clamp(12px, 2vw, 30px); padding: clamp(18px, 2.4vw, 31px) 9px; color: var(--ink); text-decoration: none; }
