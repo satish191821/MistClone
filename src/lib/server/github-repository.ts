@@ -249,8 +249,11 @@ export function readSteps(readme: string, allowUnlabeledSetup = false): SetupSte
 
   for (const fence of fences) {
     if (!fence.lines.some(line => line.trim()) || fence.section === "ignored" || outputLanguage.test(fence.language)) continue;
-    const looksLikeShell = fence.lines.some(line => unfencedCommand.test(line));
-    if (fence.section === "unknown" && !shellLanguage.test(fence.language) && !looksLikeShell) continue;
+    const looksLikeShell = fence.lines.some(line => {
+      const program = /^\s*(?:\$\s+)?(?:\(\s*)?([\w-]+)(?:\s|$)/.exec(line)?.[1] ?? "";
+      return unfencedCommand.test(line) || localCommand.test(program);
+    });
+    if (fence.section === "unknown" && fence.language && !shellLanguage.test(fence.language) && !looksLikeShell) continue;
     if (fence.section === "unknown" && shellLanguage.test(fence.language) && !allowUnlabeledSetup) {
       throw new UnclearSetupError("The README contains a shell fence under an unrecognized heading.");
     }

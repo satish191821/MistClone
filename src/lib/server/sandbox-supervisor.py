@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import pwd
+from queue import Empty, SimpleQueue
 import re
 import selectors
 import shutil
@@ -11,6 +12,7 @@ import signal
 import subprocess
 import sys
 import tarfile
+from threading import Event, Thread
 import time
 from urllib.parse import urlsplit
 
@@ -20,6 +22,7 @@ CHECKOUT = Path("/workspace/checkout")
 RUNNER = "mistclone-runner"
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_ENTRIES = 5000
+MAX_RESPONSE_HEADER_BYTES = 32 * 1024
 
 
 def stage():
@@ -65,29 +68,61 @@ def stage():
         os.chown(path, account.pw_uid, account.pw_gid)
 
 
-def probe(endpoint, time_left):
+def final_http_status(connection, deadline):
+    pending = b""
+    remaining = MAX_RESPONSE_HEADER_BYTES
+    while remaining > 0:
+        time_left = deadline - time.monotonic()
+        if time_left <= 0:
+            return None
+        connection.settimeout(time_left)
+        data = connection.recv(min(4096, remaining))
+        if not data:
+            return None
+        remaining -= len(data)
+        pending += data
+        while b"\r\n\r\n" in pending:
+            header, _, pending = pending.partition(b"\r\n\r\n")
+            status_line = header.split(b"\r\n", 1)[0]
+            match = re.fullmatch(rb"HTTP/1\.[01] ([1-5][0-9]{2})(?: .*)?", status_line)
+            if not match:
+                return None
+            status = int(match[1])
+            if status >= 200:
+                return status
+    return None
+
+
+def readiness_url(endpoint):
     url = urlsplit(endpoint)
     if (url.scheme != "http" or url.hostname not in ("localhost", "127.0.0.1")
             or not url.port or url.username or url.password or url.fragment):
         raise ValueError("Expected a documented loopback HTTP endpoint")
-    conn = http.client.HTTPConnection("127.0.0.1", url.port, timeout=min(0.3, time_left))
-    signal.signal(signal.SIGALRM, interrupt_probe)
-    signal.setitimer(signal.ITIMER_REAL, min(0.4, time_left))
-    try:
-        path = url.path or "/"
-        if url.query:
-            path += "?" + url.query
-        conn.request("GET", path, headers={"Host": url.netloc})
-        return conn.getresponse().status
-    except (OSError, http.client.HTTPException):
-        return None
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        conn.close()
+    return url
 
 
-def interrupt_probe(_signal, _frame):
-    raise TimeoutError("Probe deadline elapsed")
+def probe(url, deadline, stopped, result):
+    path = url.path or "/"
+    if url.query:
+        path += "?" + url.query
+    while not stopped.is_set():
+        time_left = deadline - time.monotonic()
+        if time_left <= 0:
+            return
+        # Retry short connection attempts while the server starts. Once connected,
+        # allow the response to use the rest of the readiness window.
+        conn = http.client.HTTPConnection("127.0.0.1", url.port, timeout=min(0.3, time_left))
+        try:
+            conn.request("GET", path, headers={"Host": url.netloc, "Connection": "close"})
+            status = final_http_status(conn.sock, deadline)
+            if status is not None:
+                result.put(status)
+                return
+        except (OSError, http.client.HTTPException):
+            pass
+        finally:
+            conn.close()
+        stopped.wait(min(0.4, max(0, deadline - time.monotonic())))
 
 
 def record(directory, data):
@@ -114,6 +149,7 @@ def execute(position, launch_id, deadline_ms, max_output):
         record(directory, {"exitCode": None, "state": "INCOMPLETE", "httpStatus": None, "truncated": False})
         return
     endpoint = step["readinessEndpoint"]
+    probe_url = readiness_url(endpoint) if endpoint else None
     account = pwd.getpwnam(RUNNER)
     wall_time_left = deadline_ms / 1000 - time.time()
     if wall_time_left <= 0:
@@ -136,9 +172,13 @@ def execute(position, launch_id, deadline_ms, max_output):
         truncated = False
         http_status = None
         exit_code = None
-        next_probe = time.monotonic()
+        probe_result = SimpleQueue()
+        probe_stopped = Event()
         try:
             selector.register(process.stdout, selectors.EVENT_READ)
+            if probe_url:
+                probe_thread = Thread(target=probe, args=(probe_url, deadline, probe_stopped, probe_result), daemon=True)
+                probe_thread.start()
             while True:
                 time_left = deadline - time.monotonic()
                 if time_left <= 0:
@@ -157,6 +197,14 @@ def execute(position, launch_id, deadline_ms, max_output):
                 if now >= deadline:
                     state = "TIMED_OUT"
                     break
+                if endpoint:
+                    try:
+                        http_status = probe_result.get_nowait()
+                    except Empty:
+                        pass
+                    else:
+                        state = "PASSED" if http_status < 500 else "FAILED"
+                        break
                 if exit_code is not None:
                     # Drain bytes already in the pipe without waiting for descendants.
                     while selector.select(0):
@@ -170,16 +218,8 @@ def execute(position, launch_id, deadline_ms, max_output):
                             break
                     state = "PASSED" if exit_code == 0 and not endpoint else "FAILED"
                     break
-                if endpoint and now >= next_probe:
-                    http_status = probe(endpoint, deadline - now)
-                    if time.monotonic() >= deadline:
-                        state = "TIMED_OUT"
-                        break
-                    if http_status is not None:
-                        state = "PASSED" if http_status < 500 else "FAILED"
-                        break
-                    next_probe = time.monotonic() + 0.4
         finally:
+            probe_stopped.set()
             terminate(process)
             process.stdout.close()
     record(directory, {"exitCode": exit_code, "state": state, "httpStatus": http_status, "truncated": truncated})

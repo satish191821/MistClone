@@ -187,16 +187,21 @@ export async function advanceRun(
         finish(state, "INCOMPLETE", "UNVERIFIED", "The sandbox setup did not complete in time.", now());
       } else {
         const prepSignal = AbortSignal.any([signal, AbortSignal.timeout(Date.parse(state.createdAt) + 60_000 - clock())]);
-        const classify = runner.classify && (async (readme: string) => {
-          if (state.classificationStarted || !runner.classify) return false;
+        const classifyReadme = runner.classify;
+        const classify: SetupClassifier | undefined = (classifyReadme || state.allowUnlabeledSetup) ? async (readme) => {
+          if (state.allowUnlabeledSetup) return true;
+          if (state.classificationStarted || !classifyReadme) return false;
           state.classificationStarted = true;
           state.modelUsagePending = true;
           if (!await save(false)) throw new Error("Classification lease ended.");
-          const { accepted, usage } = await runner.classify(readme, prepSignal);
+          const { accepted, usage } = await classifyReadme(readme, prepSignal);
           recordUsage(state, usage);
           state.modelUsagePending = false;
+          // Preparation reads the same pinned README on retry. Save its classification before downloading the archive.
+          state.allowUnlabeledSetup = accepted;
+          if (!await save(false)) throw new Error("Classification lease ended.");
           return accepted;
-        });
+        } : undefined;
         if (state.classificationStarted && !state.modelUsage?.length) state.modelUsageIncomplete = true;
         const prepared = await runner.prepare(state.repositoryUrl, prepSignal, classify, {
           sha: state.commitSha,

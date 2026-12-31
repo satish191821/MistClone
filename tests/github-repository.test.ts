@@ -239,6 +239,8 @@ describe("ordered setup plan", () => {
     ["an unfinished group", code("npm ci", "(", "npm run build")],
     ["an unfinished && chain", code("npm ci", "npm run build &&")],
     ["an unclear fenced configuration", `${code("npm ci")}\n\`\`\`yaml\nsetting: true\n\`\`\``],
+    ["an untagged required command under an unknown heading", `${code("npm ci")}\n## Required preparation\n\`\`\`\nnode verify.js\n\`\`\``],
+    ["a mistagged required command under an unknown heading", `${code("npm ci")}\n## Required preparation\n\`\`\`text\nnode verify.js\n\`\`\``],
     ["a nested fence", `${code("npm ci")}\n> \`\`\`bash\n> npm run build\n> \`\`\``],
   ])("rejects %s without fetching the archive", async (_case, readme) => {
     const request = github(readme);

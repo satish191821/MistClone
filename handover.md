@@ -69,7 +69,7 @@ Stage 3.20 makes saved diagnoses the check failure text, removes the demo-specif
 
 Stage 3.21 hides failure banners on proven reports, keeps them available from Sandbox 1 and AI fix, uses short diagnosis-waiting copy, and limits phone README marks to symbols. It also records corrected reference authorship and archived token totals for Stages 3.7–3.12. [Stage 3.21 notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks). No deployment was made.
 
-Stage 3 closeout raises live Supabase admission to 5 checks per visitor per rolling hour and 30 site-wide per rolling day. The Build branch has the matching messages. The app release follows maintainer review. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits).
+Stage 3 closeout raises live Supabase admission to 5 checks per visitor per rolling hour and 30 site-wide per rolling day. The Build branch has the matching messages. The PR review surfaced four issues in setup selection, HTTP readiness and classification retries, all fixed and checked on the branch. The app release follows maintainer review. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [Stage 3 Build PR](https://github.com/satish191821/MistClone/pull/3).
 
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 

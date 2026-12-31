@@ -66,6 +66,36 @@ it("exposes the saved pin and the sandbox preparation intent independently", asy
   expect(toProgress(state(), 0)).toMatchObject({ phase: "BASELINE", preparingSandbox: false });
 });
 
+it("reuses saved classification and usage after an archive download fails", async () => {
+  const { runner, state, tick } = fixture();
+  const prepare = runner.prepare.getMockImplementation()!;
+  const usage = {
+    model: "gpt-6-luna" as const, inputTokens: 80, cachedInputTokens: 0,
+    cacheWriteTokens: 0, outputTokens: 5, costUsd: 0.00002,
+  };
+  const classify = vi.fn(async () => ({ accepted: true, usage }));
+  const downloadArchive = vi.fn().mockRejectedValueOnce(new Error("GitHub temporarily unavailable"));
+  Object.assign(runner, {
+    classify,
+    prepare: async (...[, , classifyReadme, pin]: Parameters<Runner["prepare"]>) => {
+      if (!pin?.sha) await pin!.onPinned(sha);
+      else expect(pin.sha).toBe(sha);
+      expect(await classifyReadme?.("Pinned README")).toBe(true);
+      expect(state()).toMatchObject({ commitSha: sha, allowUnlabeledSetup: true, modelUsage: [usage] });
+      await downloadArchive();
+      return { ...await prepare(), allowUnlabeledSetup: true };
+    },
+  });
+
+  await tick();
+  expect(state()).toMatchObject({ phase: "PREPARING", classificationStarted: true, modelUsagePending: false });
+  expect(runner.provision).not.toHaveBeenCalled();
+  await tick();
+  expect(state()).toMatchObject({ phase: "BASELINE", allowUnlabeledSetup: true, modelUsage: [usage] });
+  expect(classify).toHaveBeenCalledOnce();
+  expect(downloadArchive).toHaveBeenCalledTimes(2);
+});
+
 describe("clean README replay", () => {
   const diff = "frozen README edit";
   const readmeEdit = { path: "README.md", original: "old", amended: "fixed" };

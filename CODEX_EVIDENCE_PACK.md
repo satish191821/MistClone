@@ -45,7 +45,7 @@ We use these eight stage names and will rename them if the official list differs
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Implementation complete](docs/stages/03.md#stage-3-closeout-and-check-limits) |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [PR open and review fixes checked](https://github.com/satish191821/MistClone/pull/3) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
@@ -392,3 +392,4 @@ Probe token counts came from the Responses API. Production token counts came fro
 
 - The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.
 - Local metadata confirms `gpt-6.2-sol` medium and 2,083,424 total tokens in the precommit snapshot. No agents. The full pass recorded 257 tests, lint, typecheck and the local production build. Git whitespace passed. Checked 25 tracked Markdown files and repaired five missing ledger anchors. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [task ledger](docs/evidence/ledger.md#stage-3-closeout-and-check-limits).
+- The GitHub Codex review reported four findings. The follow-up rejects unclear required fences, waits for a final HTTP status within the readiness window, and saves accepted classification before archive download. The final pass recorded 260 Vitest tests, four Python tests, lint, typecheck, build and Git whitespace checks. The follow-up Codex log snapshot recorded 7,474,245 cumulative tokens. [Review and checks](docs/stages/03.md#pull-request-review).
