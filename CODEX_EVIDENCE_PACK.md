@@ -47,12 +47,18 @@ The challenge names these eight stages.
 | 2. Plan | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Merged and tagged. |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
-| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | In an open pull request. |
-| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | In an open pull request. |
-| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Not finished yet. |
+| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Merged and tagged `v0.5-review`; HTTP restart limitation recorded. |
+| 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Merged and tagged `v0.6-document`. |
+| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Production and both live checks complete; [PR 7](https://github.com/satish191821/MistClone/pull/7) open with review requested. |
 | 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Not finished yet. |
 
 ## Stage notes
+
+### Stage 7 production release and live checks
+
+- The participant requested the starter copy update, a known-limit reply and note for PR 5, non-squash merges and tags for PRs 5 and 6, production deployment from main, both live demo checks, and a Stage 7 PR. No agents. Main chat used `gpt-6-luna` medium.
+- Deployed merged `main` revision `a2e499e` to [mistclone.vercel.app](https://mistclone.vercel.app). The server-ready run passed with HTTP 200. The missing-build run failed `npm test` at README line 9, proposed `npm run build`, then passed all three steps from the same pin in a new sandbox and showed Verified fix. [Reports and detailed evidence](docs/stages/07.md#stage-7-production-release-and-live-checks).
+- Read the MistClone Deploy skill and project evidence; used PowerShell, Git/GitHub tools, Vercel CLI, Context7 Vercel CLI docs, and the built-in browser. Sandbox Git write/network attempts were blocked before authorized retries. One GitHub merge call was retried after correcting a connector schema error. No environment values were read or changed. Per-task token totals are unknown.
 
 ### Stage 6 result guidance
 
