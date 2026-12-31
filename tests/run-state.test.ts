@@ -154,8 +154,8 @@ describe("clean README replay", () => {
     expect(toReport(state())).toMatchObject({ verdict: "UNVERIFIED", message: "Our computer ran out of memory. This doesn't mean your README is wrong." });
   });
 
-  it("explains the check time limit without blaming the README", () => {
-    const step = { kind: "COMMAND" } as never;
+  it.each(["COMMAND", "HTTP_READINESS"] as const)("explains the %s time limit without blaming the README", (kind) => {
+    const step = { kind } as never;
     expect(setupOutcome(step, { state: "TIMED_OUT", exitCode: null, httpStatus: null, truncated: false }, "").message)
       .toBe("Our time limit stopped this step. This doesn't mean your README is wrong.");
   });

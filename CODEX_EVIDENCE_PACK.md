@@ -62,7 +62,11 @@ We use these eight stage names and will rename them if the official list differs
 ### Stage 6.2 resource limits, command evidence and loading states
 
 - The participant requested resource-limit wording, two sandbox CPUs, unified square panels, visible selected and omitted README commands, and the branded staged loader.
-- The main chat used `gpt-6-luna` at high effort, as recorded in the local Codex log. Added regressions and checked the report/check UI in dark and light themes. 329 Vitest tests, lint, typecheck, production build and whitespace checks passed. The browser reported 405 CSS pixels after a 390px request. No agents or real API calls. [Stage notes and token snapshot](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states), [ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
+- The main chat used `gpt-6-luna` at high effort, as recorded in the local Codex log. Added regressions and checked the report/check UI in dark and light themes. 330 Vitest tests, lint, typecheck, production build and whitespace checks passed. The browser reported 405 CSS pixels after a 390px request. No agents or real API calls. [Stage notes and token snapshot](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states), [ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
+
+### Stage 6.2 timeout wording follow-up
+
+- The timeout message now covers HTTP readiness steps as well as ordinary commands. Added a regression for each; the final full suite and build checks passed. `gpt-6-luna` high, no agents. [Stage notes](docs/stages/06.md#stage-62-timeout-wording-follow-up), [ledger](docs/evidence/ledger.md#stage-62-timeout-wording-follow-up).
 
 ### Stage 5 security review
 

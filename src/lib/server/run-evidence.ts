@@ -55,7 +55,7 @@ export function setupOutcome(step: Step, result: StepEvidence, output: string): 
   };
   if (result.state === "TIMED_OUT") return {
     status: "TIMED_OUT",
-    message: step.kind === "HTTP_READINESS" ? "Timed out waiting for HTTP response." : "Our time limit stopped this step. This doesn't mean your README is wrong.",
+    message: "Our time limit stopped this step. This doesn't mean your README is wrong.",
   };
   if (result.state === "INCOMPLETE") return { status: "INCOMPLETE", message: "The sandbox could not confirm the step result." };
   if (result.state === "FAILED") {
