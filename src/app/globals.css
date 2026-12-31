@@ -164,7 +164,7 @@ h2 { font-size: 1.45rem; line-height: 1.17; letter-spacing: -.03em; }
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   grid-template-areas: "intro readme" "form readme";
   gap: 26px clamp(26px, 5vw, 76px);
-  padding-block: clamp(48px, 6vw, 85px) clamp(50px, 5vw, 76px);
+  padding-block: 36px clamp(50px, 5vw, 76px);
 }
 .hero-intro { grid-area: intro; align-self: end; }
 .hero form { grid-area: form; align-self: start; }
@@ -236,6 +236,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .margin-mark.passed { border-color: light-dark(#216249, var(--green)); background: light-dark(#216249, var(--green-wash)); color: light-dark(#fff, var(--green)); }
 .margin-mark.failed { border-color: light-dark(#a22f32, var(--red)); background: light-dark(#a22f32, var(--red-wash)); color: light-dark(#fff, var(--red)); }
 .margin-mark.fixed { border-color: light-dark(#73580a, var(--yellow-ink)); background: light-dark(#f9e650, var(--yellow-wash)); color: light-dark(#382d07, var(--yellow-ink)); }
+.marked-readme .setup-log-program { color: var(--blue); }
 .margin-mark.unrun { color: var(--muted); white-space: normal; }
 .broken-command { background: var(--red-wash); box-shadow: 0 2px var(--red); }
 .sheet-diagnosis td { padding-block: 0 8px; font-size: .87em; }
@@ -545,7 +546,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 32px); }
   :root { --site-header-height: 62px; }
-  .hero { padding-block: 39px 40px; }
+  .hero { padding-block: 24px 40px; }
   .hero h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
   .input-row { display: grid; gap: 8px; }
   .input-row .button { width: 100%; margin: 0; justify-self: stretch; }

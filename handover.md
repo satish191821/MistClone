@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-The challenge stage names now appear in the docs: Plan and Ship replace the old stage titles. The README links all eight stages and their current status. Deferred fix PR, npm package, badge, and MCP work is in [roadmap](docs/roadmap.md). The home README preview's `npm` and `run` colors are explicitly scoped. `npm test` passed 331 tests. [Stage notes](docs/stages/06.md#challenge-stage-names-and-roadmap) and [ledger](docs/evidence/ledger.md#challenge-stage-names-and-roadmap).
+The latest home style update sets hero top padding to 36px (24px on phones) and colors `npm` blue in the top `.marked-readme`. See [stage notes](docs/stages/06.md#home-hero-spacing-and-readme-command-color) and [ledger](docs/evidence/ledger.md#home-hero-spacing-and-readme-command-color).
 
 The previous Stage 6.4 visual work restored the tagged home, check, and result colors, the Copy line button, and the first failure details while keeping the new logo loader, dark live log, and result layout. `npm test` passed all 331 tests. This task rewrote the public README and retained the existing `npm` and `run` preview colors. See [Stage 6.4 notes](docs/stages/06.md#stage-64-readme-rewrite) and [task ledger](docs/evidence/ledger.md#stage-64-readme-rewrite). The branch is `stage/06-document`; no deployment was made.
 

@@ -324,3 +324,7 @@ Main model and effort are unknown in available task metadata. No agents. Rewrote
 ## Challenge stage names and roadmap
 
 Main model: GPT-6. Reasoning effort: runtime default. No agents. Matched documentation to Understand, Plan, Build, Test, Review, Document, Ship, and Automate; moved deferred checklist work to `docs/roadmap.md`; updated README linked stage statuses and reinforced the home README preview's `npm`/`run` colors. `npm test` passed 331 tests in 17 files; `git diff --check` passed. [Stage notes](../stages/06.md#challenge-stage-names-and-roadmap).
+
+## Home hero spacing and README command color
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Set hero top padding to 36px desktop and 24px on phones; set `npm` blue in the top `.marked-readme`. `npm test` passed 331 tests in 17 files; `git diff --check` passed. [Stage notes](../stages/06.md#home-hero-spacing-and-readme-command-color).

@@ -90,6 +90,10 @@ The challenge names these eight stages.
 - Updated lifecycle names to Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stages 1–4 are merged and tagged, stages 5–6 are in open pull requests, and stages 7–8 are not finished. Removed stage working-label lines and moved fix PR, npm package, badge, and MCP items from checklists to `docs/roadmap.md`. Stage 7 now names Vercel Sandbox. Explicitly scoped blue `npm` and purple `run` CSS in the home README preview.
 - GPT-6 with runtime default effort; no agents. `npm test` passed 331 tests in 17 files. `git diff --check` passed. Static check found one README command block, zero stage working labels, and zero old title matches in official headers/tables. [Stage notes](docs/stages/06.md#challenge-stage-names-and-roadmap).
 
+### Home hero spacing and README command color
+
+- Changed the home hero top padding to 36px, with 24px on phones, and colored `npm` blue inside `.marked-readme`. GPT-6 with runtime default effort; no agents. `npm test` passed all 331 tests in 17 files; `git diff --check` passed. [Stage notes](docs/stages/06.md#home-hero-spacing-and-readme-command-color) and [ledger](docs/evidence/ledger.md#home-hero-spacing-and-readme-command-color).
+
 ### Stage 5 security review
 
 - The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).
