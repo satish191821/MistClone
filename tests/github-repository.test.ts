@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { createSetupSelector } from "../src/lib/server/readme-selection";
 import {
   fetchPinnedArchive,
   fetchPinnedReadme,
@@ -86,6 +87,39 @@ describe("repository pre-check", () => {
       const select = async () => ({ answer: { status: "clear", picked, server: null, omitted: [] }, usage: null });
       expect(await precheckRepository(repository, signal, github(readme), select)).toHaveProperty("checks");
     }
+  });
+
+  it("keeps every part of a multiline private-key block out of the model request", async () => {
+    const marker = ["PRIVATE", "KEY"].join(" ");
+    const readme = [
+      "## First steps", "```bash", "npm ci", "```",
+      "-----BEGIN " + marker + "-----", "synthetic-prose-body",
+      "```bash", "synthetic-fence-body", "```", "-----END " + marker + "-----",
+    ].join("\r\n");
+    const model = vi.fn<typeof fetch>().mockResolvedValue(Response.json({
+      status: "completed",
+      output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text:
+        JSON.stringify({ status: "clear", picked: [3], server: null, omitted: [] }),
+      }] }],
+    }));
+    const checked = await precheckRepository(repository, signal, github(readme), createSetupSelector("fake-key", model));
+    expect(checked).toMatchObject({ sha, selection: { picked: [[3, 3]] } });
+    expect(model).toHaveBeenCalledOnce();
+    const body = JSON.parse(String(model.mock.calls[0][1]?.body));
+    expect(body.input).not.toMatch(/synthetic-(?:prose|fence)-body|BEGIN|END/);
+    expect(JSON.parse(body.input).commands).toContainEqual({ line: 3, end: 3, text: "npm ci" });
+  });
+
+  it.each([
+    ["npm install example-package"],
+    ["npm install --global"],
+    ["cd example", "npm ci"],
+  ])("requires an install of root dependencies in either setup path (%s)", async (...commands) => {
+    const readme = code(...commands);
+    expect(() => readSteps(readme)).toThrow();
+    const select = choose(commands.map((_, index) => 4 + index));
+    expect(await precheckRepository(repository, signal, github(readme), select)).toHaveProperty("checks");
+    expect(select).toHaveBeenCalledOnce();
   });
 
   it("omits a server with no address and reports the reason even for a deterministic setup", async () => {

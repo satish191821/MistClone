@@ -46,13 +46,18 @@ We use these eight stage names and will rename them if the official list differs
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
 | 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Merged and tagged `v0.3-build`](https://github.com/satish191821/MistClone/tree/v0.3-build) |
-| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | [In progress](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes) |
-| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
+| 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
+| 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | [Security review and fixes](docs/stages/05.md#stage-5-security-review) |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
 | 7. Deploy | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Planned |
 | 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Planned |
 
 ## Stage notes
+
+### Stage 5 security review
+
+- The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).
+- The main chat used `gpt-6.2-sol` medium. The configured read-only reviewer used `gpt-6.3-astra` medium. Fixed readiness checks that could credit a different listener, redacted multiline README material before model selection, and required a root npm install in both selection paths. Documented pre-check spending limits and historical Git email exposure. The full local pass included 335 Vitest tests, eight Python tests, lint, typecheck and build. [Findings, tools and token snapshots](docs/stages/05.md#stage-5-security-review), [ledger](docs/evidence/ledger.md#stage-5-security-review).
 
 ### Stage 1 — Understand
 

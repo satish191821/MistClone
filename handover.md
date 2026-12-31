@@ -9,7 +9,7 @@
 | Public GitHub repo | [satish191821/MistClone](https://github.com/satish191821/MistClone) |
 | Git remote | `origin` → `https://github.com/satish191821/MistClone.git` |
 | Default branch | `main` |
-| Current branch | `stage/04-test` |
+| Current branch | `stage/05-review` |
 
 Start new Codex chats from the existing **MistClone** project and use the local folder for the latest work. Check the current branch and local changes before starting; this handover intentionally records no commit hashes.
 
@@ -25,7 +25,9 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 4.6 fixes the repository size pre-check and both [PR 4 review findings](https://github.com/satish191821/MistClone/pull/4). The full local checks passed. Release steps and the live Meow-Generator refusal are tracked in [Stage 4.6 notes](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes). The prior Stage 4.5 live runs and costs remain in [Stage 4.5 notes](docs/stages/04.md#stage-45-live-database-release-and-four-repository-checks). The clean Vercel Sandbox run of MistClone's own README remains pending.
+Stage 5 reviewed the untrusted repository, sandbox, database, and public report boundaries and fixed readiness evidence, README redaction, and root npm install validation. [Stage 5 findings and checks](docs/stages/05.md#stage-5-security-review).
+
+Stage 4.6 merged and was tagged `v0.4-test`. The participant confirmed that the production pre-check refused Meow-Generator without using a run check. The separate clean Vercel Sandbox run of MistClone's own README remains pending. [Stage 4.6 notes](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).
 
 Stage 4.3 selects fenced README commands with Luna during pre-check when the deterministic reader is inconclusive. Run admission saves the picks, omissions and usage. The check and report state which commands the result covers. The same 25 pinned projects went from zero admissions to 15 after replaying the recorded model answers through the corrected validator, with 72,226 live API tokens costing about $0.009685. The migration was applied in Stage 4.5; MistClone’s own clean Vercel Sandbox run remains pending. [Stage 4.3 evidence](docs/stages/04.md#stage-43-ai-selection-in-repository-pre-check).
 
@@ -108,4 +110,4 @@ The project team has ten defined roles: architect, automator, builder, documente
 
 ## Starter prompt for a new chat
 
-> Continue MistClone in `D:\MistClone` on `stage/04-test`. Read `handover.md`, `AGENTS.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/stages/04.md`. Use `$mistclone-test`. Check the remaining Stage 4 work and record the commands and actual results.
+> Continue MistClone in `D:\MistClone` on `stage/05-review`. Read `AGENTS.md`, `handover.md`, `REQUIREMENTS.md`, `CODEX_EVIDENCE_PACK.md`, and `docs/stages/05.md`. Use `$mistclone-review` and check the remaining Stage 5 items.
