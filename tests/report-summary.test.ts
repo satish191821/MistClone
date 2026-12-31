@@ -247,7 +247,7 @@ describe("saved report", () => {
   });
 
   it("uses the requested browser tab icon", () => {
-    const icon = readFileSync(new URL("../src/app/icon.svg", import.meta.url), "utf8");
+    const icon = readFileSync(new URL("../src/app/icon.svg", import.meta.url), "utf8").replace(/\r\n/g, "\n");
     expect(icon).toBe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f9e650"/><path d="M7 10h18M7 16h18M7 22h11" stroke="#191c20" stroke-width="3"/></svg>\n');
   });
 
