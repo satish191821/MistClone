@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
   fetchPinnedArchive,
@@ -5,6 +6,7 @@ import {
   normalizePublicRepositoryUrl,
   precheckRepository,
   prepareRepository,
+  readSteps,
   UnsupportedRepositoryError,
 } from "../src/lib/server/github-repository";
 
@@ -40,6 +42,17 @@ function code(...commands: string[]) {
 
 describe("repository pre-check", () => {
   const signal = new AbortController().signal;
+
+  it("accepts MistClone's own README and runs only its key-free setup commands", async () => {
+    const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+    const manifest = readFileSync(new URL("../package.json", import.meta.url), "utf8");
+    const request = github(readme, {
+      [`${api}/contents/package.json?ref=${sha}`]: () => new Response(manifest),
+    });
+
+    await expect(precheckRepository(repository, signal, request)).resolves.toEqual({ sha });
+    expect(readSteps(readme).map(({ command }) => command)).toEqual(["npm ci", "npm test", "npm run build"]);
+  });
 
   it("pins the README and manifest without downloading an archive", async () => {
     const request = github(code("npm ci", "npm test"));
@@ -90,6 +103,25 @@ describe("repository pre-check", () => {
     expect(result).toMatchObject({ checks: expect.arrayContaining([
       { passed: false, message: expect.stringContaining("package manager other than npm") },
     ]) });
+  });
+
+  it.each(["🚀 Quick Start", "🧑🏽‍💻 Local Setup", "<a name='setup'></a>Setting up"])(
+    "recognizes decorated setup and example headings",
+    async (heading) => {
+      const readme = code("npm ci", "npm test").replace("Quick Start", heading)
+        + "\n## 💡 Usage examples\n```bash\nnpm login\n```";
+      await expect(precheckRepository(repository, signal, github(readme))).resolves.toEqual({ sha });
+      expect(readSteps(readme).map(({ command }) => command)).toEqual(["npm ci", "npm test"]);
+    },
+  );
+
+  it.each([
+    code("npm ci").replace("Quick Start", "🚀 First steps"),
+    code("npm ci").replace("Quick Start", "🚀 Quick Start") + "\nAlternatively, run Yarn.",
+  ])("still rejects decorated unknown headings and alternate setup paths", async (readme) => {
+    await expect(precheckRepository(repository, signal, github(readme))).resolves.toMatchObject({
+      checks: expect.arrayContaining([{ passed: false, message: expect.stringContaining("one clear Linux setup") }]),
+    });
   });
 });
 

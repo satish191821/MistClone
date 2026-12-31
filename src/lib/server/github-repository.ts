@@ -78,10 +78,16 @@ async function readBounded(response: Response, limit: number, signal: AbortSigna
 
 type Section = "setup" | "ignored" | "unknown";
 type Fence = { language: string; start: number; section: Section; lines: string[] };
-const setupHeading = /^(?:(?:local|project|application|app)\s+)?(?:quick\s*start|getting started|set[ -]?up|prerequisites|install(?:ation|ing)?|build(?:ing)?|run(?:ning)?|(?:local )?development|(?:linux|ubuntu)(?: setup)?)\b/i;
+const setupHeading = /^(?:(?:local|project|application|app)\s+)?(?:quick\s*start|getting started|set[ -]?up|setting up|prerequisites|install(?:ation|ing)?|build(?:ing)?|run(?:ning)?|(?:local )?development|(?:linux|ubuntu)(?: setup)?)\b/i;
 const ignoredHeading = /^(?:usage examples?|(?:api|cli)(?: reference)?|(?:configuration )?examples?|tests?|testing|benchmark\w*|deployment|deploy(?:ing)?|production|contribut\w+|licen[cs]e|support|troubleshoot\w*|faq|optional|windows|macos)\b/i;
 const shellLanguage = /^(?:sh|bash|shell|zsh|shell-session|console|terminal)$/i;
 const outputLanguage = /^(?:output|log)$/i;
+
+function headingLabel(title: string) {
+  return title
+    .replace(/^<a\s+(?:id|name)=(["'])[\w.:/-]+\1\s*>\s*<\/a>\s*/i, "")
+    .replace(/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D\s]+/u, "");
+}
 
 function scanReadme(readme: string, allowUnlabeledSetup: boolean) {
   const lines = readme.split(/\r\n?|\n/);
@@ -114,12 +120,13 @@ function scanReadme(readme: string, allowUnlabeledSetup: boolean) {
     if (heading || underlined) {
       const level = heading?.[1].length ?? (line.trimStart().startsWith("=") ? 1 : 2);
       const title = (heading?.[2] ?? prose.pop()?.text ?? "").trim().replace(/\s+#+$/, "");
+      const label = headingLabel(title);
       while (headings.length && headings.at(-1)!.level >= level) headings.pop();
       const parent = headings.at(-1)?.section ?? "unknown";
       const isDocumentTitle = level === 1 && !sawHeading;
-      const section = parent === "ignored" || (!isDocumentTitle && ignoredHeading.test(title))
+      const section = parent === "ignored" || (!isDocumentTitle && ignoredHeading.test(label))
         ? "ignored"
-        : setupHeading.test(title) ? "setup" : parent;
+        : setupHeading.test(label) ? "setup" : parent;
       headings.push({ level, section });
       sawHeading = true;
       if (section === "setup") prose.push({ line: index + 1, text: title, section });

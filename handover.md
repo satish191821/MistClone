@@ -25,6 +25,8 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
+Stage 4.2 adds the root README, tests its key-free pre-check plan, and adds hourly pre-check row retention to the existing minute-by-minute sweep. The tester checked 25 public repositories twice at the same pins. All 25 remained unsupported, and heading recognition exposed three more specific blockers. The migration awaits application. MistClone’s own clean Vercel Sandbox run remains a separate Stage 4 check. [Stage 4.2 evidence](docs/stages/04.md#stage-42-readme-and-pre-check-survey).
+
 Stage 4.1 adds a GitHub-only pre-check ahead of run admission, a first-visit guide with three fill-in repos, and saved proof excerpts in **Run it yourself**. The approved Supabase migration is in the branch and awaits application. The built-in browser checked submissions with local fixtures and reports with saved evidence. [Stage 4.1 evidence](docs/stages/04.md#stage-41-repository-pre-check-and-visitor-guide).
 
 Stage 4 adds copyable setup instructions from passing runs, pinned lockfile counts on real reports, and status titles on the check tab. The built-in browser verified the saved fixed, server-ready, and failed cases. The separate clean Vercel Sandbox check awaits a root README. [Stage 4 evidence](docs/stages/04.md#stage-4-report-reproduction-and-install-evidence).

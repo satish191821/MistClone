@@ -84,4 +84,21 @@ describe("repository pre-check migration", () => {
     expect(precheck).toMatch(/revoke all on function public.mc_begin_precheck[\s\S]*from public, anon, authenticated;/);
     expect(precheck).toMatch(/grant execute on function public.mc_begin_precheck[\s\S]*to service_role;/);
   });
+
+  it("deletes expired pre-check reservations in the existing minute-by-minute sweep", () => {
+    const cron = readFileSync(
+      new URL("../supabase/migrations/20261229000300_run_retention.sql", import.meta.url),
+      "utf8",
+    );
+    expect(cron).toContain("cron.schedule('mistclone-retention', '* * * * *', 'select public.mc_sweep()')");
+
+    const original = migration.match(/^create function public\.mc_sweep\(\)[\s\S]+?^\$\$;/m)?.[0];
+    const sweep = precheck.match(/^create or replace function public\.mc_sweep\(\)[\s\S]+?^\$\$;/m)?.[0];
+    const lock = "  perform pg_advisory_xact_lock(73176, 325);\n";
+    const deletion = "  delete from mistclone_private.precheck_requests where requested_at <= sweep_time - interval '1 hour';\n";
+    expect(sweep).toContain(lock + "  sweep_time := clock_timestamp();");
+    expect(sweep).toContain(deletion);
+    expect(sweep?.replace("create or replace function", "create function").replace(lock, "").replace(deletion, ""))
+      .toBe(original);
+  });
 });
