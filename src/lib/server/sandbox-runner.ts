@@ -7,6 +7,8 @@ import type { prepareRepository } from "./github-repository";
 export const sandboxBudgetMs = 10 * 60_000;
 export const stepOutputLimit = 64 * 1024;
 export const attemptOutputLimit = 256 * 1024;
+export const sandboxResources = { vcpus: 2 } as const;
+export const sandboxLimitsId = "v2-stage-6.2";
 const control = "/opt/mistclone";
 const supervisor = control + "/supervisor.py";
 const managedImage = "vercel/sandbox/universal:latest";
@@ -49,7 +51,7 @@ export async function provisionSandbox(
     image: previousProfile?.imageRevision ?? managedImage,
     persistent: false,
     ports: [],
-    resources: { vcpus: 1 },
+    resources: sandboxResources,
     timeout: sandboxBudgetMs,
     networkPolicy: {
       allow: { "registry.npmjs.org": [] },
@@ -98,9 +100,9 @@ export async function provisionSandbox(
         imageRevision: sandbox.image ?? managedImage,
         nodeVersion: nodeVersion.replace(/^v/, ""),
         npmVersion,
-        vcpus: sandbox.vcpus ?? 1,
+        vcpus: sandbox.vcpus ?? 2,
         memoryMiB: sandbox.memory ?? 2048,
-        limitsId: "v1-stage-3.4",
+        limitsId: sandboxLimitsId,
         networkPolicyId: "npm-registry-only-v1",
       },
     };

@@ -491,9 +491,11 @@ function selectedSteps(source: SelectionSource, picked: number[], reasons: Map<n
   const steps = [...selected.values()];
   return { steps, selection: {
     method: "ai", picked: steps.map(step => step.readmeLines),
+    commands: source.candidates.filter(candidate => selected.has(candidate.lines[0]))
+      .map(({ lines, command }) => ({ lines, command })),
     ...(steps.at(-1)?.kind === "HTTP_READINESS" && { serverLine: steps.at(-1)!.readmeLines[0] }),
     omitted: source.candidates.filter(candidate => !selected.has(candidate.lines[0]))
-      .map(({ lines }) => ({ lines, reason: reasons.get(lines[0]) ?? "outside_setup" })),
+      .map(({ lines, command }) => ({ lines, command, reason: reasons.get(lines[0]) ?? "outside_setup" })),
   } };
 }
 

@@ -102,7 +102,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             <span className="home-coming-status">Not available yet</span>
             <h3>Checks from your terminal</h3>
             <p>The same check without opening the website.</p>
-            <div className="home-command"><span aria-hidden="true">$</span> <code>npx mistclone</code></div>
+            <div className="home-command"><span aria-hidden="true">$</span> <code><span className="setup-log-program">npx</span> mistclone</code></div>
           </article>
         </div>
       </section>

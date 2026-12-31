@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BrandLoader } from "./brand-loader";
 import { normalizeRepositoryUrl, repositoryLinkHelp, submissionMessage } from "../lib/presentation";
 import type { PrecheckItem } from "../lib/repository-precheck";
 
@@ -33,10 +34,17 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
   const [limited, setLimited] = useState(false);
   const [repositoryUrl, setRepositoryUrl] = useState(initialRepositoryUrl);
   const [submitting, setSubmitting] = useState(false);
+  const [slow, setSlow] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const pending = useRef(false);
   const keys = useRef(new Map<string, string>());
   const replayUrl = `/runs/${replaySlug}`;
+
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = window.setTimeout(() => setSlow(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [submitting]);
 
   function clearFeedback() {
     setInvalidUrl(false);
@@ -45,17 +53,18 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
     setLimited(false);
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function submit(event?: FormEvent<HTMLFormElement>, submittedUrl = repositoryUrl) {
+    event?.preventDefault();
     if (pending.current) return;
     clearFeedback();
-    const normalizedUrl = normalizeRepositoryUrl(repositoryUrl);
+    const normalizedUrl = normalizeRepositoryUrl(submittedUrl);
     if (!normalizedUrl) {
       setInvalidUrl(true);
       input.current?.focus();
       return;
     }
     pending.current = true;
+    setSlow(false);
     setSubmitting(true);
 
     try {
@@ -90,6 +99,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
 
   return (
     <form onSubmit={submit} noValidate>
+      {submitting && <div className="submission-overlay" role="status" aria-live="polite"><BrandLoader label={slow ? "Still working, this one takes longer" : "Reading the README…"} /></div>}
       <label htmlFor="repository-url">Node.js repo on GitHub</label>
       <div className="input-row">
         <input
@@ -111,7 +121,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
           readOnly={submitting}
           required
         />
-        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Checking repository…" : "Check README"} <span aria-hidden="true">→</span></button>
+        <button className="button primary" type="submit" disabled={submitting}>Check README <span aria-hidden="true">→</span></button>
       </div>
       {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
       {checks && (
@@ -120,20 +130,19 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
           <ul>{checks.map(({ message, passed }) => (
             <li key={message}><span className={passed ? "precheck-pass" : "precheck-fail"} aria-label={passed ? "Passed" : "Missing or unsupported"}>{passed ? "✓" : "×"}</span> {message}</li>
           ))}</ul>
-          <p>{"This didn't use one of your checks"}</p>
+          <p>This didn&apos;t use one of your checks. <a href="#repository-url">Try another repository</a>.</p>
         </div>
       )}
       {limited && <Link className="button" href={replayUrl}>Try a broken README</Link>}
       <details className="first-check-guide">
         <summary>First time here? Read this</summary>
         <p>The fastest way to start is <Link href={replayUrl}>Try a broken README</Link>. It replays a real check without using your limit.</p>
-        <p>Pick a repo to fill the link box.</p>
+        <p>Pick one and the check starts right away. It uses one of your checks.</p>
         <div className="starter-repositories">
           {starterRepositories.map(({ label, url }) => (
             <button className="button" key={label} type="button" disabled={submitting} onClick={() => {
               setRepositoryUrl(url);
-              clearFeedback();
-              input.current?.focus();
+              void submit(undefined, url);
             }}>{label}</button>
           ))}
         </div>

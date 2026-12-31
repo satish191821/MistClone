@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import type { RuntimeProfile } from "../src/lib/types";
 import { appendOutput, sanitizeText } from "../src/lib/server/run-evidence";
+import { setupOutcome } from "../src/lib/server/run-evidence";
+import { sandboxLimitsId, sandboxResources } from "../src/lib/server/sandbox-runner";
 import { advanceRun, toProgress, toReport, type Runner, type RunState, type StateStore } from "../src/lib/server/run-state";
 
 const start = Date.parse("2026-12-29T00:00:00Z");
@@ -138,6 +140,29 @@ describe("clean README replay", () => {
     await tick();
     expect(toReport(state())).toMatchObject({ verdict: "UNVERIFIED", setupSelection: selection, readmeDiff: null });
     expect(prepareVerification).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [137, "build killed", true],
+    [-9, "build killed", true],
+    [134, "FATAL ERROR: JavaScript heap out of memory", true],
+    [134, "build killed", false],
+    [143, "build killed", false],
+  ] as const)("classifies exit code %i as out of memory only with matching evidence", (exitCode, output, outOfMemory) => {
+    const result = setupOutcome({ kind: "COMMAND" } as never, { state: "FAILED", exitCode, httpStatus: null, truncated: false }, output);
+    expect(result.status).toBe(outOfMemory ? "INCOMPLETE" : "FAILED");
+    expect(result.message?.includes("ran out of memory")).toBe(outOfMemory);
+  });
+
+  it.each(["COMMAND", "HTTP_READINESS"] as const)("explains the %s time limit without blaming the README", (kind) => {
+    const step = { kind } as never;
+    expect(setupOutcome(step, { state: "TIMED_OUT", exitCode: null, httpStatus: null, truncated: false }, "").message)
+      .toBe("Our time limit stopped this step. This doesn't mean your README is wrong.");
+  });
+
+  it("uses the two CPU runtime profile", () => {
+    expect(sandboxResources).toEqual({ vcpus: 2 });
+    expect(sandboxLimitsId).toBe("v2-stage-6.2");
   });
   async function failBaseline(test: ReturnType<typeof repairFixture>) {
     const { tick, runner } = test;

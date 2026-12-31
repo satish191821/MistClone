@@ -3,7 +3,7 @@ import { trimLeadingBlankLines } from "../lib/check-display";
 import { checkMessage, normalizeRepositoryUrl, repositoryName, statusLabel } from "../lib/presentation";
 import { recordedPass, recordedVerifiedFix } from "../lib/report-evidence";
 import type { Report, Run, RunProgress, Step } from "../lib/types";
-import { CommandText } from "./command-text";
+import { Command } from "./command-text";
 import { PinnedCommit, Runtime, VerdictMark } from "./evidence";
 import { HomeReadmePreview } from "./home-readme-preview";
 
@@ -114,7 +114,7 @@ function StepEntry({ step, run, output, sampleReplay, fixVerified }: { step: Ste
 
   return (
     <Entry label={`${tryLabel(run)} · Step ${step.position}`}
-      title={<>{step.command ? <code><CommandText command={step.command} /></code> : "HTTP readiness check"} <span className={`status ${step.status.toLowerCase()}`}>{statusLabel(step.status)}</span></>}
+      title={<>{step.command ? <Command command={step.command} /> : "HTTP readiness check"} <span className={`status ${step.status.toLowerCase()}`}>{statusLabel(step.status)}</span></>}
       why={commandPurpose(step)}
       tone={tone}
     >
@@ -158,7 +158,7 @@ function AttemptEntries({ run, output, sampleReplay, fixVerified = false }: { ru
           <StepEntry step={step} run={run} output={output} sampleReplay={sampleReplay} fixVerified={fixVerified} />
           {step.position === run.firstFailurePosition && step.status === "FAILED" && (
             <Entry label={label} title="First failure" tone="broken">
-              <p className="timeline-message">{readmeLines(step)}{step.command && <> · <code><CommandText command={step.command} /></code></>}</p>
+              <p className="timeline-message">{readmeLines(step)}{step.command && <> · <Command command={step.command} /></>}</p>
               {step.message && <p className="timeline-message">{fixVerified ? step.message : checkMessage(step.message)}</p>}
             </Entry>
           )}

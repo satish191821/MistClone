@@ -1,49 +1,29 @@
-import { durationLabel } from "../../../lib/check-display";
 import type { InstallSummary } from "../../../lib/install-summary";
 import type { reproducibleSetup } from "../../../lib/reproduce-setup";
+import { Command } from "../../command-text";
 import { CopyReadmeLine } from "./copy-readme-line";
 
-export function SetupInstructions({ setup, elapsedMs }: {
+export function SetupInstructions({ setup }: {
   setup: NonNullable<ReturnType<typeof reproducibleSetup>>;
-  elapsedMs?: number | null;
 }) {
   return (
-    <section className="setup-card result-instructions" aria-labelledby="run-yourself">
-      <header className="setup-panel-heading">
-        <h2 id="run-yourself">Run it yourself</h2>
-        <CopyReadmeLine line={setup.commands} all />
-      </header>
-      <dl className="reproduce-runtime">
-        <div><dt>Node.js</dt><dd>{setup.profile.nodeVersion || "Unavailable"}</dd></div>
-        <div><dt>npm</dt><dd>{setup.profile.npmVersion || "Unavailable"}</dd></div>
-        <div><dt>Total check time</dt><dd>{durationLabel(elapsedMs)}</dd></div>
-      </dl>
+    <details className="setup-disclosure result-instructions">
+      <summary>Run it yourself</summary>
       <div className="reproduce-body">
-        <pre className="reproduce-checkout"><code>{setup.checkout.join("\n")}</code></pre>
-        <ol className="reproduce-steps">
-          {setup.steps.map(({ position, command, output, readinessEndpoint, httpStatus }) => (
-            <li key={position}>
-              <pre><code>{command}</code></pre>
-              <div>
-                <strong>You should see</strong>
-                {readinessEndpoint && httpStatus != null && (
-                  <p><code>{readinessEndpoint}</code> answered HTTP {httpStatus}.</p>
-                )}
-                {output && <pre>{output}</pre>}
-                {!output && !(readinessEndpoint && httpStatus != null) && <p>No short output line was saved.</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <p>Check out the tested version and run the setup in order.</p>
+        <div className="reproduce-commands">
+          {setup.commands.split("\n").map((command, index) => <Command key={index} command={command} />)}
+        </div>
+        <CopyReadmeLine line={setup.commands} all />
       </div>
-    </section>
+    </details>
   );
 }
 
 export function InstalledPackages({ summary }: { summary?: InstallSummary | null }) {
   return (
-    <section className="setup-card" aria-labelledby="installed-packages">
-      <header className="setup-panel-heading"><h2 id="installed-packages">What gets installed</h2></header>
+    <details className="setup-disclosure">
+      <summary>What gets installed</summary>
       <div className="reproduce-body install-summary">
         {summary ? (
           <>
@@ -58,6 +38,6 @@ export function InstalledPackages({ summary }: { summary?: InstallSummary | null
         ) : <p>Package counts, install scripts, and sources could not be determined from the pinned <code>package-lock.json</code>.</p>}
         <p>This is not a virus scan.</p>
       </div>
-    </section>
+    </details>
   );
 }

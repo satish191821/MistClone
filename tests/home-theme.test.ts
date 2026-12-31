@@ -63,7 +63,7 @@ describe("home", () => {
     expect(html.match(/class="home-coming-status">Not available yet/g)).toHaveLength(2);
     expect(html).toContain("A badge for your README");
     expect(html).toContain('<div class="home-readme-badge"><span>README setup</span><strong>✓ verified</strong></div>');
-    expect(html).toContain('<div class="home-command"><span aria-hidden="true">$</span> <code>npx mistclone</code></div>');
+    expect(html).toMatch(/class="home-command".*?class="setup-log-program">npx<\/span> mistclone/);
   });
 
   it("shows all five real reports in the examples section without practice reports", async () => {
@@ -111,12 +111,11 @@ describe("home", () => {
     expect(html).toContain('target="_blank"');
   });
 
-  it("styles npm and its following word without changing command whitespace", () => {
+  it("styles shell tokens without changing command whitespace", () => {
     const command = "npm\tci && npm  run build";
     const html = renderToStaticMarkup(createElement(CommandText, { command }));
-    expect(html).toContain('<span class="code-npm">npm</span>');
-    expect(html).toContain('<span class="code-npm-verb">ci</span>');
-    expect(html).toContain('<span class="code-npm-verb">run</span>');
+    expect(html).toContain('<span class="setup-log-program">npm</span>');
+    expect(html.match(/class="setup-log-program"/g)).toHaveLength(2);
     expect(html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&")).toBe(command);
     expect(renderToStaticMarkup(createElement(CommandText, { command: "npmrc next build" }))).toBe("npmrc next build");
   });
@@ -133,8 +132,9 @@ describe("sample README preview", () => {
     expect(html).toContain('<label for="home-readme-fixed">Fixed README</label>');
     const displayed = html.match(/<pre[^>]+aria-label="Exact README diff"><code>([\s\S]+?)<\/code><\/pre>/)?.[1];
     expect(displayed?.replace(/<[^>]+>/g, "")).toBe(diff);
-    expect(displayed).toContain('<span class="tone-broken">-');
-    expect(displayed).toContain('<span class="tone-fix">+');
+    expect(html).toContain('class="terminal-diff"');
+    expect(displayed).toContain('class="tone-broken"');
+    expect(displayed).toContain('class="tone-fix"');
   });
 
   it("derives only the revised README lines from the stored diff", () => {

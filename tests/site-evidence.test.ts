@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -13,11 +14,24 @@ import { realReports } from "../src/lib/real-reports";
 const verified = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
+it("keeps the navigation, file, and footer brand icons easy to see", () => {
+  const navigation = readFileSync(new URL("../src/app/site-navigation.tsx", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  expect(navigation.match(/width="22" height="22"[^>]*strokeWidth="2\.2"/g)).toHaveLength(2);
+  expect(styles).toContain(".file-icon { width: 24px; height: 29px; display: grid; place-items: center; border: 1px solid var(--ink); color: var(--ink); font: 800 1.18rem/1 var(--mono); }");
+  expect(styles).toContain(".footer-brand .brand-icon { width: 26px; height: 26px;");
+});
+
 describe("marked README", () => {
   it("keeps the original and corrected command at the same README line with their respective marks", () => {
     const html = renderToStaticMarkup(createElement(MarkedReadme, { report: verified }));
-    expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> compile.*baseline-mark.*Failed/);
-    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="code-npm">npm<\/span> <span class="code-npm-verb">run<\/span> build.*replay-mark.*Passed/);
+    expect(html).toMatch(/<th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run compile.*baseline-mark.*Failed/);
+    expect(html).toMatch(/sheet-revision"><th scope="row">11<\/th>.*<span class="setup-log-program">npm<\/span> run build.*replay-mark.*Passed/);
+    expect(html).toContain('<span class="broken-command"><span class="setup-log-program">npm</span> run compile</span>');
+    expect(html).toContain('<mark><span aria-hidden="true">+ </span><span class="setup-log-program">npm</span> run build</mark>');
+    expect(html).toContain('class="margin-mark passed');
+    expect(html).toContain('class="margin-mark failed');
+    expect(html).toContain('class="margin-mark passed fixed');
     expect(html).toContain("Verified fix");
     expect(html).toContain("Second try");
     expect(html).toContain(`href="/reports/${verified.slug}"`);
@@ -70,6 +84,18 @@ describe("sample report pages", () => {
       expect(html).toContain("Windows-only commands won’t work");
       expect(html).not.toContain("linear Linux setup flow in fenced shell blocks");
     }
+    expect(howItWorks).toContain('class="scroll-stamp" data-visible="false"');
+  });
+
+  it("uses the paper stamp animation on each preview and when the process stamp enters view", () => {
+    const styles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+    expect(styles).toContain("from { opacity: 0; transform: rotate(-14deg) scale(2.8); }");
+    expect(styles).toContain("60% { opacity: 1; transform: rotate(-4deg) scale(.92); }");
+    expect(styles).toContain("80% { transform: rotate(-4deg) scale(1.04); }");
+    expect(styles).toContain(".marked-readme .stamp { animation: stamp-in .5s 5.25s ease-in both; }");
+    expect(styles).toContain(".home-readme-animated .home-readme-stamp { animation: stamp-in .5s .2s ease-in both; }");
+    expect(styles).toContain(".scroll-stamp[data-visible=\"true\"] .stamp { animation: stamp-in .5s ease-in both; }");
+    expect(styles).toContain("@media (prefers-reduced-motion: no-preference)");
   });
 
   it("lists all five archived real reports before the practice reports", () => {
@@ -93,9 +119,9 @@ describe("sample report pages", () => {
   it("renders the archived code bug as unverified without a README diff", async () => {
     const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
-    expect(html).toContain("<dt>What broke</dt><dd><code>SyntaxError: Unexpected token");
+    expect(html).toContain("SyntaxError: Unexpected token");
     expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
-    expect(html).toContain("Nothing was changed in the repository. The check didn’t find a supported README edit.");
+    expect(html).toContain("Fix the syntax error in the project code");
     expect(html).not.toContain("<dt>Time</dt>");
     expect(html).not.toContain("fix the problem before trying again");
     expect(html).toContain("No README diff available.");

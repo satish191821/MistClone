@@ -45,7 +45,7 @@ function liveMarkup(progress: RunProgress) {
 }
 
 function liveStatus(html: string) {
-  return html.match(/<h1>.*?role="status">([^<]+).*?<\/h1>/)?.[1];
+  return html.match(/<h1>.*?role="status">(?:<span[^>]*>.*?<\/span>)?([^<]+).*?<\/h1>/)?.[1];
 }
 
 describe("live run evidence", () => {
@@ -67,11 +67,13 @@ describe("live run evidence", () => {
   });
   it("shows the selected lines and omission reasons on the check page before sandbox work", () => {
     const html = liveMarkup({ ...baseProgress, phase: "PREPARING", baseline: null, setupSelection: {
-      method: "ai", picked: [[4, 4]], omitted: [{ lines: [5, 5], reason: "deployment" }],
+      method: "ai", picked: [[4, 4]], commands: [{ lines: [4, 4], command: "npm ci" }, { lines: [5, 5], command: "npm run deploy" }], omitted: [{ lines: [5, 5], reason: "deployment" }],
     } });
     expect(html).toContain("AI picked 1 of 2 commands");
-    expect(html).toContain("Selected README lines 4.");
-    expect(html).toContain("README line 5 · Deployment or publishing");
+    expect(html).toContain("npm ci");
+    expect(html).toContain("npm run deploy");
+    expect(html).toContain("Deployment or publishing");
+    expect(html).toMatch(/<details class="setup-disclosure">/);
   });
   it("replays the archived missing-build example from its saved report", async () => {
     const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
@@ -107,8 +109,8 @@ describe("live run evidence", () => {
       output: brokenReadmeReport.output,
       elapsedMs: 130751,
     });
-    expect(result).toContain("Saved check replay");
-    expect(result).toContain("Fixed and <span>tested.</span>");
+    expect(result).toContain("Play saved check");
+    expect(result).toContain("Fixed and <span>tested</span>");
     expect(result).toContain("up to date, audited 1 package in 372ms\n\nfound 0 vulnerabilities");
     expect(result).toMatch(/<pre[^>]*>up to date, audited 1 package in 372ms/);
     expect(result).not.toMatch(/<pre[^>]*>[ \t]*[\r\n]/);
@@ -134,7 +136,7 @@ describe("live run evidence", () => {
     expect(real).toContain("owner/new-project");
     expect(real).not.toContain("Sample replay");
     expect(sample).toContain("Sample replay");
-    expect(liveStatus(sample)).toBe("Getting ready");
+    expect(liveStatus(sample)).toBe("Reading the README…");
     expect(sample).not.toContain("See the result");
   });
 
@@ -284,7 +286,7 @@ describe("live run evidence", () => {
 
   it("shows diagnosis progress and marks the fix verified only after the second try", () => {
     const queued = liveMarkup({ ...baseProgress, phase: "DIAGNOSING", baseline });
-    expect(liveStatus(queued)).toBe("Finding a fix for line 11");
+    expect(liveStatus(queued)).toBe("Looking for the reason…");
     const replay = liveMarkup({
       ...baseProgress,
       phase: "VERIFICATION",
@@ -335,9 +337,9 @@ describe("real report pages", () => {
 
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
     expect(readPublishedReport).toHaveBeenCalledWith(report.slug);
-    expect(html).toContain("Couldn’t prove a <span>fix.</span>");
+    expect(html).toContain("Setup not <span>fixed</span>");
     expect(html).toContain("Missing script: compile");
-    expect(html).toMatch(/<details class="setup-disclosure"><summary>Full log<\/summary>.*?&lt;script&gt;untrusted output&lt;\/script&gt;/);
+    expect(html).toMatch(/id="report-log" hidden.*?&lt;script&gt;untrusted output&lt;\/script&gt;/);
     expect(html).not.toContain("<script>untrusted output</script>");
     expect(html).toContain("No README diff available.");
     expect(html).toContain("The check ended before a second try.");
@@ -361,13 +363,12 @@ describe("real report pages", () => {
     };
     readPublishedReport.mockResolvedValueOnce(report);
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
-    expect(html).toContain("<dt>Time</dt><dd>1 min 5 sec</dd>");
-    expect(html).toMatch(/<dt>AI cost<\/dt><dd>.*?partial.*?<\/dd>/);
+    expect(html).toContain("<dt>Total elapsed</dt><dd>1m 5s</dd>");
+    expect(html).toMatch(/<dt>OpenAI cost<\/dt><dd>.*?incomplete.*?<\/dd>/);
     expect(html).toMatch(/<details class="setup-disclosure" id="result-technical-details"><summary>Technical details<\/summary>[\s\S]*?12 input tokens/);
-    expect(html).toContain('href="https://github.com/owner/new-project#readme" target="_blank" rel="noopener noreferrer"');
-    expect(html).toContain("Open on GitHub");
+    expect(html).toContain('href="https://github.com/owner/new-project#readme">Open README');
     readPublishedReport.mockResolvedValueOnce({ ...report, verdict: "UNVERIFIED" });
     const unverified = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: report.slug }) }));
-    expect(unverified).not.toContain("Open on GitHub");
+    expect(unverified).not.toContain("Open README");
   });
 });

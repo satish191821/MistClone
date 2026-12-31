@@ -6,9 +6,10 @@ import { repositoryName } from "../../../lib/presentation";
 import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import { checkTabLabel } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
+import { BrandLoader } from "../../brand-loader";
 import { SetupLog } from "../../setup-log";
 import { SetupSelection } from "../../setup-selection";
-import { CommandText } from "../../command-text";
+import { Command } from "../../command-text";
 import { CheckStepEvidence } from "./check-step-evidence";
 import "./check-workspace.css";
 
@@ -106,7 +107,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
             {replayLabel && <span>{replayLabel}</span>}
             {elapsedLabel && <span>{elapsedLabel}</span>}
           </p>
-          <h1><span role="status">{title}</span></h1>
+          <h1>{active && phase === "PREPARING" ? <span role="status"><BrandLoader label={progress.preparingSandbox ? "Starting a clean computer…" : "Reading the README…"} /></span> : active && phase === "DIAGNOSING" ? <span role="status"><BrandLoader label="Looking for the reason…" /></span> : <span role="status">{title}</span>}</h1>
         </div>
         {action && <div className="check-heading-actions">{action}</div>}
       </header>
@@ -117,13 +118,13 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
             {verified ? (
               <>
                 <strong>Verified fix</strong>
-                <p>{verified.kind === "insert" ? <>Added <code><CommandText command={verified.added} /></code> before README line {verified.line}.</> : <>Changed README line {verified.line} to <code><CommandText command={verified.added} /></code>.</>} Every required step passed in a fresh sandbox.</p>
+                <p>{verified.kind === "insert" ? <>Added <Command command={verified.added} change="added" /> before README line {verified.line}.</> : <>Changed README line {verified.line} to <Command command={verified.added} change="added" />.</>} Every required step passed in a fresh sandbox.</p>
               </>
             ) : failed && (
               <>
                 <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed</strong>
-                <code className="check-outcome-command"><CommandText command={stepText(failed)} /></code>
-                {error && <pre>{error}</pre>}
+                {failed.command ? <Command command={failed.command} /> : <p>{stepText(failed)}</p>}
+                {error && <pre className="terminal-output">{error}</pre>}
                 {reason && reason !== error && <p>{reason}</p>}
               </>
             )}
@@ -146,7 +147,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
         </ol>
       </nav>
       {notice}
-      {progress.setupSelection && <SetupSelection selection={progress.setupSelection} passed={progress.verdict === "PASSED"} />}
+      {progress.setupSelection && <SetupSelection selection={progress.setupSelection} passed={progress.verdict === "PASSED"} collapsed />}
       <div className="check-panels setup-card">
         <section className="check-plan" aria-labelledby="setup-plan-title">
           <header className="setup-panel-heading">
