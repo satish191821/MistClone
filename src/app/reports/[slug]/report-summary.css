@@ -13,6 +13,7 @@
   letter-spacing: -.045em;
 }
 .result-heading h1 > span { background: linear-gradient(transparent 69%, var(--yellow) 69% 95%, transparent 95%); }
+.result-heading h1[data-result="passed"] > .result-verified-stamp { align-self: center; color: light-dark(#fff, var(--green)); background: light-dark(#216249, var(--green-wash)); border-color: light-dark(#216249, var(--green)); font-size: .32em; line-height: 1.15; }
 .result-heading h1[data-result="failed"] > span { color: var(--ink); }
 .report-page a:hover { background: transparent; }
 .report-page .button { border-color: currentColor; background: transparent; }

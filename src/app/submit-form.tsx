@@ -35,6 +35,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
   const [repositoryUrl, setRepositoryUrl] = useState(initialRepositoryUrl);
   const [submitting, setSubmitting] = useState(false);
   const [slow, setSlow] = useState(false);
+  const [startingSample, setStartingSample] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const pending = useRef(false);
   const keys = useRef(new Map<string, string>());
@@ -53,13 +54,15 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
     setLimited(false);
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function submit(event?: FormEvent<HTMLFormElement>, submittedUrl = repositoryUrl, sampleName: string | null = null) {
+    event?.preventDefault();
     if (pending.current) return;
     clearFeedback();
-    const normalizedUrl = normalizeRepositoryUrl(repositoryUrl);
+    setStartingSample(sampleName);
+    const normalizedUrl = normalizeRepositoryUrl(submittedUrl);
     if (!normalizedUrl) {
       setInvalidUrl(true);
+      setStartingSample(null);
       input.current?.focus();
       return;
     }
@@ -95,6 +98,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
 
     pending.current = false;
     setSubmitting(false);
+    setStartingSample(null);
   }
 
   return (
@@ -141,11 +145,11 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
           {starterRepositories.map(({ label, url }) => (
             <button className="button" key={label} type="button" disabled={submitting} onClick={() => {
               setRepositoryUrl(url);
-              clearFeedback();
-              input.current?.focus();
+              void submit(undefined, url, label);
             }}>{label}</button>
           ))}
         </div>
+        {submitting && startingSample && <p className="starter-loading" role="status"><BrandLoader label={`Starting ${startingSample}…`} /></p>}
         <p>A check takes 1 to 3 minutes. Keep this tab open.</p>
         <p>Each network gets 5 checks an hour, and everyone shares 30 checks a day. People on the same Wi-Fi share the hourly checks.</p>
         <p>“Not supported” means MistClone couldn’t run this setup. “Couldn’t prove a fix” means it couldn’t show a README edit makes setup pass. Both are check results.</p>

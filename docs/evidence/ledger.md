@@ -332,3 +332,7 @@ Main model: GPT-6. Reasoning effort: runtime default. No agents. Set hero top pa
 ## Logo loader line animation
 
 Main model: GPT-6. Reasoning effort: runtime default. No agents. Restored the loader's three-line logo mark, removed tick and dim styles, and changed the staggered animation to `.6s ease-in-out infinite alternate`. `npm test` passed all 331 tests in 17 files; `git diff --check` passed. [Stage notes](../stages/06.md#logo-loader-line-animation).
+
+## Home starter checks and report disclosures
+
+Main model: GPT-6. Reasoning effort: runtime default. No agents. Starter buttons now immediately submit and show a named loader. Report disclosures show open-state arrows, line, and bottom padding without a closed-state strip. The verified report headline alone receives the green VERIFIED FIX stamp. `npm test` passed 333 tests in 17 files; lint and `git diff --check` passed. [Stage notes](../stages/06.md#home-starter-checks-and-report-disclosures).

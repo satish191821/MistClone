@@ -98,6 +98,10 @@ The challenge names these eight stages.
 
 - Removed the check mark and dim idle lines from the loader, kept its three-line mark with the shorter last line, and set the existing staggered line animation to loop with the requested `.6s ease-in-out infinite alternate`. GPT-6 with runtime default effort; no agents. `npm test` passed all 331 tests in 17 files; `git diff --check` passed. [Stage notes](docs/stages/06.md#logo-loader-line-animation) and [ledger](docs/evidence/ledger.md#logo-loader-line-animation).
 
+### Home starter checks and report disclosures
+
+- Home starter buttons start the selected check and show its name in a logo loader. Result disclosure arrows, divider, and bottom padding reflect open state; verified reports show the green VERIFIED FIX stamp beside the headline. GPT-6 with runtime default effort; no agents. `npm test` passed 333 tests in 17 files; lint and `git diff --check` passed. [Stage notes](docs/stages/06.md#home-starter-checks-and-report-disclosures) and [ledger](docs/evidence/ledger.md#home-starter-checks-and-report-disclosures).
+
 ### Stage 5 security review
 
 - The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).

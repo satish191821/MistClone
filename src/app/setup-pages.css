@@ -16,8 +16,12 @@
   background: var(--sheet);
   box-shadow: none;
 }
-.setup-disclosure { padding: 0 16px 14px; }
-.setup-disclosure > summary { display: flex; align-items: center; min-height: 48px; margin-inline: -16px; padding: 10px 16px; border-bottom: 1px solid var(--line); list-style: none; cursor: pointer; font-weight: 800; }
+.setup-disclosure { padding: 0 16px; }
+.setup-disclosure > summary { display: flex; align-items: center; min-height: 48px; margin-inline: -16px; padding: 10px 16px; border-bottom: 0; list-style: none; cursor: pointer; font-weight: 800; }
+.setup-disclosure > summary::after { content: "▾"; margin-inline-start: auto; transition: transform .15s ease; }
+.setup-disclosure[open] { padding-bottom: 14px; }
+.setup-disclosure[open] > summary { border-bottom: 1px solid var(--line); }
+.setup-disclosure[open] > summary::after { transform: rotate(180deg); }
 .setup-disclosure > summary::-webkit-details-marker { display: none; }
 .setup-disclosure > summary::marker { content: ""; }
 .setup-selection-commands { display: grid; gap: 0; padding-block: 8px; }

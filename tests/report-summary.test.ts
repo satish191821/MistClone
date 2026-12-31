@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -44,12 +45,14 @@ describe("saved report", () => {
     expect(html).toContain("check again when the README changes");
     expect(html).toContain('aria-expanded="false" aria-controls="report-log"');
     expect(html).toContain('id="report-log" hidden');
+    expect(html).not.toContain("VERIFIED FIX");
     expect(html).not.toContain("When you share it");
   });
 
   it("shows the archived fixed run from step one, the exact insertion, and actions", async () => {
     const html = await renderPage(fixed.slug);
     expect(html).toMatch(/Fixed and <span>tested<\/span>[\s\S]*How do I know\?[\s\S]*What now\?/);
+    expect(html).toContain('class="stamp result-verified-stamp">VERIFIED FIX</span>');
     expect(html).toContain("at the same commit, with the same settings");
     expect(proof(html).match(/aria-label="Second try passed"/g)).toHaveLength(fixed.verification!.steps.length);
     expect(proof(html)).toMatch(/data-change="added"[\s\S]*?run build/);
@@ -218,5 +221,18 @@ describe("saved report", () => {
     expect(html).not.toContain('class="setup-log-prompt"');
     expect(html).toContain('class="setup-log-option">--check');
     expect(html).toContain('data-change="added"');
+  });
+
+  it("starts a selected home sample immediately and shows its named loader", () => {
+    const source = readFileSync(new URL("../src/app/submit-form.tsx", import.meta.url), "utf8");
+    expect(source).toMatch(/setRepositoryUrl\(url\);\s*void submit\(undefined, url, label\);/);
+    expect(source).toContain("Starting ${startingSample}…");
+  });
+
+  it("shows disclosure arrows only with open dividers", () => {
+    const setupStyles = readFileSync(new URL("../src/app/setup-pages.css", import.meta.url), "utf8");
+    expect(setupStyles).toContain('.setup-disclosure > summary::after { content: "▾";');
+    expect(setupStyles).toContain(".setup-disclosure[open] { padding-bottom: 14px; }");
+    expect(setupStyles).toContain(".setup-disclosure[open] > summary { border-bottom: 1px solid var(--line); }");
   });
 });
