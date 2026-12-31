@@ -63,6 +63,7 @@ We use these eight stage names and will rename them if the official list differs
 
 - The participant requested resource-limit wording, two sandbox CPUs, unified square panels, visible selected and omitted README commands, and the branded staged loader.
 - The main chat used `gpt-6-luna` at high effort, as recorded in the local Codex log. Added regressions and checked the report/check UI in dark and light themes. 330 Vitest tests, lint, typecheck, production build and whitespace checks passed. The browser reported 405 CSS pixels after a 390px request. No agents or real API calls. [Stage notes and token snapshot](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states), [ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
+- Vercel MCP checked the pushed branch and found no deployment, so the preview remains local at [127.0.0.1:3111](http://127.0.0.1:3111). No deployment was triggered.
 
 ### Stage 6.2 timeout wording follow-up
 
