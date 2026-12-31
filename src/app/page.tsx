@@ -63,7 +63,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           <p>It shows both tries, the first error and the README change, so anyone can check it for themselves.</p>
           <Link className="home-link" href={`/reports/${preview.slug}`}>Open the sample report <span aria-hidden="true">→</span></Link>
         </div>
-        <HomeReadmePreview diff={preview.readmeDiff!} copyCommand={fixedCommand ?? undefined} />
+        <HomeReadmePreview diff={preview.readmeDiff!} copyCommand={fixedCommand ?? undefined} animate />
       </section>
 
       <section id="examples" className="home-section home-short" aria-labelledby="home-examples">

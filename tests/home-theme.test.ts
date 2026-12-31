@@ -38,6 +38,7 @@ describe("home", () => {
     expect(html).toContain('href="/reports/verified-setup">Open the sample report');
     expect(html).toContain("Does your README <em>hold up?</em>");
     expect(html).toContain('aria-label="Copy fixed command"');
+    expect(html).toContain('class="home-readme-preview home-readme-animated"');
     expect(html).not.toContain("--- a/README.md");
     const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
     expect(sections).toEqual(["how-it-works", "report", "examples", "support", "coming-next"]);
@@ -112,6 +113,13 @@ describe("sample README preview", () => {
     const html = renderToStaticMarkup(createElement(HomeReadmePreview, { diff: withoutFinalNewline }));
     const displayed = html.match(/<pre[^>]+aria-label="Exact README diff"><code>([\s\S]+?)<\/code><\/pre>/)?.[1];
     expect(displayed?.replace(/<[^>]+>/g, "")).toBe(withoutFinalNewline);
+  });
+
+  it("leaves the saved timeline preview manual", () => {
+    const html = renderToStaticMarkup(createElement(HomeReadmePreview, { diff, id: "timeline-readme" }));
+    expect(html).toContain('class="home-readme-preview"');
+    expect(html).not.toContain("home-readme-animated");
+    expect(html).not.toContain("Verified fix</span>");
   });
 });
 

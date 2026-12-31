@@ -61,6 +61,8 @@ Stage 3.16 strengthens the light-mode home README labels and stamp, softens and 
 
 Stage 3.17 makes inner-page navigation go to Home or All examples, adds replay and real-check retry actions, and uses the archived missing-build report for “Try a broken README.” The result now explains the README, failure, edit and clean proof in plain language. [Stage 3.17 notes](docs/stages/03.md#stage-317-navigation-replay-and-report-story), [ledger](docs/evidence/ledger.md#stage-317-navigation-replay-and-report-story). No deployment was made.
 
+Stage 3.18 slows and adds visibility-aware controls to both home README animations. The report preview cycles through the README change, Fixed README and Verified fix stamp; reduced-motion users see still previews. [Stage 3.18 notes](docs/stages/03.md#stage-318-home-readme-replay-controls), [ledger](docs/evidence/ledger.md#stage-318-home-readme-replay-controls). No deployment was made.
+
 Run `npm run dev` to exercise live checks locally. The [design](docs/design.md) defines the workflow, API, data, quotas and build order. The clean run of MistClone's own README belongs to Stage 4.
 
 The GeeksforGeeks × OpenAI submission calls for a public GitHub repo with history and `AGENTS.md`, a Codex Evidence Pack, and a live URL or runnable release. The participant is planning for **31 December**. The exact cutoff and six intermediate stage names still need confirmation from workshop materials.

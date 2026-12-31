@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { repositoryName, statusLabel } from "../lib/presentation";
 import type { Report, Step } from "../lib/types";
 import { CommandText } from "./command-text";
@@ -22,14 +22,37 @@ function Mark({ step, className, fixed = false }: { step: Step; className: strin
 export function MarkedReadme({ report }: { report: Report }) {
   const [replay, setReplay] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const figureRef = useRef<HTMLElement>(null);
   const { baseline, verification } = report;
 
   useEffect(() => {
-    if (paused) return;
+    const figure = figureRef.current;
+    if (!figure || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
 
-    const timer = window.setTimeout(() => setReplay((current) => current + 1), 7_000);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(figure);
+    return () => observer.disconnect();
+  }, [replay]);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+    const onChange = () => { if (motion.matches) setStopped(true); };
+    motion.addEventListener("change", onChange);
+    return () => motion.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible || stopped || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setTimeout(() => setReplay((current) => current + 1), 7_575);
     return () => window.clearTimeout(timer);
-  }, [paused, replay]);
+  }, [paused, replay, stopped, visible]);
 
   if (!baseline || !verification) return null;
 
@@ -37,11 +60,14 @@ export function MarkedReadme({ report }: { report: Report }) {
 
   return (
     <figure
+      ref={figureRef}
       key={replay}
       className="marked-readme"
       aria-labelledby="sheet-title"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onClick={() => setStopped(true)}
+      data-paused={paused || !visible || stopped ? "true" : undefined}
     >
       <figcaption className="sheet-top">
         <span className="file-icon" aria-hidden="true">≡</span>

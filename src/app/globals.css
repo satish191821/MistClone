@@ -190,29 +190,36 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .marked-readme .stamp { color: light-dark(#fff, var(--green)); background: light-dark(#216249, var(--green-wash)); border-color: light-dark(#216249, var(--green)); }
 @media (prefers-reduced-motion: no-preference) {
   .baseline-mark, .sheet-diagnosis, .sheet-revision th, .sheet-revision mark, .replay-mark {
-    animation: pencil-mark 600ms ease-in-out both;
+    animation: pencil-mark 900ms ease-in-out both;
   }
-  .sheet-step-1 .baseline-mark { animation-delay: .40s; }
-  .sheet-step-2 .baseline-mark, .sheet-diagnosis { animation-delay: .95s; }
-  .sheet-step-3 .baseline-mark { animation-delay: 1.25s; }
-  .sheet-revision th, .sheet-revision mark { animation-delay: 1.65s; }
-  .sheet-step-1 .replay-mark { animation-delay: 2.05s; }
-  .sheet-step-2 .replay-mark { animation-delay: 2.55s; }
-  .sheet-step-3 .replay-mark { animation-delay: 3.05s; }
-  .sheet-step-1 .sheet-baseline-check { animation: checking-line 520ms .40s ease-out both; }
-  .sheet-step-2 .sheet-baseline-check { animation: checking-line 520ms .95s ease-out both; }
-  .sheet-step-3 .sheet-baseline-check { animation: checking-line 520ms 1.25s ease-out both; }
-  .sheet-step-1 .sheet-revision { animation: checking-line 520ms 2.05s ease-out both; }
-  .sheet-step-2 .sheet-revision { animation: checking-line 520ms 2.55s ease-out both; }
-  .sheet-step-3 .sheet-revision { animation: checking-line 520ms 3.05s ease-out both; }
-  .broken-command { animation: highlight-failure 250ms .95s ease-out both; }
-  .marked-readme .stamp { animation: stamp-in 550ms 3.5s ease-in-out both; }
-  .marked-readme:hover * { animation-play-state: paused; }
+  .sheet-step-1 .baseline-mark { animation-delay: .60s; }
+  .sheet-step-2 .baseline-mark, .sheet-diagnosis { animation-delay: 1.425s; }
+  .sheet-step-3 .baseline-mark { animation-delay: 1.875s; }
+  .sheet-revision th, .sheet-revision mark { animation-delay: 2.475s; }
+  .sheet-step-1 .replay-mark { animation-delay: 3.075s; }
+  .sheet-step-2 .replay-mark { animation-delay: 3.825s; }
+  .sheet-step-3 .replay-mark { animation-delay: 4.575s; }
+  .sheet-step-1 .sheet-baseline-check { animation: checking-line 780ms .60s ease-out both; }
+  .sheet-step-2 .sheet-baseline-check { animation: checking-line 780ms 1.425s ease-out both; }
+  .sheet-step-3 .sheet-baseline-check { animation: checking-line 780ms 1.875s ease-out both; }
+  .sheet-step-1 .sheet-revision { animation: checking-line 780ms 3.075s ease-out both; }
+  .sheet-step-2 .sheet-revision { animation: checking-line 780ms 3.825s ease-out both; }
+  .sheet-step-3 .sheet-revision { animation: checking-line 780ms 4.575s ease-out both; }
+  .broken-command { animation: highlight-failure 375ms 1.425s ease-out both; }
+  .marked-readme .stamp { animation: stamp-in 825ms 5.25s ease-in-out both; }
+  .marked-readme[data-paused="true"] * { animation-play-state: paused; }
+  .home-readme-animated .tone-broken { text-decoration-line: line-through; text-decoration-color: transparent; animation: readme-removal 500ms .35s ease-out both; }
+  .home-readme-animated .tone-fix { animation: readme-addition 600ms 1.15s ease-out both; }
+  .home-readme-animated .home-readme-stamp { animation: stamp-in 500ms .2s ease-in-out both; }
+  .home-readme-animated[data-paused="true"] * { animation-play-state: paused; }
 }
 @keyframes pencil-mark { from { opacity: 0; } to { opacity: 1; } }
 @keyframes checking-line { 0%, 100% { background-color: transparent; } 20%, 75% { background-color: var(--yellow-wash); } }
 @keyframes highlight-failure { from { background: transparent; box-shadow: 0 0 transparent; } }
 @keyframes stamp-in { from { opacity: 0; transform: rotate(-5deg) scale(1.035); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes readme-removal { from { text-decoration-color: transparent; } to { text-decoration-color: currentColor; } }
+@keyframes readme-addition { from { opacity: 0; } to { opacity: 1; } }
+.home-readme-stamp { color: light-dark(#fff, var(--green)); background: light-dark(#216249, var(--green-wash)); border-color: light-dark(#216249, var(--green)); }
 
 .home-section { padding-block: clamp(64px, 7vw, 112px); border-block-start: 1px solid var(--ink); min-width: 0; }
 .home-section.home-short { padding-block: clamp(46px, 6vw, 82px); }
