@@ -49,7 +49,7 @@ The challenge names these eight stages.
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Merged and tagged. Clean README sandbox check pending. |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Merged and tagged `v0.5-review`; HTTP restart limitation recorded. |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Merged and tagged `v0.6-document`. |
-| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Production and both live checks complete; stage PR pending. |
+| 7. Ship | [Stage 07](docs/stages/07.md) | [mistclone-deploy](.agents/skills/mistclone-deploy/SKILL.md) | Production and both live checks complete; [PR 7](https://github.com/satish191821/MistClone/pull/7) open with review requested. |
 | 8. Automate | [Stage 08](docs/stages/08.md) | [mistclone-automate](.agents/skills/mistclone-automate/SKILL.md) | Not finished yet. |
 
 ## Stage notes
