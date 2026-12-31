@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BrandLoader } from "./brand-loader";
 import { normalizeRepositoryUrl, repositoryLinkHelp, submissionMessage } from "../lib/presentation";
 import type { PrecheckItem } from "../lib/repository-precheck";
 
@@ -33,10 +34,17 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
   const [limited, setLimited] = useState(false);
   const [repositoryUrl, setRepositoryUrl] = useState(initialRepositoryUrl);
   const [submitting, setSubmitting] = useState(false);
+  const [slow, setSlow] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const pending = useRef(false);
   const keys = useRef(new Map<string, string>());
   const replayUrl = `/runs/${replaySlug}`;
+
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = window.setTimeout(() => setSlow(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [submitting]);
 
   function clearFeedback() {
     setInvalidUrl(false);
@@ -56,6 +64,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
       return;
     }
     pending.current = true;
+    setSlow(false);
     setSubmitting(true);
 
     try {
@@ -111,7 +120,7 @@ export function SubmitForm({ replaySlug, initialRepositoryUrl = "", starterRepos
           readOnly={submitting}
           required
         />
-        <button className="button primary" type="submit" disabled={submitting}>{submitting ? "Checking repository…" : "Check README"} <span aria-hidden="true">→</span></button>
+        <button className="button primary" type="submit" disabled={submitting}>{submitting ? <BrandLoader label={slow ? "Still working, this one takes longer" : "Reading the README…"} /> : <>Check README <span aria-hidden="true">→</span></>}</button>
       </div>
       {(invalidUrl || error) && <p className="input-error" id="url-error" role="alert">{invalidUrl ? repositoryLinkHelp : error}</p>}
       {checks && (

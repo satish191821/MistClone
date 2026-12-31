@@ -6,6 +6,7 @@ import { repositoryName } from "../../../lib/presentation";
 import { recordedVerifiedFix } from "../../../lib/report-evidence";
 import { checkTabLabel } from "../../../lib/reproduce-setup";
 import type { RunProgress } from "../../../lib/types";
+import { BrandLoader } from "../../brand-loader";
 import { SetupLog } from "../../setup-log";
 import { SetupSelection } from "../../setup-selection";
 import { Command } from "../../command-text";
@@ -106,7 +107,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
             {replayLabel && <span>{replayLabel}</span>}
             {elapsedLabel && <span>{elapsedLabel}</span>}
           </p>
-          <h1><span role="status">{title}</span></h1>
+          <h1>{active && phase === "PREPARING" ? <span role="status"><BrandLoader label={progress.preparingSandbox ? "Starting a clean computer…" : "Reading the README…"} /></span> : active && phase === "DIAGNOSING" ? <span role="status"><BrandLoader label="Looking for the reason…" /></span> : <span role="status">{title}</span>}</h1>
         </div>
         {action && <div className="check-heading-actions">{action}</div>}
       </header>
@@ -146,7 +147,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
         </ol>
       </nav>
       {notice}
-      {progress.setupSelection && <SetupSelection selection={progress.setupSelection} passed={progress.verdict === "PASSED"} />}
+      {progress.setupSelection && <SetupSelection selection={progress.setupSelection} passed={progress.verdict === "PASSED"} collapsed />}
       <div className="check-panels setup-card">
         <section className="check-plan" aria-labelledby="setup-plan-title">
           <header className="setup-panel-heading">

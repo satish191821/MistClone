@@ -25,7 +25,7 @@ MistClone helps maintainers catch README setup failures before new contributors 
 
 ## Current stage and next task
 
-Stage 6 reworked the top of the saved report into an outcome, command evidence, and a next action. All four real outcomes were checked at phone width. The current local preview is [the fixed report](http://127.0.0.1:3111/reports/a0d1cb45-20ef-47f5-bf10-71739addcdc5). [Stage 6 notes](docs/stages/06.md#stage-6-result-guidance).
+Stage 6.2 clarifies sandbox resource limits, shows selected README commands, unifies panel boxes, and adds the brand loader. The current branch is `stage/06-document`; see [Stage 6.2 notes](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states) and [task ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
 
 Stage 5 reviewed the untrusted repository, sandbox, database, and public report boundaries and fixed readiness evidence, README redaction, and root npm install validation. [Stage 5 findings and checks](docs/stages/05.md#stage-5-security-review).
 

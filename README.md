@@ -10,6 +10,10 @@ MistClone supports public GitHub repositories with a root `package.json`, a root
 
 An unsupported result explains what blocked the check and lets you try another repository.
 
+## Testing and local development
+
+Run `npm run dev` and open [the local site](http://127.0.0.1:3000). Use `npm run lint` and `npm run typecheck` to check source changes.
+
 ## Setup
 
 From the repository root, use Node.js 24 and npm.
@@ -19,8 +23,6 @@ npm ci
 npm test
 npm run build
 ```
-
-Run `npm run dev` and open [the local site](http://127.0.0.1:3000). Use `npm run lint` and `npm run typecheck` to check source changes.
 
 ## Read a report
 

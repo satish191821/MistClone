@@ -23,10 +23,19 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--terminal-line);
-  border-radius: 8px;
   background: var(--terminal-bg);
   color: var(--terminal-ink);
+}
+.result-evidence-box {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+.result-evidence-title {
+  margin: 0;
+  padding: 12px 14px;
+  border-block-end: 1px solid var(--line);
+  font-size: .9rem;
 }
 .result-commands li { display: grid; gap: 3px; padding: 8px 11px; }
 .result-commands li + li { border-block-start: 1px solid var(--terminal-line); }
@@ -48,7 +57,7 @@
 }
 .result-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 .report-page .button { justify-self: start; min-height: 44px; }
-#report-log .setup-log { border-radius: 8px; }
+#report-log .setup-log { border-radius: 0; }
 #report-log .setup-log-output { max-height: 440px; }
 .result-retry-error p { color: var(--muted); font-size: .84rem; }
 .reproduce-commands { display: grid; gap: 2px; }

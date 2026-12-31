@@ -61,7 +61,8 @@ export type SetupOmission = "optional" | "deployment" | "credentials" | "alterna
 export type SetupSelection = {
   method: "ai" | "readme"
   picked: [number, number][]
-  omitted: { lines: [number, number]; reason: SetupOmission }[]
+  commands?: { lines: [number, number]; command: string }[]
+  omitted: { lines: [number, number]; reason: SetupOmission; command?: string }[]
   serverLine?: number
 }
 

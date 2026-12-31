@@ -59,6 +59,11 @@ We use these eight stage names and will rename them if the official list differs
 - The participant asked for clearer proof and next actions after testing a result on their phone. The report now shows the verdict, pinned commit and date, step statuses with saved excerpts, and the next action for the outcome. The shared command palette works in both themes.
 - The main chat used `gpt-6.2-sol` at medium effort. The built-in browser checked four real reports. The final local checks passed with 324 Vitest tests, eight Python tests, lint, typecheck, and build. [Checks and token snapshot](docs/stages/06.md#evidence), [ledger](docs/evidence/ledger.md#stage-6-result-guidance).
 
+### Stage 6.2 resource limits, command evidence and loading states
+
+- The participant requested resource-limit wording, two sandbox CPUs, unified square panels, visible selected and omitted README commands, and the branded staged loader.
+- The main chat used `gpt-6-luna` at high effort, as recorded in the local Codex log. Added regressions and checked the report/check UI in dark and light themes. 329 Vitest tests, lint, typecheck, production build and whitespace checks passed. The browser reported 405 CSS pixels after a 390px request. No agents or real API calls. [Stage notes and token snapshot](docs/stages/06.md#stage-62-resource-limits-command-evidence-and-loading-states), [ledger](docs/evidence/ledger.md#stage-62-resource-limits-command-evidence-and-loading-states).
+
 ### Stage 5 security review
 
 - The participant requested one independent security review, fixes and regression tests for consequential findings, and a branch push. They confirmed the production size pre-check refused Meow-Generator without using a run check. [Stage 4 live result](docs/stages/04.md#stage-46-pre-check-size-and-pr-4-review-fixes).

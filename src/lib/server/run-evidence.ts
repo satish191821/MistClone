@@ -49,9 +49,13 @@ export function appendOutput(
 }
 
 export function setupOutcome(step: Step, result: StepEvidence, output: string): Pick<Step, "status" | "message"> {
+  if (result.state === "FAILED" && (result.exitCode === 137 || result.exitCode === 143 || result.exitCode === -9)) return {
+    status: "INCOMPLETE",
+    message: "Our computer ran out of memory. This doesn't mean your README is wrong.",
+  };
   if (result.state === "TIMED_OUT") return {
     status: "TIMED_OUT",
-    message: step.kind === "HTTP_READINESS" ? "Timed out waiting for HTTP response." : "The setup command reached the time limit.",
+    message: step.kind === "HTTP_READINESS" ? "Timed out waiting for HTTP response." : "Our time limit stopped this step. This doesn't mean your README is wrong.",
   };
   if (result.state === "INCOMPLETE") return { status: "INCOMPLETE", message: "The sandbox could not confirm the step result." };
   if (result.state === "FAILED") {

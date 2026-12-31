@@ -45,7 +45,7 @@ function liveMarkup(progress: RunProgress) {
 }
 
 function liveStatus(html: string) {
-  return html.match(/<h1>.*?role="status">([^<]+).*?<\/h1>/)?.[1];
+  return html.match(/<h1>.*?role="status">(?:<span[^>]*>.*?<\/span>)?([^<]+).*?<\/h1>/)?.[1];
 }
 
 describe("live run evidence", () => {
@@ -67,11 +67,13 @@ describe("live run evidence", () => {
   });
   it("shows the selected lines and omission reasons on the check page before sandbox work", () => {
     const html = liveMarkup({ ...baseProgress, phase: "PREPARING", baseline: null, setupSelection: {
-      method: "ai", picked: [[4, 4]], omitted: [{ lines: [5, 5], reason: "deployment" }],
+      method: "ai", picked: [[4, 4]], commands: [{ lines: [4, 4], command: "npm ci" }, { lines: [5, 5], command: "npm run deploy" }], omitted: [{ lines: [5, 5], reason: "deployment" }],
     } });
     expect(html).toContain("AI picked 1 of 2 commands");
-    expect(html).toContain("Selected README lines 4.");
-    expect(html).toContain("README line 5 · Deployment or publishing");
+    expect(html).toContain("npm ci");
+    expect(html).toContain("npm run deploy");
+    expect(html).toContain("Deployment or publishing");
+    expect(html).toMatch(/<details class="setup-disclosure">/);
   });
   it("replays the archived missing-build example from its saved report", async () => {
     const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
@@ -134,7 +136,7 @@ describe("live run evidence", () => {
     expect(real).toContain("owner/new-project");
     expect(real).not.toContain("Sample replay");
     expect(sample).toContain("Sample replay");
-    expect(liveStatus(sample)).toBe("Getting ready");
+    expect(liveStatus(sample)).toBe("Reading the README…");
     expect(sample).not.toContain("See the result");
   });
 
@@ -284,7 +286,7 @@ describe("live run evidence", () => {
 
   it("shows diagnosis progress and marks the fix verified only after the second try", () => {
     const queued = liveMarkup({ ...baseProgress, phase: "DIAGNOSING", baseline });
-    expect(liveStatus(queued)).toBe("Finding a fix for line 11");
+    expect(liveStatus(queued)).toBe("Looking for the reason…");
     const replay = liveMarkup({
       ...baseProgress,
       phase: "VERIFICATION",

@@ -74,7 +74,9 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
         </div>
         {checkedFix && firstFailure && <p className="result-first-failure">First try failed at {stepLocation(firstFailure)}. The steps below are from the fresh run.</p>}
         {evidenceRun && evidenceRun.steps.length > 0 && (
-          <ol className="result-commands">
+          <div className="result-evidence-box">
+            <h3 className="result-evidence-title">{evidenceRun.attempt === "VERIFICATION" ? "Second clean run" : "First try"}</h3>
+            <ol className="result-commands">
             {evidenceRun.steps.map((step) => {
               const saved = output.get(`${evidenceRun.attempt}-${step.position}-output`);
               const line = (step.status === "FAILED" ? firstStepError(saved) : undefined) ?? setupOutput(saved)
@@ -95,7 +97,8 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
                 </li>
               );
             })}
-          </ol>
+            </ol>
+          </div>
         )}
         <ReportLog entries={entries} retry={retry} />
       </section>

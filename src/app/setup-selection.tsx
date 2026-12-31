@@ -16,15 +16,19 @@ const reasons: Record<SetupOmission, string> = {
 export function SetupSelection({ selection, passed, collapsed = false }: { selection: Selection; passed: boolean; collapsed?: boolean }) {
   const { picked, omitted } = selection;
   const total = picked.length + omitted.length;
+  const commandFor = (lines: [number, number]) => selection.commands?.find(item => item.lines[0] === lines[0])?.command;
   return (
     <details className="setup-disclosure" open={!collapsed}>
       <summary>{selection.method === "ai" ? `AI picked ${picked.length} of ${total} commands` : `Checking ${picked.length} of ${total} setup commands`}</summary>
-      <p>{passed ? "Only the selected README commands passed." : "This check covers only the selected README commands."}</p>
-      <p>Selected README lines {picked.map(lineRange).join(", ")}.</p>
-      {omitted.length > 0 && <>
-        <p>Left out</p>
-        <ul>{omitted.map(({ lines, reason }) => <li key={lines[0]}>README {lines[0] === lines[1] ? "line" : "lines"} {lineRange(lines)} · {reasons[reason]}</li>)}</ul>
-      </>}
+      <div className="setup-selection-commands" aria-label="Commands selected for this check">
+        {picked.map(lines => <div className="setup-selection-command picked" key={`picked-${lines[0]}`}>
+          <span aria-hidden="true">✓</span><code>{commandFor(lines) ?? `README lines ${lineRange(lines)}`}</code>
+        </div>)}
+        {omitted.map(({ lines, reason }) => <div className="setup-selection-command omitted" key={`omitted-${lines[0]}`}>
+          <span aria-hidden="true">–</span><code>{commandFor(lines) ?? `README lines ${lineRange(lines)}`}</code><small>{reasons[reason]}</small>
+        </div>)}
+      </div>
+      <p className="setup-selection-note">{passed ? "Only the selected README commands passed." : "This check covers only the selected README commands."}</p>
     </details>
   );
 }

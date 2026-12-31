@@ -54,7 +54,7 @@ body:has(.check-workspace) .site-footer { display: none; }
 .check-track [data-status="Failed"] > span { color: var(--terminal-fail); }
 .check-track [data-status="Running"] > span { color: var(--terminal-program); }
 .check-workspace .setup-log-entry:focus { outline: 1px solid var(--blue); outline-offset: 2px; }
-.check-banner { padding: 11px 13px; border-radius: 6px; font-size: .84rem; background: var(--sheet); }
+.check-banner { padding: 11px 13px; border: 1px solid var(--line); border-radius: 0; font-size: .84rem; background: var(--sheet); }
 .check-outcome {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -63,7 +63,7 @@ body:has(.check-workspace) .site-footer { display: none; }
   flex: none;
   padding: 10px 13px;
   border: 1px solid var(--tone);
-  border-inline-start-width: 4px;
+  border-radius: 0;
   background: var(--tone-wash);
   color: var(--tone);
   font-size: .85rem;

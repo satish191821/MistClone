@@ -339,7 +339,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .tone-waiting { --tone: var(--muted); --tone-wash: transparent; }
 .home-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 34px clamp(30px, 6vw, 92px); }
 .home-split .home-section-heading { margin-block-end: 0; }
-.home-readme-preview { min-width: 0; border: 1px solid var(--control-line); border-block-start: 3px solid var(--ink); background: var(--sheet); box-shadow: 6px 7px 0 var(--paper-shadow); }
+.home-readme-preview { min-width: 0; border: 1px solid var(--line); border-radius: 0; background: var(--sheet); box-shadow: none; }
 .home-readme-preview figcaption { display: flex; align-items: center; gap: 11px; padding: 13px clamp(9px, 2vw, 21px); border-block-end: 1px solid var(--line); }
 .home-readme-preview figcaption > span:last-child { margin-inline-start: auto; color: var(--muted); font: .74rem/1.4 var(--mono); }
 .home-readme-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; padding: 9px clamp(9px, 2vw, 21px); border-block-end: 1px solid var(--line); background: var(--mist); }
@@ -352,6 +352,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .home-readme-preview pre { min-height: 0; padding-block: 13px; font-size: clamp(.75rem, 1.3vw, 1rem); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .home-readme-preview pre code > span { display: block; padding: 4px clamp(9px, 2vw, 21px); }
 .terminal-diff { background: var(--terminal-bg); color: var(--terminal-output); }
+.setup-page .setup-card { border-color: var(--line); }
 .home-readme-preview pre code > .tone-broken { color: var(--terminal-fail); }
 .home-readme-preview pre code > .tone-fix { color: var(--terminal-change); }
 .home-readme-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 47px; padding: 5px clamp(9px, 2vw, 21px); border-block-start: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
@@ -463,6 +464,23 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .diff-remove { text-decoration: line-through; }
 .terminal-output { max-height: 230px; overflow: auto; margin-top: 8px; padding: 8px 9px; border-radius: 4px; background: var(--terminal-bg); color: var(--terminal-output); font-size: .76rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail-page > .button { margin-top: 15px; }
+
+.brand-loader { display: inline-flex; align-items: center; gap: 10px; }
+.brand-loader-mark { display: grid; align-content: center; gap: 3px; width: 31px; height: 31px; padding: 6px 7px; border: 1px solid var(--marker-ink); background: var(--yellow); }
+.brand-loader-mark span { display: block; height: 2px; background: var(--marker-ink); transform-origin: left center; }
+.brand-loader-mark span:last-child { width: 62%; }
+.brand-loader[data-phase="2"] .brand-loader-mark span:last-child { width: 8px; transform: rotate(45deg) translate(1px, -3px); }
+.brand-loader[data-phase="2"] .brand-loader-mark::after { position: absolute; width: 16px; height: 2px; background: var(--marker-ink); content: ""; transform: translate(8px, 12px) rotate(-48deg); transform-origin: left center; }
+.brand-loader-mark { position: relative; }
+.brand-loader-mark span:nth-child(1) { opacity: .35; }
+.brand-loader-mark span:nth-child(2) { opacity: .35; }
+.brand-loader[data-phase="1"] .brand-loader-mark span:nth-child(-n+2), .brand-loader[data-phase="2"] .brand-loader-mark span { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-loader[data-animated="true"] .brand-loader-mark span { animation: brand-loader-in .35s ease-out both; }
+  .brand-loader[data-animated="true"] .brand-loader-mark span:nth-child(2) { animation-delay: .2s; }
+  .brand-loader[data-animated="true"] .brand-loader-mark span:nth-child(3) { animation-delay: .4s; }
+}
+@keyframes brand-loader-in { from { opacity: .2; transform: scaleX(.2); } }
 
 .check-timeline { margin-block: clamp(28px, 4vw, 52px); }
 .check-timeline > h2 { margin-block-end: 18px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
