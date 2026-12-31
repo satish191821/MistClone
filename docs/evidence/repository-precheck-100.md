@@ -1,14 +1,14 @@
 # 100-project repository pre-check survey
 
-This is a search-based sample of npm projects, not a random sample. The projects were selected by searching for npm repositories. Each was checked at the recorded default-branch commit with MistClone’s same GitHub pre-check and the live `gpt-6-luna` selector used for the prior 25-project pass. The AI-picked lines below are the exact README line IDs and text supplied to the final validator.
+This is a search-based sample of npm projects, not a random sample. The projects were selected by searching for npm repositories. Each was checked at the recorded default-branch commit with MistClone’s same GitHub pre-check and the live `gpt-6-luna` selector used for the prior 25-project pass. The AI-picked lines below are the exact README line IDs and text supplied to the final validator. The four archive-size revisions were supplied by the participant after the README survey; the other outcomes retain their original scope.
 
 The survey measured repository pre-check admission only. An accepted setup has not been run unless a separate sandbox result is recorded. “Install only” means the README did not provide a supported local HTTP address for a picked server command.
 
 ## Totals
 
 - 100 pinned public repositories read; 0 GitHub transport failures.
-- 52 admitted: 34 setup, 18 install only.
-- 48 not admitted: 47 were rejected by the setup checks; one AI request for `nicobailon/surf-cli` failed before submission and has no result.
+- 48 accepted after archive-size review: 31 setup, 17 install only.
+- 52 not accepted: 47 were rejected by the setup checks, four had oversized pinned archives, and one AI request for `nicobailon/surf-cli` failed before submission and has no result.
 - 29 projects had at least one AI-picked line dropped by the validator; those lines are marked as wrong AI picks in the tables.
 - Live AI usage: 359,898 tokens (351,210 input, 8,688 output), estimated cost $0.048237825. The 75 new projects used 287,672 tokens (280,741 input, 6,931 output), $0.038552575. The prior 25 used 72,226 tokens, $0.00968525. The total stayed under the $0.10 stop limit.
 - 99 metered AI responses. The one unavailable `surf-cli` request failed before submission and has no usage.
@@ -27,11 +27,8 @@ The survey measured repository pre-check admission only. An accepted setup has n
 | [Jasper-Jiang01/uitune](https://github.com/Jasper-Jiang01/uitune/tree/24a1c640f347233c3edd6f1617b7506c37cedd4c) | L102 `npm ci`<br>L103 `npm run build` | Admitted: the selected npm install and non-server setup steps passed pre-check. |
 | [ultroned/xray-react](https://github.com/ultroned/xray-react/tree/e0f73839cab026148a5d8c03ac1968231d1ca633) | L322 `npm install`<br>L325 `npm run build` | Admitted: the selected npm install and non-server setup steps passed pre-check. |
 | [surveyjs/surveyjs-nodejs-express](https://github.com/surveyjs/surveyjs-nodejs-express/tree/6fb9122e6953e01da866b60efd2d91461853b224) | L17 `npm ci            # or npm install`<br>L19 `npm start         # http://127.0.0.1:8000` | Admitted: the selected npm setup includes a documented local server at L19. |
-| [ringhyacinth/Meow-Generator](https://github.com/ringhyacinth/Meow-Generator/tree/e34483fa7c7fa105618d073444c47adffa69b070) | L66 `npm install`<br>L67 `npm run dev` | Admitted: the selected npm setup includes a documented local server at L67. |
-| [hyqzz/Solar-Wanderer](https://github.com/hyqzz/Solar-Wanderer/tree/96a1bf2b89891d8db227bca3c14f4db2f4fb1b78) | L111 `npm install`<br>L112 `npm run dev      # → http://localhost:5173` | Admitted: the selected npm setup includes a documented local server at L112. |
 | [EdgeTypE/better-deepseek](https://github.com/EdgeTypE/better-deepseek/tree/c2e1d1b4ed3ed2f636855427dfc7d15d6153327a) | L141 `npm install`<br>L145 `npm run build` | Admitted: the selected npm install and non-server setup steps passed pre-check. |
 | [EvoMap/evolver](https://github.com/EvoMap/evolver/tree/db8a47701a831edc97b70e1541dd6d2b79609dae) | L197 `npm install`<br>L200 `node index.js            # equivalent to: evolver` | Admitted: the selected npm install and non-server setup steps passed pre-check. |
-| [gongnyang/awesome-html-scrolline-deck](https://github.com/gongnyang/awesome-html-scrolline-deck/tree/d17200400a6b9cd7e1e42929e4edef5b0f69c1cc) | L52 `npm install`<br>L53 `npm run dev` | Admitted: the selected npm setup includes a documented local server at L53. |
 | [Felix-au/CursorX-Interactive-Cursor-Effects](https://github.com/Felix-au/CursorX-Interactive-Cursor-Effects/tree/ec54a5ccb7745d6bec44238d2b1a49771d58b1a4) | L216 `npm install`<br>L219 `npm run dev` | Admitted: the selected npm setup includes a documented local server at L219. |
 | [darkzOGx/youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent/tree/81e0d5474d734f2fca85d297756c4b9db259d3a7) | L22 `npm ci`<br>L23 `npm run sample` | Admitted: the selected npm install and non-server setup steps passed pre-check. |
 | [amponce/archive-movie-browser](https://github.com/amponce/archive-movie-browser/tree/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895) | L48 `npm install`<br>L49 `npm run dev        # http://localhost:3000, with the api/ functions served locally` | Admitted: the selected npm setup includes a documented local server at L49. |
@@ -64,7 +61,6 @@ The survey measured repository pre-check admission only. An accepted setup has n
 | [rotejin/tomari-guruguru](https://github.com/rotejin/tomari-guruguru/tree/f5de4b7f35518f3998eb2513a46b2b0b79fd9778) | L20 `npm install`<br>L30 `npm run dev` | Install only. The selected long-running command on L30 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L30 (no_address). |
 | [oyvhov/Tunet](https://github.com/oyvhov/Tunet/tree/82de73162d3b31cc4a809e03fca1c90aae4d5ad5) | L68 `npm install`<br>L69 `npm run dev:all` | Install only. The selected long-running command on L69 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L69 (ambiguous_address). |
 | [KbWen/agent-virtual-office](https://github.com/KbWen/agent-virtual-office/tree/8b3d65ebd5071cebe9266fc71d3d7a7754892164) | L107 `npm install`<br>L108 `npm run dev` | Install only. The selected long-running command on L108 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L108 (no_address). |
-| [AbhiVarde/syncui](https://github.com/AbhiVarde/syncui/tree/fd824cc4ef9e2e0cdcd715f3cc8516fcc9358a3e) | L108 `npm install`<br>L109 `npm run dev` | Install only. The selected long-running command on L109 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L109 (no_address). |
 | [walterwhite-69/Anivexa-API](https://github.com/walterwhite-69/Anivexa-API/tree/49c8fa3213a0752a4c64122a83ddb4b9794fa33b) | L232 `npm install`<br>L234 `node server.js` | Install only. The selected long-running command on L234 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L234 (no_address). |
 | [xiaobox/mdeditor](https://github.com/xiaobox/mdeditor/tree/d2d032a3cd9fcea87e8ecda3fa3082edb32fab74) | L176 `npm install`<br>L183 `npm run dev` | Install only. The selected long-running command on L183 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L183 (no_address). |
 | [changhaoting1998-star/factory-safety-loop](https://github.com/changhaoting1998-star/factory-safety-loop/tree/3eade63acfaa70cb22c911bb182168462130db71) | L48 `npm install`<br>L49 `npm run dev:api`<br>L55 `npm run dev:web` | Install only. The selected long-running command on L49 was omitted because the README gives no supported local HTTP address. Wrong AI pick(s): L49 (no_address). |
@@ -77,8 +73,14 @@ The survey measured repository pre-check admission only. An accepted setup has n
 
 ## Not accepted
 
+The four archive-size outcomes below revise the README-only admissions. The participant identified their pinned downloads as too large; the size result is applied before run admission.
+
 | Project at pinned commit | AI-picked README lines | Why / validator result |
 | --- | --- | --- |
+| [ringhyacinth/Meow-Generator](https://github.com/ringhyacinth/Meow-Generator/tree/e34483fa7c7fa105618d073444c47adffa69b070) | L66 `npm install`<br>L67 `npm run dev` | Pinned archive exceeds the download limit. |
+| [hyqzz/Solar-Wanderer](https://github.com/hyqzz/Solar-Wanderer/tree/96a1bf2b89891d8db227bca3c14f4db2f4fb1b78) | L111 `npm install`<br>L112 `npm run dev      # → http://localhost:5173` | Pinned archive exceeds the download limit. |
+| [gongnyang/awesome-html-scrolline-deck](https://github.com/gongnyang/awesome-html-scrolline-deck/tree/d17200400a6b9cd7e1e42929e4edef5b0f69c1cc) | L52 `npm install`<br>L53 `npm run dev` | Pinned archive exceeds the download limit. |
+| [AbhiVarde/syncui](https://github.com/AbhiVarde/syncui/tree/fd824cc4ef9e2e0cdcd715f3cc8516fcc9358a3e) | L108 `npm install`<br>L109 `npm run dev` | Pinned archive exceeds the download limit. |
 | [sitek94/vite-deploy-demo](https://github.com/sitek94/vite-deploy-demo/tree/9fbd8f6f80d4f46771a4535f26b83637975f2b16) | — | MistClone couldn’t find one clear, supported npm setup in the README’s code blocks. |
 | [webtorrent/instant.io](https://github.com/webtorrent/instant.io/tree/33a66c6e48c0b2ec6ac0f873f078cba094ae5d4a) | L37 `npm install` | MistClone couldn’t find one clear, supported npm setup in the README’s code blocks. Wrong AI pick(s): L37 (validator rejected). |
 | [dinushchathurya/nodejs-ecommerce-api](https://github.com/dinushchathurya/nodejs-ecommerce-api/tree/abade4ce0e9190ff322fcb254ac6403cbd18c881) | — | The README setup needs a database. |

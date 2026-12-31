@@ -315,13 +315,14 @@ export function readSteps(readme: string, allowUnlabeledSetup = false): SetupSte
         first = fence.start + index + 1;
       }
       pending.push(line);
-        const command = pending.map(withoutComment).join("\n");
+      const command = pending.join("\n");
+      const analyzedCommand = pending.map(withoutComment).join("\n");
       if (command.length > 4096) throw new Error("A required setup command is too long.");
-        if (withoutComment(line).endsWith("\\")) {
-          if (!/[ \t]\\$/.test(withoutComment(line))) throw new Error("A required setup command has an unsupported line continuation.");
+      if (withoutComment(line).endsWith("\\")) {
+        if (!/[ \t]\\$/.test(withoutComment(line))) throw new Error("A required setup command has an unsupported line continuation.");
         continue;
       }
-      const { tokens, depth } = shellTokens(command);
+      const { tokens, depth } = shellTokens(analyzedCommand);
       if (depth || tokens.findLast(token => token !== "\n") === "&&") continue;
 
       const analyzed = analyzeCommand(tokens, cwd);
@@ -526,6 +527,7 @@ function repositoryReader(url: string, signal: AbortSignal, request: typeof fetc
   const path = new URL(repository).pathname;
   const api = `https://api.github.com/repos${path}`;
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(upstreamTimeoutMs)]);
+  let projectSizeKiB: number | null = null;
 
   function unsupported(message: string, commitSha?: string): never {
     throw new UnsupportedRepositoryError(message, commitSha);
@@ -567,6 +569,8 @@ function repositoryReader(url: string, signal: AbortSignal, request: typeof fetc
     if (metadata?.private !== false || typeof metadata.default_branch !== "string" || !metadata.default_branch) {
       throw new Error("GitHub did not supply a public repository and default branch.");
     }
+    projectSizeKiB = typeof metadata.size === "number" && Number.isSafeInteger(metadata.size) && metadata.size >= 0
+      ? metadata.size : null;
     const branchSegments = metadata.default_branch.split("/");
     if (branchSegments.some(segment => !segment || segment === "." || segment === "..")) {
       throw new Error("GitHub returned an invalid default branch.");
@@ -587,6 +591,7 @@ function repositoryReader(url: string, signal: AbortSignal, request: typeof fetc
 
   return {
     resolvePin,
+    projectTooLarge: () => projectSizeKiB !== null && projectSizeKiB > archiveLimit / 1024,
     async rootFiles(sha: string) {
       const contents = await json(`${api}/contents?ref=${sha}`, "The pinned project root is unavailable.", sha);
       if (!Array.isArray(contents)) throw new Error("GitHub returned an invalid project root.");
@@ -622,6 +627,17 @@ export async function precheckRepository(url: string, signal: AbortSignal, reque
   const reader = repositoryReader(url, signal, request);
   const sha = await precheckRead(reader.resolvePin());
   if (!sha) return { checks: [{ passed: false, message: "GitHub couldn’t find a public repository with a commit." }] };
+  if (reader.projectTooLarge()) {
+    try {
+      await reader.archive(sha);
+    } catch (error) {
+      if (!(error instanceof UnsupportedRepositoryError && error.message === "The pinned snapshot exceeds the supported download size.")) throw error;
+      return { checks: [
+        { passed: true, message: "Public GitHub repository" },
+        { passed: false, message: "This project is too large for a check. Try a smaller repository." },
+      ] };
+    }
+  }
 
   const [files, readme] = await Promise.all([precheckRead(reader.rootFiles(sha)), precheckRead(reader.readme(sha))]);
   if (!files) return { checks: [

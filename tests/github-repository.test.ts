@@ -132,6 +132,41 @@ describe("repository pre-check", () => {
     ]);
   });
 
+  it("checks the pinned archive when history size is high and refuses only an oversized download", async () => {
+    const metadata = () => Response.json({ private: false, visibility: "public", default_branch: "main", size: 32039 });
+    const pin = () => Response.json({ object: { type: "commit", sha } });
+    const archiveUrl = `https://codeload.github.com/owner/project/tar.gz/${sha}`;
+    const small = github(code("npm ci"), {
+      [api]: metadata,
+      [`${api}/git/ref/heads/main`]: pin,
+    });
+    await expect(precheckRepository(repository, signal, small)).resolves.toEqual({ sha });
+    expect(small.mock.calls.map(([url]) => url)).toEqual([
+      api, `${api}/git/ref/heads/main`, archiveUrl, `${api}/contents?ref=${sha}`,
+      `${api}/readme?ref=${sha}`, `${api}/contents/package.json?ref=${sha}`,
+    ]);
+
+    let chunks = 0;
+    const large = github(code("npm ci"), {
+      [api]: metadata,
+      [`${api}/git/ref/heads/main`]: pin,
+      [archiveUrl]: () => new Response(new ReadableStream({
+        pull(controller) { controller.enqueue(new Uint8Array(1024 * 1024)); chunks++; },
+      })),
+    });
+    await expect(precheckRepository(repository, signal, large)).resolves.toEqual({ checks: [
+      { passed: true, message: "Public GitHub repository" },
+      { passed: false, message: "This project is too large for a check. Try a smaller repository." },
+    ] });
+    expect(large.mock.calls.map(([url]) => url)).toEqual([api, `${api}/git/ref/heads/main`, archiveUrl]);
+    expect(chunks).toBeLessThan(20);
+  });
+
+  it("keeps an inline comment in the command recorded from the README", () => {
+    expect(readSteps(code("npm ci", "npm run build # build the app")).map(step => step.command))
+      .toEqual(["npm ci", "npm run build # build the app"]);
+  });
+
   it("stops after GitHub cannot find a public repository", async () => {
     const request = github("", { [api]: () => new Response(null, { status: 404 }) });
     const result = await precheckRepository(repository, signal, request);

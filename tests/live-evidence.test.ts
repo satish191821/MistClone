@@ -14,11 +14,13 @@ import { sampleReports } from "../src/lib/sample-reports";
 import { realReports } from "../src/lib/real-reports";
 import type { Report, RunProgress } from "../src/lib/types";
 
-const { readPublishedReport, readRunProgress } = vi.hoisted(() => ({
+const { readPublishedReport, readRunProgress, fetchPinnedInstallSummary } = vi.hoisted(() => ({
   readPublishedReport: vi.fn<(slug: string) => Promise<Report | null>>(),
   readRunProgress: vi.fn<(runKey: string) => Promise<RunProgress | null>>(),
+  fetchPinnedInstallSummary: vi.fn(async () => null),
 }));
 vi.mock("../src/lib/server/run-service", () => ({ readPublishedReport, readRunProgress }));
+vi.mock("../src/lib/server/github-repository", () => ({ fetchPinnedInstallSummary }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...await importOriginal<typeof import("next/navigation")>(),
   useRouter: () => ({ replace: vi.fn() }),
