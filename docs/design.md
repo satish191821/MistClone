@@ -145,11 +145,11 @@ Return errors as `{ error: { code, message } }`. Use `400` for malformed input, 
 
 ## Anonymous run limits
 
-Admit up to **3 new runs per visitor per rolling hour** and **15 new runs site-wide per rolling 24 hours**. One accepted submission counts once toward both limits and includes its automatic verification attempt. Idempotent retries, progress polling and viewing reports do not consume quota.
+Admit up to **5 checks per visitor per rolling hour** and **30 checks site-wide per rolling 24 hours**. One accepted submission counts once toward both limits and includes its automatic verification attempt. Idempotent retries, progress polling and viewing reports do not consume quota.
 
 Derive the visitor key in memory with a server-keyed HMAC of the canonical client IP from Vercel's trusted request metadata. Visitors on the same public IP share the hourly limit. If trusted metadata is missing, decline the submission and keep the examples available. Never write raw IP addresses or client IP headers to storage, logs or telemetry. Keep the visitor key for the one-hour window and keep admission timestamps for the 24-hour site-wide window. [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
 
-Under a short database admission lock, resolve the idempotency key, check both quotas and create the draft report and admission record in one transaction. Apply the gate before starting any preparation or allocating a sandbox. On `429`, show the applicable message (“You’ve reached the limit of 3 runs per hour” or “MistClone has reached its daily limit of 15 runs”), the retry time and links to the five saved example reports. If both limits apply, use the later retry time.
+Under a short database admission lock, resolve the idempotency key, check both quotas and create the draft report and admission record in one transaction. Apply the gate before starting any preparation or allocating a sandbox. On `429`, show the applicable message (“You’ve reached the limit of 5 checks per hour.” or “MistClone has reached its daily limit of 30 checks.”), the retry time and links to the saved example reports. If both limits apply, use the later retry time.
 
 ## Supabase tables
 

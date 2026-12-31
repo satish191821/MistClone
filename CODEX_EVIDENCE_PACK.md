@@ -45,7 +45,7 @@ We use these eight stage names and will rename them if the official list differs
 | --- | --- | --- | --- |
 | 1. Understand | [Stage 01](docs/stages/01.md) | [mistclone-understand](.agents/skills/mistclone-understand/SKILL.md) | Complete |
 | 2. Design | [Stage 02](docs/stages/02.md) | [mistclone-design](.agents/skills/mistclone-design/SKILL.md) | Complete |
-| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Sample UI live](https://mistclone.vercel.app) |
+| 3. Build | [Stage 03](docs/stages/03.md) | [mistclone-build](.agents/skills/mistclone-build/SKILL.md) | [Implementation complete](docs/stages/03.md#stage-3-closeout-and-check-limits) |
 | 4. Test | [Stage 04](docs/stages/04.md) | [mistclone-test](.agents/skills/mistclone-test/SKILL.md) | Planned |
 | 5. Review | [Stage 05](docs/stages/05.md) | [mistclone-review](.agents/skills/mistclone-review/SKILL.md) | Planned |
 | 6. Document | [Stage 06](docs/stages/06.md) | [mistclone-document](.agents/skills/mistclone-document/SKILL.md) | Planned |
@@ -387,3 +387,8 @@ Probe token counts came from the Responses API. Production token counts came fro
 - The participant requested hiding the diagnosis banner on proven reports except in Sandbox 1 or AI fix, short waiting copy during diagnosis, symbol-only marks on phone, corrected Stage 3.8 reference authorship, archived token totals for Stages 3.7–3.12, and a 31 December date for the Stage 3.12 status-tags row. They specified no agents, one full check pass, a `build:` commit, branch push and no deployment.
 - Updated `CheckWorkspace`, `failureReason`, AI-fix evidence and the mobile marked-README CSS. Regression coverage checks verified-report suppression, diagnosis waiting copy and the saved failure explanations. Updated the historical model, reference and token notes from archived Codex JSONL logs.
 - Local Codex `turn_context` confirms `gpt-6-luna` high. Precommit snapshot: 10,978,965 tokens (10,918,855 input, 10,695,953 cached input, 60,110 output, including 24,118 reasoning output). `npm test` passed 254 tests across 14 files; lint and typecheck passed. The first test pass caught the time-zero fixture state and was corrected before the passing full check. `git diff --check` passed. [Stage notes](docs/stages/03.md#stage-321-verified-banner-and-mobile-readme-marks), [task ledger](docs/evidence/ledger.md#stage-321-verified-banner-and-mobile-readme-marks).
+
+### Stage 3 closeout and check limits
+
+- The participant asked for higher quotas, migration preview and approval, final checks and evidence, and a Build PR with Codex review. The migration applies 5 checks per rolling hour per visitor and 30 per rolling day across the site. The participant approved it and the Supabase connector verified the live function and grants. The app's updated copy ships with a later release.
+- Local metadata confirms `gpt-6.2-sol` medium and 2,083,424 total tokens in the precommit snapshot. No agents. The full pass recorded 257 tests, lint, typecheck and the local production build. Git whitespace passed. Checked 25 tracked Markdown files and repaired five missing ledger anchors. [Stage notes](docs/stages/03.md#stage-3-closeout-and-check-limits), [task ledger](docs/evidence/ledger.md#stage-3-closeout-and-check-limits).

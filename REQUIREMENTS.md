@@ -34,7 +34,7 @@ An original run that passes gets a **Passed** result. A partial rerun or a rerun
 - Treat repositories and their output as untrusted. Use disposable, isolated runs with no application credentials or access to internal services, bounded execution, and restricted network access for approved setup traffic. Surface interactive, credential-dependent, and unsupported setup steps as such.
 - Start with a small, reproducible demo repository showing a README-only repair. Include a passing setup and a fix that fails verification to demonstrate both outcomes.
 
-Admit up to 15 checks site-wide per rolling 24 hours.
+Admit up to 5 checks per visitor per rolling hour and 30 checks site-wide per rolling 24 hours.
 
 ## Design decisions
 

@@ -46,3 +46,21 @@ describe("Run 1 migration access contract", () => {
     expect(migration).toContain("on conflict do nothing;");
   });
 });
+
+describe("check limits migration", () => {
+  it("raises the rolling limits to 5 per visitor and 30 across the site", () => {
+    const replacement = readFileSync(
+      new URL("../supabase/migrations/20261231062746_raise_check_limits.sql", import.meta.url),
+      "utf8",
+    ).replace(/\r\n/g, "\n").trim();
+    expect(replacement).toMatch(/where visitor_key = p_visitor_key and admitted_at > admission_time - interval '1 hour'\s+order by admitted_at desc offset 4 limit 1;/);
+    expect(replacement).toMatch(/where admitted_at > admission_time - interval '24 hours'\s+order by admitted_at desc offset 29 limit 1;/);
+
+    const original = migration.replace(/\r\n/g, "\n")
+      .match(/^create function public\.mc_admit\([\s\S]+?^\$\$;/m)?.[0];
+    expect(replacement
+      .replace("create or replace function", "create function")
+      .replace("offset 4 ", "offset 2 ")
+      .replace("offset 29 ", "offset 14 ")).toBe(original);
+  });
+});

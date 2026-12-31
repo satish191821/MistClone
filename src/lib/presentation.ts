@@ -98,9 +98,7 @@ export const repositoryLinkHelp = "Use the main page of a public GitHub reposito
 
 export function submissionMessage(code: string | undefined, status: number, serverMessage?: string, retry?: string | null) {
   if (status === 429) {
-    const limit = serverMessage?.includes("3 runs") ? "You’ve reached the limit of 3 checks per hour."
-      : serverMessage?.includes("15 runs") ? "MistClone has reached its daily limit of 15 checks."
-      : "MistClone has reached a check limit.";
+    const limit = (code === "RATE_LIMITED" && serverMessage) || "MistClone has reached a check limit.";
     return `${limit} ${retry ? `Try again at ${retry}.` : "Wait a little and try again."} You can still open a saved example.`;
   }
   if (code === "INVALID_REPOSITORY") return repositoryLinkHelp;

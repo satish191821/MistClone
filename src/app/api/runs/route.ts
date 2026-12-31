@@ -41,8 +41,8 @@ export async function POST(request: Request) {
     if (!result) return apiError("UNAVAILABLE", "MistClone could not establish a trusted visitor address.", 503);
     if ("conflict" in result) return apiError("CONFLICT", "This submission key already belongs to another repository.", 409);
     if ("retryAfter" in result) {
-      const message = result.limit === "visitor" ? "You’ve reached the limit of 3 runs per hour."
-        : "MistClone has reached its daily limit of 15 runs.";
+      const message = result.limit === "visitor" ? "You’ve reached the limit of 5 checks per hour."
+        : "MistClone has reached its daily limit of 30 checks.";
       return apiError("RATE_LIMITED", message, 429, { "Retry-After": String(result.retryAfter) });
     }
     return apiResponse({ runKey: result.runKey, runUrl: "/runs/" + result.runKey }, 202);

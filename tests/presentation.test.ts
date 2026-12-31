@@ -18,8 +18,11 @@ describe("plain-language error messages", () => {
   });
 
   it("keeps the right quota and retry time without showing request plumbing", () => {
-    expect(submissionMessage("RATE_LIMITED", 429, "You’ve reached the limit of 3 runs per hour.", "10:00 AM")).toContain("3 checks per hour. Try again at 10:00 AM.");
-    expect(submissionMessage("RATE_LIMITED", 429, "MistClone has reached its daily limit of 15 runs.")).toContain("daily limit of 15 checks.");
+    expect(submissionMessage("RATE_LIMITED", 429, "You’ve reached the limit of 5 checks per hour.", "10:00 AM"))
+      .toBe("You’ve reached the limit of 5 checks per hour. Try again at 10:00 AM. You can still open a saved example.");
+    expect(submissionMessage("RATE_LIMITED", 429, "MistClone has reached its daily limit of 30 checks."))
+      .toContain("daily limit of 30 checks. Wait a little and try again.");
+    expect(submissionMessage(undefined, 429)).toContain("MistClone has reached a check limit.");
     expect(submissionMessage("INVALID_REPOSITORY", 400)).toBe(repositoryLinkHelp);
     expect(submissionMessage("CONFLICT", 409)).toContain("Reload the page");
   });
