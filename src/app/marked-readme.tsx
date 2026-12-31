@@ -24,6 +24,7 @@ export function MarkedReadme({ report }: { report: Report }) {
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [stopped, setStopped] = useState(false);
+  const [finished, setFinished] = useState(false);
   const figureRef = useRef<HTMLElement>(null);
   const { baseline, verification } = report;
 
@@ -66,8 +67,9 @@ export function MarkedReadme({ report }: { report: Report }) {
       aria-labelledby="sheet-title"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onClick={() => setStopped(true)}
+      onClick={() => { setStopped(true); setFinished(true); }}
       data-paused={paused || !visible || stopped ? "true" : undefined}
+      data-finished={finished ? "true" : undefined}
     >
       <figcaption className="sheet-top">
         <span className="file-icon" aria-hidden="true">≡</span>

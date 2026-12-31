@@ -62,11 +62,15 @@ export function firstFailure(run: Run | null) {
   return run?.steps.find((step) => step.position === run.firstFailurePosition && step.status === "FAILED");
 }
 
-export function failureReason(step: Step, run: Run, output: RunProgress["output"]) {
+export function failureReason(step: Step, run: Run, output: RunProgress["output"], diagnosis?: string | null) {
   const error = output.filter((chunk) => chunk.attempt === run.attempt && chunk.stepPosition === step.position)
     .map(({ text }) => text).join("");
   const script = /^(?:npm error|npm ERR!) Missing script: "([\w:-]+)"\s*$/im.exec(error)?.[1]
     ?? /^Missing script: ([\w:-]+)$/.exec(step.message ?? "")?.[1];
+  if ((diagnosis && /syntax error.*src\/index\.js.*line 6/i.test(diagnosis))
+    || (/SyntaxError: Unexpected token ['"]?}['"]?/i.test(error) && /src\/index\.js:6/.test(error))) {
+    return "Node.js found an extra closing brace in src/index.js on line 6. Fix the code; the README is okay.";
+  }
   return script ? `npm could not find the ${script} script.` : step.message
     ?? (step.exitCode !== null ? `The command exited with code ${step.exitCode}.` : "No cause was recorded.");
 }

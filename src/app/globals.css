@@ -213,6 +213,7 @@ input[aria-invalid="true"] { border-color: var(--red); }
   .home-readme-animated .home-readme-stamp { animation: stamp-in 500ms .2s ease-in-out both; }
   .home-readme-animated[data-paused="true"] * { animation-play-state: paused; }
 }
+.marked-readme[data-finished="true"] * { animation: none !important; }
 @keyframes pencil-mark { from { opacity: 0; } to { opacity: 1; } }
 @keyframes checking-line { 0%, 100% { background-color: transparent; } 20%, 75% { background-color: var(--yellow-wash); } }
 @keyframes highlight-failure { from { background: transparent; box-shadow: 0 0 transparent; } }

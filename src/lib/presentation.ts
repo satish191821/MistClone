@@ -69,7 +69,7 @@ const checkMessages = new Map(Object.entries({
   "The server returned an error response.": "The server answered with an error. Check its output and fix the startup problem before retrying.",
   "No HTTP response. The server exited before the check passed.": "The server stopped before it answered. Check the start command and server output, then try again.",
   "No HTTP response": "The server stopped before it answered. Check the start command and server output, then try again.",
-  "The setup command returned a nonzero exit code.": "The command failed. Open Technical details to see its output and fix the problem before trying again.",
+  "The setup command returned a nonzero exit code.": "The command failed. Open Technical details to see its output.",
   "The run was cancelled.": "This check was stopped. Start a new check if you want to run the full setup.",
   "The failure diagnosis could not be completed.": "We couldn’t finish looking into the failure. Review the failed step’s output or start a new check.",
   "No supported README fix could be established.": "We couldn’t prove a README fix. Review the failed command and its output before changing the README.",

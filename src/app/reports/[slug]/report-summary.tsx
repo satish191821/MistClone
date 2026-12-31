@@ -53,9 +53,11 @@ function FixNotProved({ report }: { report: Report }) {
       )}
       <p>
         <strong>What to try next.</strong>{" "}
-        {problem ? <>Review the second try under <strong>Technical details</strong> and address that problem before changing the README.</>
+        {problem ? <>Review the second try under <strong>Technical details</strong> and address that problem.</>
           : report.baseline?.status === "FAILED"
-            ? <>Review the first try under <strong>Technical details</strong> before changing the README.</>
+            ? report.diagnosis && report.certainty === "likely" && !report.readmeDiff
+              ? <>Fix the code issue described above, then run the check again.</>
+              : <>Review the first try under <strong>Technical details</strong> before changing the README.</>
             : <>Review the recorded reason, then <Link href="/">start a new check</Link> to try the setup again.</>}
       </p>
     </>
@@ -113,6 +115,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
               {verdict === "UNVERIFIED" && !firstFailure && <p>The setup check did not finish. We could not prove a fix.</p>}
               {firstFailure && verdict !== "PASSED" ? <p><strong>First try.</strong> <StepProblem step={firstFailure} /></p>
                 : baseline && verdict !== "PASSED" && <p>No README failure was recorded.</p>}
+              {firstFailure && report.diagnosis && verdict === "UNVERIFIED" && <p><strong>What went wrong.</strong> {report.diagnosis}</p>}
               {verdict !== "VERIFIED_FIX" && verdict !== "PASSED" && showReportReason && <p>{message}</p>}
               {verdict === "UNVERIFIED" && <FixNotProved report={report} />}
               {verdict === "NOT_SUPPORTED" && <p>Review the <Link href="/support">setup MistClone can check</Link>.</p>}
@@ -142,7 +145,7 @@ export function ReportSummary({ report, sample, replay = false }: { report: Repo
           <dl className="setup-card result-totals">
             <div><dt>First try</dt><dd>{attemptLabel(baseline)}</dd></div>
             <div><dt>Second try</dt><dd>{attemptLabel(verification)}</dd></div>
-            <div><dt>Time</dt><dd>{durationLabel(elapsedMs)}</dd></div>
+            {elapsedMs != null && Number.isFinite(elapsedMs) && <div><dt>Time</dt><dd>{durationLabel(elapsedMs)}</dd></div>}
             <div><dt>AI cost</dt><dd>{costLabel}</dd></div>
           </dl>
           <section className="setup-card" aria-labelledby="report-share-title">

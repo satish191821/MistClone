@@ -4,14 +4,24 @@ import { describe, expect, it } from "vitest";
 import { logClockTime, SetupLog } from "../src/app/setup-log";
 import { SetupProof } from "../src/app/setup-proof";
 import { CheckStepEvidence } from "../src/app/runs/[runKey]/check-step-evidence";
-import { checkStages, setupLog } from "../src/lib/check-display";
+import { checkStages, failureReason, setupLog } from "../src/lib/check-display";
 import { brokenReadmeReport } from "../src/lib/broken-readme-report";
 import { playbackLength, sampleProgress } from "../src/lib/playback";
 import { sampleReports } from "../src/lib/sample-reports";
+import { realReports } from "../src/lib/real-reports";
 
 const example = sampleReports.find(({ slug }) => slug === "verified-setup")!;
 
 describe("check and result evidence", () => {
+  it("explains the saved source syntax error in plain words on the check page", () => {
+    const report = realReports.find(({ slug }) => slug === "2f45f21a-5305-4e2f-961f-121c7102adfc")!;
+    const failed = report.baseline!.steps[1];
+    expect(failureReason(failed, report.baseline!, report.output, report.diagnosis))
+      .toBe("Node.js found an extra closing brace in src/index.js on line 6. Fix the code; the README is okay.");
+    expect(failureReason(failed, report.baseline!, report.output))
+      .toBe("Node.js found an extra closing brace in src/index.js on line 6. Fix the code; the README is okay.");
+  });
+
   it("shows the recorded failure, diagnosis, edit, and usage in the AI walkthrough", () => {
     const progress = sampleProgress(brokenReadmeReport, playbackLength(brokenReadmeReport));
     const html = renderToStaticMarkup(createElement(CheckStepEvidence, {

@@ -109,7 +109,7 @@ export function CheckWorkspace({ progress, sample = false, realReplay = false, s
       {failed && failureRun && (!verified || current.id === "sandbox-1" || current.id === "ai-fix") && (
         <p className="check-banner check-banner-fail">
           <strong>README {failed.readmeLines[0] === failed.readmeLines[1] ? "line" : "lines"} {lineRange(failed.readmeLines)} failed.</strong>{" "}
-          {failureReason(failed, failureRun, progress.output)}
+          {failureReason(failed, failureRun, progress.output, progress.diagnosis)}
         </p>
       )}
       <div className="check-panels setup-card">

@@ -13,6 +13,10 @@ describe("plain-language error messages", () => {
     expect(statusLabel("UNRUN")).toBe("Not reached");
   });
 
+  it("does not tell readers to fix a generic command failure before retrying", () => {
+    expect(checkMessage("The setup command returned a nonzero exit code.")).toBe("The command failed. Open Technical details to see its output.");
+  });
+
   it("keeps the right quota and retry time without showing request plumbing", () => {
     expect(submissionMessage("RATE_LIMITED", 429, "You’ve reached the limit of 3 runs per hour.", "10:00 AM")).toContain("3 checks per hour. Try again at 10:00 AM.");
     expect(submissionMessage("RATE_LIMITED", 429, "MistClone has reached its daily limit of 15 runs.")).toContain("daily limit of 15 checks.");

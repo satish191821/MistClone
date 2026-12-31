@@ -19,6 +19,11 @@ function renderSummary(report: Report, sample = false) {
 }
 
 describe("saved report", () => {
+  it("hides the time row when no elapsed time was saved", () => {
+    const html = renderSummary({ ...verified, elapsedMs: null });
+    expect(html).not.toContain("<dt>Time</dt>");
+  });
+
   it("tells the missing-build story from the permanent report and offers both retry paths", async () => {
     const slug = "a0d1cb45-20ef-47f5-bf10-71739addcdc5";
     const report = findRealReport(slug)!;

@@ -81,7 +81,11 @@ describe("sample report pages", () => {
   it("renders the archived code bug as unverified without a README diff", async () => {
     const bug = realReports.find(({ repositoryUrl }) => repositoryUrl.endsWith("/mistclone-demo-code-bug"))!;
     const html = renderToStaticMarkup(await ReportPage({ params: Promise.resolve({ slug: bug.slug }) }));
-    expect(html).toContain("The source needs fixing; no README change is supported.");
+    expect(html).toContain("What went wrong.");
+    expect(html).toContain("syntax error at a closing brace in src/index.js on line 6");
+    expect(html).toContain("Fix the code issue described above, then run the check again.");
+    expect(html).not.toContain("<dt>Time</dt>");
+    expect(html).not.toContain("fix the problem before trying again");
     expect(html).toContain("No README diff available.");
     expect(html).toContain("$0.001992");
   });
